@@ -1,5 +1,7 @@
-import SolutionsComponent from "@/components/Home/Solutions";
-import HeroSub from "@/components/SharedComponents/HeroSub";
+import List from "@/components/Solutions/List";
+import PageHero from "@/components/ui/PageHero";
+import CtaBand from "@/components/ui/CtaBand";
+import { SolutionsItems } from "@/app/api/data";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
 
@@ -22,20 +24,16 @@ export const metadata: Metadata = generateSEOMetadata({
 });
 
 export default function Solutions() {
-  const breadcrumbLinks = [
-    { href: "/", text: "Home" },
-    { href: "/solutions", text: "Solutions" },
-  ];
-
   return (
-    <main className="dark:bg-darkmode overflow-x-hidden">
-      <HeroSub
+    <main>
+      <PageHero
         title="Solutions"
-        description="Innovative solutions tailored to your unique challenges"
-        breadcrumbLinks={breadcrumbLinks}
-        isBrodcurb={true}
+        eyebrow={`${SolutionsItems.length} mission areas`}
+        lead="From airborne systems to fixed infrastructure-take control of how and where you connect."
+        breadcrumbs={[{ href: "/", text: "Home" }, { text: "Solutions" }]}
       />
-      <SolutionsComponent />
+      <List />
+      <CtaBand />
     </main>
   );
 }

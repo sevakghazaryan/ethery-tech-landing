@@ -1,6 +1,6 @@
-import IntroAbout from "@/components/Leadership/IntroAbout";
-import OurTeamComponent from "@/components/Leadership/OurTeam";
-import HeroSub from "@/components/SharedComponents/HeroSub";
+import Team from "@/components/Leadership/Team";
+import PageHero from "@/components/ui/PageHero";
+import CtaBand from "@/components/ui/CtaBand";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
 
@@ -20,24 +20,16 @@ export const metadata: Metadata = generateSEOMetadata({
 });
 
 export default function Leadership() {
-  const breadcrumbLinks = [
-    { href: "/", text: "Home" },
-    { href: "/leadership", text: "Leadership" },
-  ];
-
   return (
-    <main className="dark:bg-darkmode overflow-x-hidden pb-14">
-      <HeroSub
+    <main>
+      <PageHero
         title="Leadership"
-        description="Meet the visionary team driving innovation and growth"
-        breadcrumbLinks={breadcrumbLinks}
-        isBrodcurb={true}
+        eyebrow="Company"
+        lead="Meet the visionary team driving innovation and growth"
+        breadcrumbs={[{ href: "/", text: "Home" }, { text: "Leadership" }]}
       />
-      <div>
-        <IntroAbout />
-        <div className="mt-10" />
-        <OurTeamComponent />
-      </div>
+      <Team />
+      <CtaBand />
     </main>
   );
 }
