@@ -9,6 +9,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-dm-sans)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
       spacing: {
         "40%": "40%",
         "45%": "45%",
@@ -34,7 +38,17 @@ const config: Config = {
         '999': '999'
       },
       colors: {
-        primary: "#2F73F2", 
+        // Brand blue: #2563EB passes WCAG AA (5.17:1) on white for text and buttons.
+        primary: "#2563EB",
+        brand: { DEFAULT: "#2563EB", dark: "#1D4ED8", light: "#7FA9F8", soft: "#E6EEFD" },
+        // Industrial palette: night (header, heroes, footer), ink (text),
+        // steel (secondary text), mist (alt light sections), panel/line (dark surfaces).
+        night: "#050C18",
+        ink: "#0B1B2E",
+        steel: "#526175",
+        mist: "#F4F7FB",
+        panel: "#0E2038",
+        line: "#1B2F4B",
         danger :"#DC3545",
         danger_text: "#FF3C78",
         green:"#3CD278",

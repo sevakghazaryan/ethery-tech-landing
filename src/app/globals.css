@@ -22,11 +22,16 @@ html {
     }
 }
 
-
-@layer components {
+@layer base {
     body {
-        @apply text-base overflow-x-hidden font-normal;
+        @apply font-sans text-base font-normal text-ink bg-white antialiased overflow-x-hidden dark:bg-[#08162B] dark:text-slate-100;
         -webkit-text-size-adjust: 100%;
+    }
+
+    /* Headings only set weight and rhythm; colour comes from the section. */
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-bold tracking-[-0.015em];
+        text-wrap: balance;
     }
 
     textarea,
@@ -35,53 +40,89 @@ html {
     input[type="email"],
     input[type="tel"],
     select {
-        @apply block outline-none text-base font-normal text-midnight_text m-0 rounded-[0.375rem] w-full;
+        @apply block outline-none text-base font-normal text-ink m-0 rounded-[0.375rem] w-full dark:text-white;
     }
 
-    h1 {
-        @apply md:text-50 text-28 font-bold text-midnight_text dark:text-white;
+    :focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-brand dark:outline-brand-light;
+    }
+}
+
+@layer components {
+    /* Layout */
+    .container-x {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+    .section {
+        @apply py-16 md:py-24;
+    }
+    .surface-alt {
+        @apply bg-mist dark:bg-[#0A1A31];
     }
 
-    h2 {
-        @apply md:text-40 text-24 font-bold text-midnight_text dark:text-white;
+    /* Type */
+    .eyebrow {
+        @apply font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand dark:text-brand-light;
+    }
+    .eyebrow-on-dark {
+        @apply font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand-light;
+    }
+    .h-section {
+        @apply text-3xl font-bold leading-tight text-ink sm:text-4xl dark:text-white;
+    }
+    .lead {
+        @apply text-lg leading-relaxed text-steel dark:text-slate-300;
+    }
+    .body-copy {
+        @apply text-base leading-relaxed text-steel md:text-[17px] dark:text-slate-300;
     }
 
-    h3 {
-        @apply md:text-28 text-18 font-bold text-white dark:text-primary;
-    }
-
-    h4 {
-        @apply text-24 font-bold text-midnight_text dark:text-primary;
-    }
-
-    h5 {
-        @apply text-22 font-medium text-midnight_text dark:text-primary;
-    }
-
-    .m_icon {
-        @apply inline-block h-[3.8125rem] w-[3.4375rem] bg-no-repeat bg-cover object-cover;
-    }
-
-    .box_shadow {
-        @apply shadow-[0px_3px_20px_0px_#3B4B68];
-    }
-
-    .header_shadow {
-        @apply shadow-[0_2px_20px_rgba(0, 0, 0, 0.05)];
-    }
-
-    /* Default Button CSS Start */
+    /* Buttons: 48px tall, one primary action per view */
     .btn {
-        @apply relative border-0 z-[1] py-3 px-4 text-18 font-normal rounded-lg cursor-pointer no-underline bg-primary text-white before:content-[''] before:absolute before:-z-[1] after:content-[''] after:absolute after:-z-[1] hover:bg-blue-700
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-base font-medium transition-colors;
+    }
+    .btn-primary {
+        @apply btn bg-brand text-white hover:bg-brand-dark;
+    }
+    .btn-secondary {
+        @apply btn border border-ink/15 bg-white text-ink hover:border-ink/40 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:border-white/50;
+    }
+    .btn-on-dark {
+        @apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/5;
     }
 
-    /* White Button CSS Start */
-    .btn_white {
-        @apply relative z-[1] py-[0.85rem] px-[2.3rem] text-17 font-normal rounded-[0.3125rem] cursor-pointer no-underline border-transparent border-2 bg-white text-primary before:content-[''] before:absolute before:-z-[1] after:content-[''] after:absolute after:-z-[1] hover:bg-transparent hover:border-white hover:border-2 hover:text-white
+    /* Surfaces */
+    .card {
+        @apply rounded-2xl border border-ink/10 bg-white dark:border-line dark:bg-panel;
+    }
+    .card-link {
+        @apply card block transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_18px_40px_-24px_rgba(11,27,46,.45)] motion-reduce:transform-none dark:hover:border-brand-light/40;
+    }
+    .spec-chip {
+        @apply inline-flex items-center rounded-md bg-brand/10 px-2 py-1 font-mono text-[11px] font-medium leading-none text-brand-dark dark:bg-brand-light/10 dark:text-brand-light;
     }
 
-    /* transparent Button CSS Start */
-    .btn_trans {
-        @apply relative z-[1] py-[0.8rem] px-[2.3rem] text-17 font-normal rounded-[0.3125rem] cursor-pointer no-underline border-2 border-solid border-white text-white before:content-[''] before:absolute before:-z-[1] after:content-[''] after:absolute after:-z-[1] hover:text-white hover:border-transparent hover:bg-white
+    /* Dark technical backdrop used by the header band, heroes and CTA bands */
+    .bg-grid {
+        background-image:
+            linear-gradient(rgba(127, 169, 248, .07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(127, 169, 248, .07) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+    .bg-grid-light {
+        background-image:
+            linear-gradient(rgba(11, 27, 46, .05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(11, 27, 46, .05) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+    .dark .bg-grid-light {
+        background-image:
+            linear-gradient(rgba(127, 169, 248, .06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(127, 169, 248, .06) 1px, transparent 1px);
+    }
+    .bg-glow {
+        background:
+            radial-gradient(640px 320px at 75% 15%, rgba(37, 99, 235, .30), transparent 70%),
+            radial-gradient(520px 260px at 5% 95%, rgba(56, 189, 248, .10), transparent 70%);
     }
 }

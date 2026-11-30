@@ -1,4 +1,4 @@
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
@@ -15,6 +15,14 @@ const dmsans = DM_Sans({
   variable: "--font-dm-sans",
 });
 
+// Monospace for technical labels, spec values and section markers.
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+  weight: ["400", "500", "600"],
+});
+
 // Viewport configuration for all modern browsers
 export const viewport: Viewport = {
   width: "device-width",
@@ -23,7 +31,7 @@ export const viewport: Viewport = {
   userScalable: true,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+    { media: "(prefers-color-scheme: dark)", color: "#050C18" },
   ],
 };
 
@@ -66,7 +74,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
-      <body className={`${dmsans.className}`} suppressHydrationWarning>
+      <body className={`${dmsans.variable} ${mono.variable} font-sans`} suppressHydrationWarning>
         <StructuredData type="organization" />
         <StructuredData type="website" />
         <ThemeProvider

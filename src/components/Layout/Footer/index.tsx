@@ -1,113 +1,72 @@
 import Link from "next/link";
-import { Icon } from "@iconify/react";
-import {
-  companyLinks,
-  supportLink,
-  SolutionsItems,
-  linkedin,
-} from "@/app/api/data";
+import Image from "next/image";
+import { ProductItems, SolutionsItems, companyLinks, linkedin } from "@/app/api/data";
+import { LinkedIn, Mail, Phone } from "@/components/ui/Icons";
 
-const Footer = () => {
-  /**
-   *
-   * Footer Component Hooks.
-   */
+const EMAIL = "contact@ethery.tech";
+const PHONE = "+37494426764";
+const PHONE_DISPLAY = "+374 94 426764";
 
-  const phoneCall = "+37494426764";
+const linkCls = "inline-block py-1 text-foottext hover:text-white";
 
-  const emailTech = "contact@ethery.tech";
+const Footer = () => (
+  <footer className="border-t border-white/10 bg-night text-sm">
+    <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="lg:col-span-4">
+        <Link href="/" aria-label="Ethery Tech home" className="inline-flex min-h-11 items-center gap-2.5">
+          <Image src="/icon/logo_vector.svg" alt="" width={44} height={25} className="h-6 w-auto" />
+          <span className="text-[17px] font-semibold text-white">Ethery Tech</span>
+        </Link>
+        <p className="mt-3 max-w-xs leading-relaxed text-foottext">
+          Secure radio communication systems with intelligent frequency hopping and reliable real-time performance.
+        </p>
+        <Link href="/contact/?form=demo" className="btn-primary mt-6 min-h-11 px-5 text-sm">Request a demo</Link>
+      </div>
 
-  return (
-    <footer className="pt-5 bg-midnight_text relative   xl:after:block ">
-      <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-2">
+      <div className="lg:col-span-3">
+        <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-white/50">Products</h2>
+        <ul className="mt-4 grid gap-1">
+          {ProductItems.map((p) => (
+            <li key={p.id}><Link href={`/product/${p.id}/`} className={linkCls}>{p.title}</Link></li>
+          ))}
+        </ul>
+      </div>
 
-        <div className="grid grid-cols-12 sm:mb-16 mb-8 pt-8 gap-4 relative lg:before:block ">
-          {/* Solutions */}
-          <div className="md:col-span-4 col-span-6 mb-4 md:mb-0">
-            <h4 className="text-18 leading-normal text-white dark:text-white mb-3">
-              Solutions
-            </h4>
-            <ul>
-              {SolutionsItems.map((item, index) => (
-                <li key={index} className="pb-1">
-                  <Link
-                    href={`/solution/${item.id}`}
-                    className="inline-block py-1 text-foottext text-16 hover:text-white"
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {/* Company */}
+      <div className="lg:col-span-3">
+        <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-white/50">Solutions</h2>
+        <ul className="mt-4 grid gap-1">
+          {SolutionsItems.map((s) => (
+            <li key={s.id}><Link href={`/solution/${s.id}/`} className={linkCls}>{s.title}</Link></li>
+          ))}
+        </ul>
+      </div>
 
-          <div className="md:col-span-3 col-span-6 mb-4 md:mb-0">
-            <h4 className="text-18 leading-normal text-white dark:text-white mb-3">Company</h4>
-            <ul>
-              {companyLinks.map((item, index) => (
-                <li key={index} className="pb-1">
-                  <Link
-                    href={item.href}
-                    className="inline-block py-1 text-foottext text-16 hover:text-white"
-                  >
-                    {item.link}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div className="lg:col-span-2">
+        <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-white/50">Company</h2>
+        <ul className="mt-4 grid gap-1">
+          {companyLinks.map((c) => (
+            <li key={c.href}><Link href={`${c.href}/`} className={linkCls}>{c.link}</Link></li>
+          ))}
+          <li><Link href="/contact/" className={linkCls}>Contact Us</Link></li>
+        </ul>
+      </div>
+    </div>
 
-          {/* Support */}
-          <div className="md:col-span-3 col-span-6 mb-4 md:mb-0">
-            <h4 className="text-18 leading-normal text-white dark:text-white mb-3">Support</h4>
-            <ul>
-              {supportLink.map((item, index) => (
-                <li key={index} className="pb-1">
-                  <Link
-                    href={item.href}
-                    className="inline-block py-1 text-foottext text-16 hover:text-white"
-                  >
-                    {item.link}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="flex flex-col  md:justify-between md:flex-row items-center">
-          <div className="flex items-center sm:flex-row flex-col justify-between md:py-10 ">
-            <p className="text-16 text-foottext sm:mb-0 mb-4">
-              © {new Date().getFullYear()} Ethery Tech.{" "}
-              <Link
-                href={`mailto:${emailTech}`}
-                className="inline-flex items-center py-1 text-16 hover:text-white"
-              >
-                <span>{emailTech}</span>
-              </Link>{" "} {" "}
-              |{" "}
-              <Link href={`tel:${phoneCall}`} className="inline-block py-1 text-16 hover:text-white">
-                <span>{phoneCall}</span>
-              </Link>
-            </p>
-          </div>
-          <div className="flex gap-4 my-4 lg:mt-0">
-            {linkedin && (
-              <Link
-                href={linkedin}
-                className="flex h-11 w-11 items-center justify-center text-foottext hover:text-white"
-                aria-label="Ethery Tech on LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon icon="fa6-brands:linkedin" width="32" height="32" />
-              </Link>
-            )}
-          </div>
+    <div className="border-t border-white/10">
+      <div className="container-x flex flex-col gap-4 py-6 text-foottext md:flex-row md:items-center md:justify-between">
+        <p>© {new Date().getFullYear()} Ethery Tech. All rights reserved.</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center gap-2 hover:text-white"><Mail /> {EMAIL}</a>
+          <a href={`tel:${PHONE}`} className="inline-flex min-h-11 items-center gap-2 hover:text-white"><Phone /> {PHONE_DISPLAY}</a>
+          {linkedin && (
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Ethery Tech on LinkedIn" className="inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-white/5 hover:text-white">
+              <LinkedIn />
+            </a>
+          )}
         </div>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;
