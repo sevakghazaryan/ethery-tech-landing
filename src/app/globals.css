@@ -1,7 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import '../Style/style.css';
 
 
 html {
@@ -135,5 +134,62 @@ html {
         background:
             radial-gradient(640px 320px at 75% 15%, rgba(37, 99, 235, .30), transparent 70%),
             radial-gradient(520px 260px at 5% 95%, rgba(56, 189, 248, .10), transparent 70%);
+    }
+}
+
+/* Product spec sheet: print the product page as a clean, light, single document. */
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+    html,
+    body {
+        background: #fff !important;
+    }
+    .print-sheet,
+    .print-sheet * {
+        color: #0B1B2E !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-color: #D5DDE8 !important;
+    }
+    .print-sheet .bg-grid,
+    .print-sheet .bg-glow {
+        display: none !important;
+    }
+    .print-sheet section {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    .print-sheet .container-x {
+        padding: 6px 0 !important;
+    }
+    .print-sheet h1 {
+        margin-top: 0 !important;
+    }
+    .print-sheet li,
+    .print-sheet dl > div {
+        break-inside: avoid;
+    }
+}
+
+/* One consistent grade over stock photography so mixed photos read as one brand.
+   In the components layer so utilities such as "absolute" still win. */
+@layer components {
+    .photo-tone {
+        position: relative;
+        isolation: isolate;
+    }
+    .photo-tone img {
+        filter: saturate(0.85) contrast(1.04);
+    }
+    .photo-tone::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(37, 99, 235, 0.10), rgba(8, 22, 43, 0.28));
+        mix-blend-mode: multiply;
     }
 }

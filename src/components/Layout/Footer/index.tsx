@@ -12,7 +12,7 @@ const headCls = "font-mono text-xs uppercase tracking-[0.16em] text-white/50";
 // Same columns and wording as before (Solutions, Company, Support), plus a
 // Products column so every product page is one click from anywhere.
 const Footer = () => (
-  <footer className="border-t border-white/10 bg-night text-sm">
+  <footer className="border-t border-white/10 bg-night text-sm print:hidden">
     <div className="container-x grid grid-cols-2 gap-10 py-14 lg:grid-cols-12">
       <div className="col-span-2 lg:col-span-3">
         <Link href="/" aria-label="Ethery Tech home" className="inline-flex min-h-11 items-center gap-2.5">

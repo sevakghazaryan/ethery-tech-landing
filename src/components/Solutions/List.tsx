@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SolutionsItems } from "@/app/api/data";
+import { photoFocus } from "@/app/api/catalog";
 import { ArrowRight } from "@/components/ui/Icons";
 
 // Solutions overview: one row per mission area with its recommended products.
@@ -14,8 +15,8 @@ const List = () => (
         {SolutionsItems.map((s, i) => (
           <li key={s.id} className="card overflow-hidden">
             <div className="grid lg:grid-cols-2">
-              <div className={`relative min-h-[240px] ${i % 2 ? "lg:order-2" : ""}`}>
-                <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <div className={`photo-tone relative min-h-[240px] overflow-hidden ${i % 2 ? "lg:order-2" : ""}`}>
+                <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className={`object-cover ${photoFocus[s.id] ?? ""}`} />
               </div>
               <div className="flex flex-col p-6 sm:p-10">
                 <h3 className="text-2xl font-bold text-ink dark:text-white">{s.title}</h3>

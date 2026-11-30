@@ -17,6 +17,10 @@ type ProductFacts = {
   /** Comparison-table cells, copied from the features list. */
   range: string;
   dataRate: string;
+  /** Operating mode / topology, from the features or description. */
+  mode: string;
+  /** What it is built for, from the features. */
+  builtFor: string;
 };
 
 export const productFacts: Record<string, ProductFacts> = {
@@ -30,6 +34,8 @@ export const productFacts: Record<string, ProductFacts> = {
     ],
     range: "5 km (handheld–base), 10 km (base–base/endpoint)",
     dataRate: "0.35 Mbps (mobile), 0.7 Mbps (base/endpoint)",
+    mode: "Frequency hopping with encryption",
+    builtFor: "Defense, industrial, and field deployments",
   },
   "et-net-200": {
     keySpec: "Real-time voice",
@@ -41,6 +47,8 @@ export const productFacts: Record<string, ProductFacts> = {
     ],
     range: "5 km (handheld–base), 10 km (base–base/endpoint)",
     dataRate: "0.35 Mbps (mobile), 0.7 Mbps (base/endpoint)",
+    mode: "Frequency hopping with encryption",
+    builtFor: "Field teams requiring both data and live voice communication",
   },
   "et-dmr-100": {
     keySpec: "MIL-STD-810G",
@@ -49,8 +57,10 @@ export const productFacts: Record<string, ProductFacts> = {
       { value: "Up to 5 km", label: "obstructed or urban areas" },
       { value: "MIL-STD-810G", label: "compliant" },
     ],
-    range: "Up to 50 km line-of-sight; up to 5 km obstructed or urban",
+    range: "Up to 50 km in line-of-sight environments; up to 5 km obstructed or urban areas",
     dataRate: "—",
+    mode: "Single-band or FHSS modes",
+    builtFor: "Field and tactical use",
   },
   "et-air-100": {
     keySpec: "Coverage up to 100 km",
@@ -61,6 +71,8 @@ export const productFacts: Record<string, ProductFacts> = {
     ],
     range: "Up to 100 km",
     dataRate: "2.2 Mbps (single-band), 0.7 Mbps (frequency-hopping)",
+    mode: "Single-band or frequency-hopping operation",
+    builtFor: "UAV integration",
   },
   "et-industrial-100": {
     keySpec: "Up to 2 km",
@@ -70,6 +82,8 @@ export const productFacts: Record<string, ProductFacts> = {
     ],
     range: "Up to 2 km",
     dataRate: "—",
+    mode: "Point-to-point or point-to-multipoint links",
+    builtFor: "Industrial automation, monitoring, and control",
   },
   "et-bridge-100": {
     keySpec: "Up to 50 km",
@@ -79,6 +93,8 @@ export const productFacts: Record<string, ProductFacts> = {
     ],
     range: "Extends network coverage up to 50 km",
     dataRate: "—",
+    mode: "Frequency-hopping or single-band mode",
+    builtFor: "Rugged or obstructed areas",
   },
   "et-meter-100": {
     keySpec: "Battery life up to 15 years",
@@ -88,12 +104,16 @@ export const productFacts: Record<string, ProductFacts> = {
     ],
     range: "—",
     dataRate: "—",
+    mode: "Mesh network topologies",
+    builtFor: "Electricity, water, or gas utilities",
   },
   "et-platform-100": {
     keySpec: "Hardware + software",
     highlights: [],
     range: "—",
     dataRate: "—",
+    mode: "Configurable for different communication needs (control, data, telemetry)",
+    builtFor: "Custom product development",
   },
 };
 
@@ -120,3 +140,12 @@ export function summaryOf(solution: Solution): string {
   return solution.details.split(/(?<=[.!?])\s+/)[0];
 }
 
+
+/** Focal point / zoom per solution photo, so small crops keep the subject in frame. */
+export const photoFocus: Record<string, string> = {
+  "defense-military": "object-[62%_35%]",
+  "uav-drone": "object-[50%_78%]",
+  "industrial-automation": "object-[72%_30%]",
+  "energy-utilities": "object-center",
+  "oem-solutions": "object-center",
+};

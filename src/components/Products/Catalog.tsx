@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ProductItems, ProductSections } from "@/app/api/data";
-import { familyAnchor, familyOf, productFacts } from "@/app/api/catalog";
+import { familyAnchor, productFacts } from "@/app/api/catalog";
 import ProductCard from "@/components/ui/ProductCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -44,11 +43,19 @@ const Catalog = () => (
               <li key={p.id} className="card p-4">
                 <Link href={`/product/${p.id}/`} className="inline-block py-1 font-semibold text-brand dark:text-brand-light">{p.title}</Link>
                 <p className="text-sm text-steel dark:text-slate-400">{p.subTitle}</p>
-                <dl className="mt-3 grid grid-cols-[88px_1fr] gap-x-3 gap-y-1 text-sm">
+                <dl className="mt-3 grid grid-cols-[96px_1fr] gap-x-3 gap-y-1.5 text-sm">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-steel dark:text-slate-400">Range</dt>
                   <dd className="text-ink dark:text-slate-200">{f?.range ?? "—"}</dd>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-steel dark:text-slate-400">Data rate</dt>
-                  <dd className="text-ink dark:text-slate-200">{f?.dataRate ?? "—"}</dd>
+                  {f?.dataRate && f.dataRate !== "—" && (
+                    <>
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-steel dark:text-slate-400">Data rate</dt>
+                      <dd className="text-ink dark:text-slate-200">{f.dataRate}</dd>
+                    </>
+                  )}
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-steel dark:text-slate-400">Mode</dt>
+                  <dd className="text-ink dark:text-slate-200">{f?.mode}</dd>
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-steel dark:text-slate-400">Built for</dt>
+                  <dd className="text-ink dark:text-slate-200">{f?.builtFor}</dd>
                 </dl>
               </li>
             );
@@ -62,9 +69,9 @@ const Catalog = () => (
             <thead className="bg-mist font-mono text-[11px] uppercase tracking-[0.12em] text-steel dark:bg-panel dark:text-slate-400">
               <tr>
                 <th scope="col" className="px-5 py-3.5 font-medium">Product</th>
-                <th scope="col" className="px-5 py-3.5 font-medium">Family</th>
-                <th scope="col" className="px-5 py-3.5 font-medium">Range</th>
-                <th scope="col" className="px-5 py-3.5 font-medium">Data rate</th>
+                <th scope="col" className="px-5 py-3.5 font-medium">Range / data rate</th>
+                <th scope="col" className="px-5 py-3.5 font-medium">Operating mode</th>
+                <th scope="col" className="px-5 py-3.5 font-medium">Built for</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/10 dark:divide-line">
@@ -76,16 +83,19 @@ const Catalog = () => (
                       <Link href={`/product/${p.id}/`} className="inline-block py-1 text-brand hover:underline dark:text-brand-light">{p.title}</Link>
                       <span className="block text-sm font-normal text-steel dark:text-slate-400">{p.subTitle}</span>
                     </th>
-                    <td className="px-5 py-4 text-steel dark:text-slate-300">{familyOf(p.id)}</td>
-                    <td className="px-5 py-4 text-ink dark:text-slate-200">{f?.range ?? "—"}</td>
-                    <td className="px-5 py-4 text-ink dark:text-slate-200">{f?.dataRate ?? "—"}</td>
+                    <td className="px-5 py-4 text-ink dark:text-slate-200">
+                      {f?.range ?? "—"}
+                      {f?.dataRate && f.dataRate !== "—" && <span className="mt-1 block text-sm text-steel dark:text-slate-400">{f.dataRate}</span>}
+                    </td>
+                    <td className="px-5 py-4 text-ink dark:text-slate-200">{f?.mode}</td>
+                    <td className="px-5 py-4 text-steel dark:text-slate-300">{f?.builtFor}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-steel dark:text-slate-400">— not specified. Figures are taken from each product’s key features.</p>
+        <p className="mt-3 text-sm text-steel dark:text-slate-400">All values are taken from each product’s published features. “—” means not specified.</p>
       </div>
     </section>
 
@@ -94,21 +104,18 @@ const Catalog = () => (
       const products = section.relatedProducts.map((r) => byId(r.link)).filter(Boolean) as typeof ProductItems;
       return (
         <section key={section.title} id={anchor} aria-labelledby={`${anchor}-title`} className={`section scroll-mt-32 ${i % 2 === 0 ? "surface-alt" : ""}`}>
-          <div className="container-x grid items-center gap-10 lg:grid-cols-2">
-            <div className={section.reverse ? "lg:order-2" : ""}>
+          <div className="container-x grid items-start gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
+            <div className="min-w-0 lg:sticky lg:top-40">
               <h2 id={`${anchor}-title`} className="h-section">{section.title.trim()}</h2>
               <p className="body-copy mt-4">{section.description}</p>
-              <ul className="mt-8 grid gap-3">
-                {products.map((p) => (
-                  <li key={p.id}>
-                    <ProductCard variant="row" id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} />
-                  </li>
-                ))}
-              </ul>
             </div>
-            <div className={`overflow-hidden rounded-3xl border border-ink/10 dark:border-line ${section.reverse ? "lg:order-1" : ""}`}>
-              <Image src={section.image} alt={section.title.trim()} width={1374} height={916} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
-            </div>
+            <ul className={`grid gap-4 ${products.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}>
+              {products.map((p) => (
+                <li key={p.id}>
+                  <ProductCard id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       );

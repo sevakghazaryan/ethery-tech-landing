@@ -150,7 +150,7 @@ const Header: FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-night text-white">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-night text-white print:hidden">
       <div className="container-x flex h-16 items-center justify-between gap-6 md:h-[72px]">
         <Link href="/" aria-label="Ethery Tech home" className="flex min-h-11 shrink-0 items-center gap-2.5">
           <Image src="/icon/logo_vector.svg" alt="" width={44} height={25} className="h-6 w-auto" priority />

@@ -20,7 +20,7 @@ const Story = () => (
             <b className="font-semibold text-ink dark:text-white">control over every transmission.</b> Our radio communication systems are engineered to keep people, processes, and missions safe - no matter the environment.
           </p>
         </div>
-        <div className="overflow-hidden rounded-3xl border border-ink/10 dark:border-line">
+        <div className="photo-tone overflow-hidden rounded-3xl border border-ink/10 dark:border-line">
           <Image src="/images/about/about.webp" alt="About Ethery Tech - radio communication technology company" width={1336} height={1336} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
         </div>
       </div>

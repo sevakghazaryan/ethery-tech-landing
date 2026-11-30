@@ -22,7 +22,7 @@ const PageHero = ({ title, titleTag: TitleTag = "h1", eyebrow, lead, breadcrumbs
     <div aria-hidden="true" className="absolute inset-0 bg-glow" />
     <div className={`container-x relative grid gap-10 py-12 md:py-16 ${media ? "lg:grid-cols-[1.1fr_1fr] lg:items-center" : ""}`}>
       <div className="min-w-0">
-        <nav aria-label="Breadcrumb">
+        <nav aria-label="Breadcrumb" className="print:hidden">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/60">
             {breadcrumbs.map((c, i) => (
               <li key={i} className="flex items-center gap-2">
@@ -41,7 +41,7 @@ const PageHero = ({ title, titleTag: TitleTag = "h1", eyebrow, lead, breadcrumbs
           {title}
         </TitleTag>
         {lead && <div className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">{lead}</div>}
-        {actions && <div className="mt-8 flex flex-col gap-3 sm:flex-row">{actions}</div>}
+        {actions && <div className="mt-8 flex flex-col gap-3 sm:flex-row print:hidden">{actions}</div>}
       </div>
       {media && <div className="min-w-0">{media}</div>}
     </div>

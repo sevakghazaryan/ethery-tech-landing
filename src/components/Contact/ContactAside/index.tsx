@@ -5,7 +5,7 @@ import { LinkedIn, Mail, Phone } from "@/components/ui/Icons";
 // Side panel next to every contact form: direct channels for people who prefer them.
 const ContactAside = () => (
   <aside className="min-w-0 space-y-5">
-    <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-ink/10 dark:border-line">
+    <div className="photo-tone relative aspect-[4/3] overflow-hidden rounded-3xl border border-ink/10 dark:border-line">
       <Image src="/images/contact-page/contact.webp" alt="Contact" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
     </div>
     <div className="card p-6">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import ProductCard from "@/components/ui/ProductCard";
 import { ArrowRight, Check, Mail } from "@/components/ui/Icons";
+import PrintButton from "@/components/ui/PrintButton";
 import { familyAnchor, familyOf, productFacts, solutionsUsing } from "@/app/api/catalog";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import type { Metadata } from "next";
@@ -111,7 +112,12 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
   const others = ProductItems.filter((item) => item.id !== product.id);
 
   return (
-    <main>
+    <main className="print-sheet">
+      {/* Print-only letterhead for the spec sheet */}
+      <div className="hidden print:mb-6 print:flex print:items-center print:justify-between print:border-b print:pb-3">
+        <span className="text-lg font-semibold">Ethery Tech</span>
+        <span className="font-mono text-xs">Product specification · {SITE_URL.replace(/^https?:\/\//, "")}/product/{product.id}/</span>
+      </div>
       <PageHero
         title={product.title}
         eyebrow={family}
@@ -124,12 +130,12 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
         ]}
         actions={
           <>
-            <Link href="/contact/?form=demo" className="btn-primary">Request demo <ArrowRight /></Link>
+            <Link href={`/contact/?form=demo&product=${product.id}`} className="btn-primary">Request demo <ArrowRight /></Link>
             <Link href="/products/#at-a-glance" className="btn-on-dark">Compare products</Link>
           </>
         }
         media={
-          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl">
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl print:w-[80mm]">
             <Image src={product.image} alt={product.title} width={1374} height={916} priority sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
           </div>
         }
@@ -137,9 +143,9 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
 
       {facts && facts.highlights.length > 0 && (
         <section aria-label="Key figures" className="border-b border-ink/10 bg-mist dark:border-line dark:bg-[#0A1A31]">
-          <dl className={`container-x grid grid-cols-2 gap-x-6 ${facts.highlights.length === 4 ? "lg:grid-cols-4" : facts.highlights.length === 3 ? "lg:grid-cols-3" : ""}`}>
+          <dl className={`container-x grid grid-cols-2 gap-x-6 ${facts.highlights.length === 4 ? "lg:grid-cols-4 print:grid-cols-4" : facts.highlights.length === 3 ? "lg:grid-cols-3 print:grid-cols-3" : ""}`}>
             {facts.highlights.map((h) => (
-              <div key={h.label} className="flex flex-col py-6 pr-4">
+              <div key={h.label} className="flex flex-col py-6 pr-4 print:py-2">
                 <dt className="order-last mt-1 text-sm text-steel dark:text-slate-400">{h.label}</dt>
                 <dd className="text-xl font-bold text-ink sm:text-2xl lg:text-3xl dark:text-white">{h.value}</dd>
               </div>
@@ -170,11 +176,12 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
 
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start print:hidden">
           <div className="card p-6">
             <p className="text-lg font-semibold text-ink dark:text-white">Request demo</p>
             <p className="mt-2 text-sm leading-relaxed text-steel dark:text-slate-300">Discover how our radio systems can support your mission. Schedule a personalized demo with our team.</p>
-            <Link href="/contact/?form=demo" className="btn-primary mt-5 w-full">Request Now</Link>
+            <Link href={`/contact/?form=demo&product=${product.id}`} className="btn-primary mt-5 w-full">Request Now</Link>
+            <PrintButton className="btn-secondary mt-3 w-full" />
             <a href="mailto:contact@ethery.tech" className="mt-3 flex min-h-11 items-center justify-center gap-2 text-sm text-steel hover:text-ink dark:text-slate-300 dark:hover:text-white"><Mail /> contact@ethery.tech</a>
           </div>
           {usedIn.length > 0 && (
@@ -194,7 +201,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
         </aside>
       </div>
 
-      <section aria-labelledby="other-products" className="section surface-alt">
+      <section aria-labelledby="other-products" className="section surface-alt print:hidden">
         <div className="container-x">
           <h2 id="other-products" className="h-section">Other Products</h2>
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -206,6 +213,10 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
           </ul>
         </div>
       </section>
+      {/* Print-only contact line */}
+      <p className="hidden print:mt-8 print:block print:border-t print:pt-3 print:text-sm">
+        Ethery Tech · contact@ethery.tech · +37494426764 · {SITE_URL.replace(/^https?:\/\//, "")}
+      </p>
     </main>
   );
 }

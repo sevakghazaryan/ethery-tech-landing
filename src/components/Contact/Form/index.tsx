@@ -1,6 +1,9 @@
 "use client";
 
-import React, { Fragment, useState, useRef } from "react";
+import React, { Fragment, useState, useRef, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import { ProductItems } from "@/app/api/data";
+import { familyOf } from "@/app/api/catalog";
 import ModalDemo from "@/components/Modals/SuccesDemo";
 import ContactAside from "@/components/Contact/ContactAside";
 import { parseApiResponse } from "@/utils/parseApiResponse";
@@ -23,12 +26,29 @@ const ContactForm = () => {
 
   const interestOptions = [
     "Integrated Radio Systems",
+    "Handheld Digital Radios",
     "UAV Radio Modules",
     "Industrial Radios",
     "Repeaters",
     "Smart Metering",
     "OEM Solutions",
   ];
+
+  // Coming from a product page (?product=et-air-100): preselect that product's
+  // family as the area of interest and name the product in the message.
+  const searchParams = useSearchParams();
+  const productParam = searchParams.get("product");
+  useEffect(() => {
+    const product = ProductItems.find((p) => p.id === productParam);
+    if (!product) return;
+    const family = familyOf(product.id);
+    setFormData((prev) => ({
+      ...prev,
+      interest: interestOptions.includes(family) ? family : prev.interest,
+      message: prev.message || `Product of interest: ${product.title}`,
+    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productParam]);
 
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};

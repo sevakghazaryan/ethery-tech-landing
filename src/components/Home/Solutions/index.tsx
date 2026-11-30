@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SolutionsItems } from "@/app/api/data";
-import { summaryOf } from "@/app/api/catalog";
+import { photoFocus, summaryOf } from "@/app/api/catalog";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ArrowRight } from "@/components/ui/Icons";
 
@@ -21,8 +21,10 @@ const Solutions = () => (
         {SolutionsItems.map((s, i) => (
           <li key={s.id} className={i === 0 ? "md:col-span-2 lg:row-span-2" : ""}>
             <Link href={`/solution/${s.id}/`} className="group relative block h-full min-h-[240px] overflow-hidden rounded-2xl bg-night">
-              <Image src={s.image} alt="" fill sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"} className="object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-90 motion-reduce:transform-none" />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night via-night/75 to-night/10" />
+              <div className="photo-tone absolute inset-0">
+                <Image src={s.image} alt="" fill sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"} className={`object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transform-none ${photoFocus[s.id] ?? ""}`} />
+              </div>
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/55 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
                 <h3 className={`font-semibold ${i === 0 ? "text-2xl" : "text-lg"}`}>{s.title}</h3>
                 {i === 0 && <p className="mt-1 max-w-md text-sm leading-relaxed text-white/75">{summaryOf(s)}</p>}

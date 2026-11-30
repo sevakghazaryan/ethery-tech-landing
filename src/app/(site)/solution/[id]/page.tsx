@@ -7,7 +7,7 @@ import PageHero from "@/components/ui/PageHero";
 import ProductCard from "@/components/ui/ProductCard";
 import CtaBand from "@/components/ui/CtaBand";
 import { ArrowRight } from "@/components/ui/Icons";
-import { productFacts } from "@/app/api/catalog";
+import { photoFocus, productFacts } from "@/app/api/catalog";
 import { ProductItems } from "@/app/api/data";
 import {notFound} from "next/navigation";
 
@@ -114,8 +114,8 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
                     </>
                 }
                 media={
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
-                        <Image src={product.image} alt={product.title} fill priority sizes="(min-width: 1024px) 560px, 100vw" className="object-cover"/>
+                    <div className="photo-tone relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
+                        <Image src={product.image} alt={product.title} fill priority sizes="(min-width: 1024px) 560px, 100vw" className={`object-cover ${photoFocus[product.id] ?? ""}`}/>
                     </div>
                 }
             />

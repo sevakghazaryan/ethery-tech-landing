@@ -29,7 +29,7 @@ const Join = () => (
           <p className="text-steel dark:text-slate-300">Let&apos;s build something meaningful together.</p>
         </div>
       </div>
-      <div className="overflow-hidden rounded-3xl border border-ink/10 dark:border-line">
+      <div className="photo-tone overflow-hidden rounded-3xl border border-ink/10 dark:border-line">
         <Image src="/images/careers/careers.webp" alt="Join Ethery Tech team - career opportunities in radio communication technology" width={1120} height={1671} sizes="(min-width: 1024px) 45vw, 100vw" className="h-auto w-full" />
       </div>
     </div>

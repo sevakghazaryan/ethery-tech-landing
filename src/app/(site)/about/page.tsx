@@ -35,10 +35,10 @@ export default function AboutUs() {
         showEmail={false}
         media={
           <Image
-            src="/images/about/radio-two-transparent.png"
+            src="/images/about/radio-two-transparent.webp"
             alt="Ethery Tech tactical radio communication device"
-            width={1024}
-            height={1024}
+            width={800}
+            height={800}
             sizes="(min-width: 1024px) 380px, 70vw"
             className="h-auto w-full max-w-[340px]"
           />
