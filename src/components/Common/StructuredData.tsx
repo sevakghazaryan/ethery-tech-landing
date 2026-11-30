@@ -1,9 +1,8 @@
-import Script from "next/script";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, DEFAULT_OG_IMAGE } from "@/utils/seo";
 
 interface StructuredDataProps {
-  type?: "organization" | "website" | "breadcrumb";
-  data?: any;
+  type?: "organization" | "website" | "breadcrumb" | "person";
+  data?: Record<string, unknown>;
 }
 
 export default function StructuredData({ type = "organization", data }: StructuredDataProps) {
@@ -58,15 +57,15 @@ export default function StructuredData({ type = "organization", data }: Structur
     }
   };
 
+  // Rendered as a plain server-side <script> so the JSON-LD is present in the
+  // static HTML that crawlers download. next/script would only inject it from
+  // client-side JavaScript. "<" is escaped so data cannot close the tag early.
   return (
-    <Script
-      id={`structured-data-${type}`}
+    <script
       type="application/ld+json"
-      strategy="beforeInteractive"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(getStructuredData()),
+        __html: JSON.stringify(getStructuredData()).replace(/</g, "\\u003c"),
       }}
     />
   );
 }
-
