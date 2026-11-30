@@ -25,7 +25,7 @@ const Solutions = () => (
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night via-night/75 to-night/10" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
                 <h3 className={`font-semibold ${i === 0 ? "text-2xl" : "text-lg"}`}>{s.title}</h3>
-                <p className={`mt-1 text-sm leading-relaxed text-white/75 ${i === 0 ? "max-w-md" : "line-clamp-2"}`}>{summaryOf(s)}</p>
+                {i === 0 && <p className="mt-1 max-w-md text-sm leading-relaxed text-white/75">{summaryOf(s)}</p>}
                 <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand-light">Explore <ArrowRight width={16} height={16} /></span>
               </div>
             </Link>

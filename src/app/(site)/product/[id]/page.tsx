@@ -157,7 +157,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
           </section>
 
           <section aria-labelledby="features">
-            <h2 id="features" className="text-2xl font-bold text-ink dark:text-white">{product.sectionTitle.replace(/:$/, "")}</h2>
+            <h2 id="features" className="text-2xl font-bold text-ink dark:text-white">{product.sectionTitle}</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {product.features.map((feature) => (
                 <li key={feature} className="flex gap-3 rounded-xl border border-ink/10 p-4 dark:border-line">
@@ -197,7 +197,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
       <section aria-labelledby="other-products" className="section surface-alt">
         <div className="container-x">
           <h2 id="other-products" className="h-section">Other Products</h2>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {others.map((item) => (
               <li key={item.id}>
                 <ProductCard id={item.id} title={item.title} subTitle={item.subTitle} image={item.image} keySpec={productFacts[item.id]?.keySpec} />

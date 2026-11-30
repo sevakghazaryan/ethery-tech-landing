@@ -37,14 +37,23 @@ const ThemeButton: FC = () => {
 const DesktopMenu: FC<{ group: NavGroup; path: string }> = ({ group, path }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  // Set when a mouse hover opened the menu, so the click that usually follows
+  // keeps it open instead of toggling it shut. Touch and pen never hover-open.
+  const hoverOpened = useRef(false);
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", onDown);
+    const onDown = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const hadFocus = ref.current?.contains(document.activeElement);
+      setOpen(false);
+      if (hadFocus) btnRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
   }, [open]);
 
   useEffect(() => setOpen(false), [path]);
@@ -60,12 +69,21 @@ const DesktopMenu: FC<{ group: NavGroup; path: string }> = ({ group, path }) => 
   }
 
   return (
-    <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <div
+      ref={ref}
+      className="relative"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") { hoverOpened.current = true; setOpen(true); } }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") { hoverOpened.current = false; setOpen(false); } }}
+      onBlur={(e) => { if (!ref.current?.contains(e.relatedTarget as Node)) setOpen(false); }}
+    >
       <button
+        ref={btnRef}
         type="button"
         aria-expanded={open}
-        aria-haspopup="true"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (hoverOpened.current) { hoverOpened.current = false; setOpen(true); }
+          else setOpen((o) => !o);
+        }}
         className={`flex h-11 items-center gap-1 rounded-lg px-3 text-[15px] hover:text-white ${active ? "text-white" : "text-white/70"}`}
       >
         {group.label}
@@ -100,16 +118,36 @@ const DesktopMenu: FC<{ group: NavGroup; path: string }> = ({ group, path }) => 
 const Header: FC = () => {
   const path = usePathname() || "/";
   const [open, setOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setOpen(false), [path]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    // Move focus into the drawer, keep Tab inside it, and give focus back on close.
+    const first = drawerRef.current?.querySelector<HTMLElement>("a, summary, button");
+    requestAnimationFrame(() => requestAnimationFrame(() => first?.focus()));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); menuBtnRef.current?.focus(); return; }
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const items = [menuBtnRef.current, ...Array.from(drawerRef.current.querySelectorAll<HTMLElement>("a, summary, button"))].filter(
+        (el): el is HTMLElement => !!el && el.offsetParent !== null
+      );
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1]?.focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0]?.focus(); }
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+
+  // Any link in the drawer closes it, including links to the current page
+  // (for example "Request demo" while already on /contact/).
+  const onDrawerClick = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a")) setOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-night text-white">
@@ -131,6 +169,7 @@ const Header: FC = () => {
             Request demo
           </Link>
           <button
+            ref={menuBtnRef}
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -148,7 +187,9 @@ const Header: FC = () => {
       {/* Mobile drawer: full-height panel below the bar; hidden (and out of the tab order) when closed. */}
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-white/10 bg-night transition-[opacity,visibility] duration-200 md:top-[72px] lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+        ref={drawerRef}
+        onClick={onDrawerClick}
+        className={`fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-white/10 bg-night duration-200 md:top-[72px] lg:hidden ${open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]"}`}
       >
         <nav aria-label="Mobile" className="container-x flex flex-col py-4">
           <p className="eyebrow-on-dark pb-2">Menu</p>

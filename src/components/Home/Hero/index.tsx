@@ -16,7 +16,7 @@ const Hero = () => (
     <div aria-hidden="true" className="absolute inset-0 bg-glow" />
     <div className="container-x relative grid items-center gap-8 pb-10 pt-10 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-16 lg:pt-20">
       <div className="min-w-0">
-        <p className="eyebrow-on-dark flex flex-wrap gap-x-2"><span className="whitespace-nowrap">Frequency hopping ·</span><span className="whitespace-nowrap">Encryption ·</span><span className="whitespace-nowrap">Real-time</span></p>
+        <p className="eyebrow-on-dark flex flex-wrap gap-x-2"><span className="whitespace-nowrap"><span className="sm:hidden">FHSS</span><span className="hidden sm:inline">Frequency hopping</span> ·</span><span className="whitespace-nowrap">Encryption ·</span><span className="whitespace-nowrap">Real-time</span></p>
         <h1 className="mt-5 text-[40px] font-bold leading-[1.04] tracking-[-0.02em] sm:text-6xl">
           Radio Systems, Redefined by Simplicity
         </h1>
@@ -48,7 +48,7 @@ const Hero = () => (
           {proof.map((p) => (
             <div key={p.value} className="flex flex-col bg-night px-4 py-5 sm:py-6 [&:nth-child(odd)]:pl-0 lg:[&:nth-child(odd)]:pl-4 lg:first:!pl-0">
               <dt className="order-last mt-1 text-sm text-white/65">{p.label}</dt>
-              <dd className="text-lg font-bold sm:text-2xl lg:text-3xl">{p.value}</dd>
+              <dd className="whitespace-nowrap text-lg font-bold sm:text-2xl xl:text-3xl">{p.value}</dd>
             </div>
           ))}
         </dl>

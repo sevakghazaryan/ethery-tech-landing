@@ -31,8 +31,13 @@ const Catalog = () => (
           title={<>Advanced Radio Communication Systems - <span className="text-brand dark:text-brand-light">Unified, Secure and Mission-Ready</span></>}
           intro="Next-generation radio communication systems connecting defense units, UAVs, industrial automation, and smart-utility networks. Our modular hardware and intelligent software deliver encrypted, long-range, and reliable data, voice and control links. Scalable, rugged, and easy to deploy - our systems form a complete platform for secure communication across any environment."
         />
-        {/* Phones: one card per product */}
-        <ul className="mt-10 grid gap-3 md:hidden">
+        {/* Phones: one card per product, collapsed by default to keep the page short */}
+        <details className="group mt-8 md:hidden">
+          <summary className="btn-secondary w-full cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">Compare all {ProductItems.length} products</span>
+            <span className="hidden group-open:inline">Hide comparison</span>
+          </summary>
+        <ul className="mt-4 grid gap-3">
           {ProductItems.map((p) => {
             const f = productFacts[p.id];
             return (
@@ -49,6 +54,7 @@ const Catalog = () => (
             );
           })}
         </ul>
+        </details>
         {/* Tablet and up: comparison table */}
         <div className="mt-10 hidden overflow-x-auto rounded-2xl border border-ink/10 md:block dark:border-line">
           <table className="w-full text-left text-[15px]">

@@ -17,7 +17,7 @@ const Products = () => (
         />
         <Link href="/products/" className="btn-secondary shrink-0">Compare all products <ArrowRight /></Link>
       </div>
-      <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {ProductItems.map((p) => (
           <li key={p.id}>
             <ProductCard id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} />

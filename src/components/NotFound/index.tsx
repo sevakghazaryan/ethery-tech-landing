@@ -62,8 +62,7 @@ const NotFound = () => (
           <path d="M300 130 H520" stroke="currentColor" strokeOpacity=".3" strokeWidth="3" strokeDasharray="2 10" strokeLinecap="round" />
           <text x="318" y="112" fontWeight="700" fontSize="88" className="fill-ink dark:fill-white" style={{ fontFamily: "var(--font-dm-sans)" }}>404</text>
         </svg>
-        <div className="mt-6 grid grid-cols-3 gap-3 font-mono text-[11px]">
-          <div className="rounded-lg bg-white p-3 dark:bg-night"><div className="text-steel dark:text-slate-500">PATH</div><div className="mt-1 text-ink dark:text-white">unknown</div></div>
+        <div className="mt-6 grid grid-cols-2 gap-3 font-mono text-[11px]">
           <div className="rounded-lg bg-white p-3 dark:bg-night"><div className="text-steel dark:text-slate-500">CODE</div><div className="mt-1 text-ink dark:text-white">404</div></div>
           <div className="rounded-lg bg-white p-3 dark:bg-night"><div className="text-steel dark:text-slate-500">STATUS</div><div className="mt-1 text-amber-700 dark:text-amber-400">NOT FOUND</div></div>
         </div>

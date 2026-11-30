@@ -7,6 +7,9 @@ import ContactForm from "../Form";
 import CareersForm from "../CarrersForm";
 import EmailForm from "../EmailForm";
 
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const ContactMain = () => {
   /**
    * Contact Main Component Hooks and variables.
@@ -29,13 +32,13 @@ const ContactMain = () => {
 
   const scrollToForm = () => {
     if (formSectionRef.current) {
-      formSectionRef.current.scrollIntoView({ behavior: "smooth" });
+      formSectionRef.current.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
     }
   };
 
   useEffect(() => {
     if (formFromQuery) {
-      setOpenForm(formFromQuery);
+      setOpenForm(["demo", "careers", "email"].includes(formFromQuery) ? formFromQuery : "demo");
       scrollToForm();
       scrollToElement(formFromQuery);
     }
@@ -46,7 +49,7 @@ const ContactMain = () => {
       const element = document.getElementById(id);
       if (element) {
         const y = element.getBoundingClientRect().top + window.scrollY + offset;
-        window.scrollTo({ top: y, behavior: "smooth" });
+        window.scrollTo({ top: y, behavior: prefersReducedMotion() ? "auto" : "smooth" });
       }
     }, 100);
   };

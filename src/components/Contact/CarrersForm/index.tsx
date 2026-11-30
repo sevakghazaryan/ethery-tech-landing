@@ -199,7 +199,7 @@ const CareersForm = () => {
                         } dark:border-dark_border dark:text-white dark:bg-transparent`}
                     />
                     {errors.from_name && (
-                        <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.from_name}</p>
+                        <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.from_name}</p>
                     )}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -217,7 +217,7 @@ const CareersForm = () => {
                         } dark:border-dark_border dark:text-white dark:bg-transparent`}
                     />
                     {errors.from_email && (
-                        <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.from_email}</p>
+                        <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.from_email}</p>
                     )}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -234,7 +234,7 @@ const CareersForm = () => {
                             errors.role ? "border-red-500" : "border-ink/15"
                         } dark:border-dark_border dark:text-white dark:bg-transparent`}
                     />
-                    {errors.role && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.role}</p>}
+                    {errors.role && <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.role}</p>}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
                     <label className="block text-sm font-medium text-ink mb-2 dark:text-slate-200">
@@ -271,7 +271,7 @@ const CareersForm = () => {
                         <span>{formData.cv ? formData.cv.name : "Upload your CV"}</span>
                       </label>
                     </div>
-                    {errors.cv && <p className="text-red-600 dark:text-red-400 text-sm mt-2">{errors.cv}</p>}
+                    {errors.cv && <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-2">{errors.cv}</p>}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
                     <label htmlFor="phone" className="pb-3 inline-block text-17">
@@ -326,13 +326,13 @@ const CareersForm = () => {
                     </label>
                   </div>
                   {errors.consent && (
-                      <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.consent}</p>
+                      <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.consent}</p>
                   )}
                   <div className="mx-0 my-2.5 w-full">
                     <button
                         type="submit"
                         disabled={loading}
-                        className="bg-primary rounded-lg text-white py-4 px-8 mt-4 inline-block hover:bg-blue-700 disabled:opacity-50"
+                        className="w-full sm:w-auto bg-primary rounded-lg text-white py-4 px-8 mt-4 inline-block hover:bg-blue-700 disabled:opacity-50"
                     >
                       {loading ? "Submitting..." : "Submit Application"}
                     </button>

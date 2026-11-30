@@ -131,11 +131,11 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
                     {product.priorities && product.priorities.length > 0 && (
                         <section aria-labelledby="priorities">
                             <h2 id="priorities" className="text-2xl font-bold text-ink dark:text-white">
-                                {product.sectionTitle ? product.sectionTitle.replace(/:$/, "") : "Key priorities"}
+                                {product.sectionTitle ?? "Key priorities"}
                             </h2>
                             <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                                 {product.priorities.map((priority) => (
-                                    <li key={priority.title} className="card p-5">
+                                    <li key={priority.title} className="card p-5 sm:[&:last-child:nth-child(odd)]:col-span-2">
                                         <h3 className="font-semibold text-ink dark:text-white">{priority.title}</h3>
                                         <p className="mt-1.5 text-[15px] leading-relaxed text-steel dark:text-slate-300">{priority.text}</p>
                                     </li>
@@ -172,7 +172,7 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
                 <section id="products" aria-labelledby="related-title" className="section surface-alt scroll-mt-24">
                     <div className="container-x">
                         <h2 id="related-title" className="h-section">Related Products</h2>
-                        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        <ul className={`mt-10 grid grid-cols-2 gap-3 sm:gap-5 ${related.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                             {related.map((item) => (
                                 <li key={item.id}>
                                     <ProductCard id={item.id} title={item.title} subTitle={item.subTitle} image={item.image} keySpec={productFacts[item.id]?.keySpec}/>

@@ -86,7 +86,7 @@ export const productFacts: Record<string, ProductFacts> = {
       { value: "Up to 15 years", label: "battery life" },
       { value: "Mesh", label: "network topologies" },
     ],
-    range: "Mesh network topologies",
+    range: "—",
     dataRate: "—",
   },
   "et-platform-100": {

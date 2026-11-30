@@ -163,7 +163,7 @@ const ContactForm = () => {
                 <form className="flex flex-wrap w-full m-auto justify-between" onSubmit={handleSubmit}>
                   {/* Global error (optional) */}
                   {errors._form && (
-                      <p className="w-full text-red-600 dark:text-red-400 text-sm mb-2">{errors._form}</p>
+                      <p role="alert" className="w-full text-red-600 dark:text-red-400 text-sm mb-2">{errors._form}</p>
                   )}
                   <div className="sm:flex gap-3 w-full">
                     <div className="mx-0 my-2.5 flex-1">
@@ -176,7 +176,7 @@ const ContactForm = () => {
                           onChange={handleChange}
                           className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.full_name ? "border-red-500" : "border-ink/15"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                       />
-                      {errors.full_name && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.full_name}</p>}
+                      {errors.full_name && <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.full_name}</p>}
                     </div>
 
                     <div className="mx-0 my-2.5 flex-1">
@@ -189,7 +189,7 @@ const ContactForm = () => {
                           onChange={handleChange}
                           className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.company ? "border-red-500" : "border-ink/15"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                       />
-                      {errors.company && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.company}</p>}
+                      {errors.company && <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.company}</p>}
                     </div>
                   </div>
                   <div className="sm:flex gap-3 w-full">
@@ -214,7 +214,7 @@ const ContactForm = () => {
                           onChange={handleChange}
                           className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.work_email ? "border-red-500" : "border-ink/15"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                       />
-                      {errors.work_email && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.work_email}</p>}
+                      {errors.work_email && <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.work_email}</p>}
                     </div>
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -242,7 +242,7 @@ const ContactForm = () => {
                           <option key={opt} value={opt}>{opt}</option>
                       ))}
                     </select>
-                    {errors.interest && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.interest}</p>}
+                    {errors.interest && <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.interest}</p>}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
                     <label htmlFor="message" className="pb-3 inline-block text-17">Message / Notes</label>
@@ -264,7 +264,7 @@ const ContactForm = () => {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="bg-primary rounded-lg text-white py-4 px-8 mt-4 inline-block hover:bg-blue-700 disabled:opacity-60"
+                        className="w-full sm:w-auto bg-primary rounded-lg text-white py-4 px-8 mt-4 inline-block hover:bg-blue-700 disabled:opacity-60"
                     >
                       {loading ? "Sending..." : "Request Demo"}
                     </button>

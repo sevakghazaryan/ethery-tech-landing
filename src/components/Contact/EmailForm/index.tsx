@@ -105,7 +105,7 @@ const EmailForm = () => {
                 onSubmit={handleSubmit}
               >
                 {errors._form && (
-                  <p className="w-full text-red-600 dark:text-red-400 text-sm mb-2">{errors._form}</p>
+                  <p role="alert" className="w-full text-red-600 dark:text-red-400 text-sm mb-2">{errors._form}</p>
                 )}
                 <div className="mx-0 my-2.5 w-full">
                   <label htmlFor="full_name" className="pb-3 inline-block text-17">
@@ -121,7 +121,7 @@ const EmailForm = () => {
                       } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.full_name && (
-                    <p className="text-red-600 dark:text-red-400 text-sm mt-1">
+                    <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">
                       {errors.full_name}
                     </p>
                   )}
@@ -140,7 +140,7 @@ const EmailForm = () => {
                       } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.work_email && (
-                    <p className="text-red-600 dark:text-red-400 text-sm mt-1">
+                    <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">
                       {errors.work_email}
                     </p>
                   )}
@@ -160,7 +160,7 @@ const EmailForm = () => {
                       } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.subject && (
-                    <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.subject}</p>
+                    <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.subject}</p>
                   )}
                 </div>
                 <div className="mx-0 my-2.5 w-full">
@@ -178,7 +178,7 @@ const EmailForm = () => {
                       } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   ></textarea>
                   {errors.message && (
-                    <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.message}</p>
+                    <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.message}</p>
                   )}
                 </div>
 
@@ -214,7 +214,7 @@ const EmailForm = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="bg-primary rounded-lg text-white py-4 px-8 mt-4 inline-block hover:bg-blue-700 disabled:opacity-50"
+                    className="w-full sm:w-auto bg-primary rounded-lg text-white py-4 px-8 mt-4 inline-block hover:bg-blue-700 disabled:opacity-50"
                   >
                     {loading ? "Sending..." : "👉 Send Message"}
                   </button>
