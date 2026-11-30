@@ -11,11 +11,11 @@ const Intro = () => {
    */
 
   const ref = useRef(null);
-  const inView = useInView(ref);
+  const inView = useInView(ref, { once: true });
 
   const TopAnimation = {
-    initial: { y: "-100%", opacity: 0 },
-    animate: inView ? { y: 0, opacity: 1 } : { y: "-100%", opacity: 0 },
+    initial: { y: -40, opacity: 0 },
+    animate: inView ? { y: 0, opacity: 1 } : { y: -40, opacity: 0 },
     transition: { duration: 1, delay: 0.4 },
   };
 

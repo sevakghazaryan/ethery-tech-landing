@@ -11,16 +11,16 @@ const Hero = () => {
    */
 
   const leftAnimation = {
-    initial: { x: "-100%", opacity: 0 },
+    initial: { x: -40, opacity: 0 },
     animate: { x: 0, opacity: 1 },
-    exit: { x: "-100%", opacity: 0 },
+    exit: { x: -40, opacity: 0 },
     transition: { duration: 1 },
   };
 
   const rightAnimation = {
-    initial: { x: "100%", opacity: 0 },
+    initial: { x: 40, opacity: 0 },
     animate: { x: 0, opacity: 1 },
-    exit: { x: "100%", opacity: 0 },
+    exit: { x: 40, opacity: 0 },
     transition: { duration: 1 },
   };
   return (
