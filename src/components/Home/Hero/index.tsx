@@ -16,20 +16,20 @@ const Hero = () => (
     <div aria-hidden="true" className="absolute inset-0 bg-glow" />
     <div className="container-x relative grid items-center gap-8 pb-10 pt-10 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-16 lg:pt-20">
       <div className="min-w-0">
-        <p className="eyebrow-on-dark flex flex-wrap gap-x-2"><span className="whitespace-nowrap"><span className="sm:hidden">FHSS</span><span className="hidden sm:inline">Frequency hopping</span> ·</span><span className="whitespace-nowrap">Encryption ·</span><span className="whitespace-nowrap">Real-time</span></p>
-        <h1 className="mt-5 text-[40px] font-bold leading-[1.04] tracking-[-0.02em] sm:text-6xl">
+        <p className="hero-in eyebrow-on-dark flex flex-wrap gap-x-2"><span className="whitespace-nowrap"><span className="sm:hidden">FHSS</span><span className="hidden sm:inline">Frequency hopping</span> ·</span><span className="whitespace-nowrap">Encryption ·</span><span className="whitespace-nowrap">Real-time</span></p>
+        <h1 className="hero-in mt-5 text-[40px] [animation-delay:60ms] font-bold leading-[1.04] tracking-[-0.02em] sm:text-6xl">
           Radio Systems, Redefined by Simplicity
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+        <p className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-white/75 [animation-delay:120ms]">
           Secure, lightweight, and adaptable radio systems for military operations, UAVs and industrial
           applications - all with minimal training, maximum efficiency, and full customization.
         </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row [animation-delay:180ms]">
           <Link href="/contact/?form=demo" className="btn-primary">Request demo <ArrowRight /></Link>
           <Link href="/products/" className="btn-on-dark">Explore products</Link>
         </div>
       </div>
-      <div className="relative mx-auto w-full max-w-[280px] sm:max-w-sm lg:max-w-none">
+      <div className="hero-in-photo relative mx-auto w-full max-w-[280px] sm:max-w-sm lg:max-w-none [animation-delay:150ms]">
         <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-brand/30 blur-[90px]" />
         <Image
           src="/images/hero/hero-image.webp"

@@ -193,3 +193,36 @@ html {
         mix-blend-mode: multiply;
     }
 }
+
+/* Home hero entrance: one short fade-up on page load (CSS only, never on scroll).
+   Content is fully visible without it, and it is off for reduced motion and print. */
+@keyframes hero-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes hero-in-photo {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    /* Longhands, so the per-element animation-delay utilities are not reset. */
+    .hero-in,
+    .hero-in-photo {
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        animation-fill-mode: both;
+    }
+    .hero-in {
+        animation-name: hero-in;
+        animation-duration: 450ms;
+    }
+    .hero-in-photo {
+        animation-name: hero-in-photo;
+        animation-duration: 600ms;
+    }
+}
+@media print {
+    .hero-in,
+    .hero-in-photo {
+        animation: none !important;
+    }
+}
