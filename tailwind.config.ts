@@ -49,6 +49,8 @@ const config: Config = {
         mist: "#F4F7FB",
         panel: "#0E2038",
         line: "#1B2F4B",
+        // Form field borders: 3.5:1 on white, 3.2:1 on the dark panel (WCAG 1.4.11).
+        field: { DEFAULT: "#7D8A9C", dark: "#56718F" },
         danger :"#DC3545",
         danger_text: "#FF3C78",
         green:"#3CD278",

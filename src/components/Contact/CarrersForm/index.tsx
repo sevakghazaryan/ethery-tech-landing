@@ -180,6 +180,7 @@ const CareersForm = () => {
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <div className="card min-w-0 p-6 sm:p-10">
                 <h2 className="mb-8 text-3xl font-bold text-ink dark:text-white">Careers</h2>
+                <p className="-mt-5 mb-6 text-sm text-steel dark:text-slate-400">Fields marked * are required.</p>
                 <form
                     className="flex flex-wrap w-full m-auto justify-between"
                     onSubmit={handleSubmit}
@@ -195,8 +196,8 @@ const CareersForm = () => {
                         value={formData.from_name}
                         onChange={handleChange}
                         className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.from_name ? "border-red-500" : "border-ink/15"
-                        } dark:border-dark_border dark:text-white dark:bg-transparent`}
+                            errors.from_name ? "border-red-500" : "border-field"
+                        } dark:border-field-dark dark:text-white dark:bg-transparent`}
                     />
                     {errors.from_name && (
                         <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.from_name}</p>
@@ -213,8 +214,8 @@ const CareersForm = () => {
                         value={formData.from_email}
                         onChange={handleChange}
                         className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.from_email ? "border-red-500" : "border-ink/15"
-                        } dark:border-dark_border dark:text-white dark:bg-transparent`}
+                            errors.from_email ? "border-red-500" : "border-field"
+                        } dark:border-field-dark dark:text-white dark:bg-transparent`}
                     />
                     {errors.from_email && (
                         <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.from_email}</p>
@@ -231,8 +232,8 @@ const CareersForm = () => {
                         value={formData.role}
                         onChange={handleChange}
                         className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.role ? "border-red-500" : "border-ink/15"
-                        } dark:border-dark_border dark:text-white dark:bg-transparent`}
+                            errors.role ? "border-red-500" : "border-field"
+                        } dark:border-field-dark dark:text-white dark:bg-transparent`}
                     />
                     {errors.role && <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.role}</p>}
                   </div>
@@ -252,7 +253,7 @@ const CareersForm = () => {
                       <label
                           htmlFor="cv-upload"
                           className={`flex items-center justify-center w-full px-4 py-3 rounded-lg border-2 border-dashed cursor-pointer transition 
-                        ${errors.cv ? "border-red-500 bg-red-50 text-red-600" : "border-gray-300 hover:border-brand text-steel dark:border-line dark:text-slate-300"}`}
+                        ${errors.cv ? "border-red-500 bg-red-50 text-red-600" : "border-field hover:border-brand text-steel dark:border-field-dark dark:text-slate-300"}`}
                       >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -283,7 +284,7 @@ const CareersForm = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent"
+                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-field dark:border-field-dark dark:text-white dark:bg-transparent"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -296,7 +297,7 @@ const CareersForm = () => {
                         name="linkedin"
                         value={formData.linkedin}
                         onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent"
+                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-field dark:border-field-dark dark:text-white dark:bg-transparent"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -309,7 +310,7 @@ const CareersForm = () => {
                         rows={5}
                         value={formData.note}
                         onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent"
+                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-field dark:border-field-dark dark:text-white dark:bg-transparent"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full flex items-center gap-2">
@@ -319,7 +320,7 @@ const CareersForm = () => {
                         name="consent"
                         checked={formData.consent}
                         onChange={handleChange}
-                        className={`shrink-0 w-6 h-6 rounded border ${errors.consent ? "border-red-500" : "border-ink/15"}`}
+                        className={`shrink-0 w-6 h-6 rounded border ${errors.consent ? "border-red-500" : "border-field"}`}
                     />
                     <label htmlFor="consent" className="text-17">
                       I agree to be contacted about my application.*

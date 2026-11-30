@@ -100,6 +100,7 @@ const EmailForm = () => {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <div className="card min-w-0 p-6 sm:p-10">
               <h2 className="mb-8 text-3xl font-bold text-ink dark:text-white">Email Us</h2>
+                <p className="-mt-5 mb-6 text-sm text-steel dark:text-slate-400">Fields marked * are required.</p>
               <form
                 className="flex flex-wrap w-full m-auto justify-between"
                 onSubmit={handleSubmit}
@@ -117,8 +118,8 @@ const EmailForm = () => {
                     name="full_name"
                     value={formData.full_name}
                     onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.full_name ? "border-red-500" : "border-ink/15"
-                      } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
+                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.full_name ? "border-red-500" : "border-field"
+                      } dark:border-field-dark dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.full_name && (
                     <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">
@@ -136,8 +137,8 @@ const EmailForm = () => {
                     name="work_email"
                     value={formData.work_email}
                     onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.work_email ? "border-red-500" : "border-ink/15"
-                      } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
+                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.work_email ? "border-red-500" : "border-field"
+                      } dark:border-field-dark dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.work_email && (
                     <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">
@@ -156,8 +157,8 @@ const EmailForm = () => {
                     value={formData.subject}
                     placeholder="A short text field about what the request is about"
                     onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.subject ? "border-red-500" : "border-ink/15"
-                      } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
+                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.subject ? "border-red-500" : "border-field"
+                      } dark:border-field-dark dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.subject && (
                     <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.subject}</p>
@@ -174,8 +175,8 @@ const EmailForm = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us a bit about your needs... "
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.message ? "border-red-500" : "border-ink/15"
-                      } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
+                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.message ? "border-red-500" : "border-field"
+                      } dark:border-field-dark dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   ></textarea>
                   {errors.message && (
                     <p role="alert" className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.message}</p>
@@ -193,7 +194,7 @@ const EmailForm = () => {
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
+                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-field dark:border-field-dark dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -206,7 +207,7 @@ const EmailForm = () => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
+                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-field dark:border-field-dark dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
                     />
                   </div>
                 </div>
