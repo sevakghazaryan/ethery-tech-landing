@@ -72,13 +72,14 @@ const ContactMain = () => {
   return (
     <Fragment>
       <ContactInfo
+        active={openForm}
         handleCarrers={handleOpenCarrersForm}
         handleDemo={handleOpenDemoForm}
         handleEmail={handleOpenEmailForm}
       />
 
       <div className="relative min-h-[300px]">
-        <div ref={formSectionRef} className="pt-24 dark:bg-darkmode">
+        <div ref={formSectionRef} className="scroll-mt-24">
           {openForm === "demo" && <ContactForm />}
           {openForm === "careers" && <CareersForm />}
           {openForm === "email" && <EmailForm />}

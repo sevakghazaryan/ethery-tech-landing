@@ -1,8 +1,8 @@
 "use client";
 
 import React, { Fragment, useState, useRef } from "react";
-import Image from "next/image";
 import ModalDemo from "@/components/Modals/SuccesDemo";
+import ContactAside from "@/components/Contact/ContactAside";
 import { parseApiResponse } from "@/utils/parseApiResponse";
 
 const CareersForm = () => {
@@ -175,11 +175,11 @@ const CareersForm = () => {
 
   return (
       <Fragment>
-        <section ref={sectionRef} className="dark:bg-darkmode pb-24">
-          <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-            <div className="grid md:grid-cols-12 grid-cols-1 gap-8">
-              <div className="col-span-6">
-                <h2 className="max-w-72 text-40 font-bold mb-9">Careers</h2>
+        <section ref={sectionRef} className="pb-24">
+          <div className="container-x">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+              <div className="card min-w-0 p-6 sm:p-10">
+                <h2 className="mb-8 text-3xl font-bold text-ink dark:text-white">Careers</h2>
                 <form
                     className="flex flex-wrap w-full m-auto justify-between"
                     onSubmit={handleSubmit}
@@ -195,11 +195,11 @@ const CareersForm = () => {
                         value={formData.from_name}
                         onChange={handleChange}
                         className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.from_name ? "border-red-500" : "border-border"
+                            errors.from_name ? "border-red-500" : "border-ink/15"
                         } dark:border-dark_border dark:text-white dark:bg-transparent`}
                     />
                     {errors.from_name && (
-                        <p className="text-red-500 text-sm mt-1">{errors.from_name}</p>
+                        <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.from_name}</p>
                     )}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -213,11 +213,11 @@ const CareersForm = () => {
                         value={formData.from_email}
                         onChange={handleChange}
                         className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.from_email ? "border-red-500" : "border-border"
+                            errors.from_email ? "border-red-500" : "border-ink/15"
                         } dark:border-dark_border dark:text-white dark:bg-transparent`}
                     />
                     {errors.from_email && (
-                        <p className="text-red-500 text-sm mt-1">{errors.from_email}</p>
+                        <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.from_email}</p>
                     )}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -231,14 +231,14 @@ const CareersForm = () => {
                         value={formData.role}
                         onChange={handleChange}
                         className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.role ? "border-red-500" : "border-border"
+                            errors.role ? "border-red-500" : "border-ink/15"
                         } dark:border-dark_border dark:text-white dark:bg-transparent`}
                     />
-                    {errors.role && <p className="text-red-500 text-sm mt-1">{errors.role}</p>}
+                    {errors.role && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.role}</p>}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      CV Attachment <span className="text-red-500">*</span>
+                    <label className="block text-sm font-medium text-ink mb-2 dark:text-slate-200">
+                      CV Attachment <span className="text-red-600 dark:text-red-400">*</span>
                     </label>
                     <div className="relative">
                       <input
@@ -252,11 +252,11 @@ const CareersForm = () => {
                       <label
                           htmlFor="cv-upload"
                           className={`flex items-center justify-center w-full px-4 py-3 rounded-lg border-2 border-dashed cursor-pointer transition 
-                        ${errors.cv ? "border-red-500 bg-red-50 text-red-600" : "border-gray-300 hover:border-purple-500 text-gray-600"}`}
+                        ${errors.cv ? "border-red-500 bg-red-50 text-red-600" : "border-gray-300 hover:border-brand text-steel dark:border-line dark:text-slate-300"}`}
                       >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5 mr-2 text-gray-500"
+                            className="h-5 w-5 mr-2 text-steel dark:text-slate-400"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -271,7 +271,7 @@ const CareersForm = () => {
                         <span>{formData.cv ? formData.cv.name : "Upload your CV"}</span>
                       </label>
                     </div>
-                    {errors.cv && <p className="text-red-500 text-sm mt-2">{errors.cv}</p>}
+                    {errors.cv && <p className="text-red-600 dark:text-red-400 text-sm mt-2">{errors.cv}</p>}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
                     <label htmlFor="phone" className="pb-3 inline-block text-17">
@@ -283,7 +283,7 @@ const CareersForm = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent"
+                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -296,7 +296,7 @@ const CareersForm = () => {
                         name="linkedin"
                         value={formData.linkedin}
                         onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent"
+                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -309,7 +309,7 @@ const CareersForm = () => {
                         rows={5}
                         value={formData.note}
                         onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent"
+                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full flex items-center gap-2">
@@ -319,14 +319,14 @@ const CareersForm = () => {
                         name="consent"
                         checked={formData.consent}
                         onChange={handleChange}
-                        className={`shrink-0 w-6 h-6 rounded border ${errors.consent ? "border-red-500" : "border-border"}`}
+                        className={`shrink-0 w-6 h-6 rounded border ${errors.consent ? "border-red-500" : "border-ink/15"}`}
                     />
                     <label htmlFor="consent" className="text-17">
                       I agree to be contacted about my application.*
                     </label>
                   </div>
                   {errors.consent && (
-                      <p className="text-red-500 text-sm mt-1">{errors.consent}</p>
+                      <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.consent}</p>
                   )}
                   <div className="mx-0 my-2.5 w-full">
                     <button
@@ -344,17 +344,7 @@ const CareersForm = () => {
                   </div>
                 </form>
               </div>
-              <div className="col-span-6">
-                <Image
-                    src="/images/contact-page/contact.webp"
-                    alt="Contact"
-                    width={1300}
-                    height={0}
-                    quality={100}
-                    style={{ width: "100%", height: "auto" }}
-                    className="bg-no-repeat bg-contain"
-                />
-              </div>
+              <ContactAside />
             </div>
           </div>
         </section>

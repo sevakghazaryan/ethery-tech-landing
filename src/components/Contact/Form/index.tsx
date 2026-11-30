@@ -1,8 +1,8 @@
 "use client";
 
 import React, { Fragment, useState, useRef } from "react";
-import Image from "next/image";
 import ModalDemo from "@/components/Modals/SuccesDemo";
+import ContactAside from "@/components/Contact/ContactAside";
 import { parseApiResponse } from "@/utils/parseApiResponse";
 
 const ContactForm = () => {
@@ -154,16 +154,16 @@ const ContactForm = () => {
 
   return (
       <Fragment>
-        <section ref={sectionRef} className="dark:bg-darkmode pb-24">
-          <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-            <div className="grid md:grid-cols-12 grid-cols-1 gap-8">
-              <div className="col-span-6">
-                <h2 className="max-w-72 text-40 font-bold mb-9">Request Demo</h2>
+        <section ref={sectionRef} className="pb-24">
+          <div className="container-x">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+              <div className="card min-w-0 p-6 sm:p-10">
+                <h2 className="mb-8 text-3xl font-bold text-ink dark:text-white">Request Demo</h2>
 
                 <form className="flex flex-wrap w-full m-auto justify-between" onSubmit={handleSubmit}>
                   {/* Global error (optional) */}
                   {errors._form && (
-                      <p className="w-full text-red-500 text-sm mb-2">{errors._form}</p>
+                      <p className="w-full text-red-600 dark:text-red-400 text-sm mb-2">{errors._form}</p>
                   )}
                   <div className="sm:flex gap-3 w-full">
                     <div className="mx-0 my-2.5 flex-1">
@@ -174,9 +174,9 @@ const ContactForm = () => {
                           name="full_name"
                           value={formData.full_name}
                           onChange={handleChange}
-                          className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.full_name ? "border-red-500" : "border-border"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
+                          className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.full_name ? "border-red-500" : "border-ink/15"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                       />
-                      {errors.full_name && <p className="text-red-500 text-sm mt-1">{errors.full_name}</p>}
+                      {errors.full_name && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.full_name}</p>}
                     </div>
 
                     <div className="mx-0 my-2.5 flex-1">
@@ -187,9 +187,9 @@ const ContactForm = () => {
                           name="company"
                           value={formData.company}
                           onChange={handleChange}
-                          className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.company ? "border-red-500" : "border-border"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
+                          className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.company ? "border-red-500" : "border-ink/15"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                       />
-                      {errors.company && <p className="text-red-500 text-sm mt-1">{errors.company}</p>}
+                      {errors.company && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.company}</p>}
                     </div>
                   </div>
                   <div className="sm:flex gap-3 w-full">
@@ -201,7 +201,7 @@ const ContactForm = () => {
                           name="title"
                           value={formData.title}
                           onChange={handleChange}
-                          className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
+                          className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
                       />
                     </div>
                     <div className="mx-0 my-2.5 flex-1">
@@ -212,9 +212,9 @@ const ContactForm = () => {
                           name="work_email"
                           value={formData.work_email}
                           onChange={handleChange}
-                          className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.work_email ? "border-red-500" : "border-border"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
+                          className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.work_email ? "border-red-500" : "border-ink/15"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                       />
-                      {errors.work_email && <p className="text-red-500 text-sm mt-1">{errors.work_email}</p>}
+                      {errors.work_email && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.work_email}</p>}
                     </div>
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -225,7 +225,7 @@ const ContactForm = () => {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
+                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full relative">
@@ -235,14 +235,14 @@ const ContactForm = () => {
                         name="interest"
                         value={formData.interest}
                         onChange={(e) => handleInterestSelect(e.target.value)}
-                        className={`w-full text-left px-4 py-2.5 rounded-lg border ${errors.interest ? "border-red-500" : "border-border"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
+                        className={`w-full text-left px-4 py-2.5 rounded-lg border ${errors.interest ? "border-red-500" : "border-ink/15"} dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                     >
                       <option value="" disabled>Select option</option>
                       {interestOptions.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
                       ))}
                     </select>
-                    {errors.interest && <p className="text-red-500 text-sm mt-1">{errors.interest}</p>}
+                    {errors.interest && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.interest}</p>}
                   </div>
                   <div className="mx-0 my-2.5 w-full">
                     <label htmlFor="message" className="pb-3 inline-block text-17">Message / Notes</label>
@@ -253,7 +253,7 @@ const ContactForm = () => {
                         value={formData.message}
                         onChange={handleChange}
                         placeholder="Tell us a bit about your needs or project…"
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
+                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
                     />
                   </div>
 
@@ -272,17 +272,7 @@ const ContactForm = () => {
                 </form>
               </div>
 
-              <div className="col-span-6">
-                <Image
-                    src="/images/contact-page/contact.webp"
-                    alt="Contact"
-                    width={1300}
-                    height={0}
-                    quality={100}
-                    style={{ width: "100%", height: "auto" }}
-                    className="bg-no-repeat bg-contain"
-                />
-              </div>
+              <ContactAside />
             </div>
           </div>
         </section>

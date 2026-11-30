@@ -1,9 +1,8 @@
 
 import React, { Suspense } from "react";
-import HeroSub from "@/components/SharedComponents/HeroSub";
+import PageHero from "@/components/ui/PageHero";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
-import BannerContact from "@/components/Contact/BannerContact";
 import ContactMain from "@/components/Contact/ContactMain";
 
 export const metadata: Metadata = generateSEOMetadata({
@@ -28,26 +27,18 @@ const Contact = () => {
    * Contact Page
    */
 
-  const breadcrumbLinks = [
-    { href: "/", text: "Home" },
-    { href: "/contact", text: "Contact" },
-  ];
-
   return (
-    <>
-      <HeroSub
+    <main>
+      <PageHero
         title="Contact Us"
-        description="Contact Ethery Tech for inquiries about secure radio systems, request a demo, career opportunities, or technical support."
-        breadcrumbLinks={breadcrumbLinks}
-        isBrodcurb={true}
+        eyebrow="Talk to Ethery Tech"
+        lead="Contact Ethery Tech for inquiries about secure radio systems, request a demo, career opportunities, or technical support."
+        breadcrumbs={[{ href: "/", text: "Home" }, { text: "Contact Us" }]}
       />
-      <BannerContact />
-
-      <Suspense fallback={<div className=""></div>}>
+      <Suspense fallback={<div className="min-h-[400px]"></div>}>
         <ContactMain />
       </Suspense>
-
-    </>
+    </main>
   );
 };
 

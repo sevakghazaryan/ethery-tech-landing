@@ -1,9 +1,9 @@
 "use client";
 
 import React, { Fragment, useState, useRef } from "react";
-import Image from "next/image";
 import emailjs from "@emailjs/browser";
 import ModalDemo from "@/components/Modals/SuccesDemo";
+import ContactAside from "@/components/Contact/ContactAside";
 
 const EmailForm = () => {
   /**
@@ -95,17 +95,17 @@ const EmailForm = () => {
 
   return (
     <Fragment>
-      <section ref={sectionRef} className="dark:bg-darkmode pb-24">
-        <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-          <div className="grid md:grid-cols-12 grid-cols-1 gap-8">
-            <div className="col-span-6">
-              <h2 className="max-w-72 text-40 font-bold mb-9">Email Us</h2>
+      <section ref={sectionRef} className="pb-24">
+        <div className="container-x">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div className="card min-w-0 p-6 sm:p-10">
+              <h2 className="mb-8 text-3xl font-bold text-ink dark:text-white">Email Us</h2>
               <form
                 className="flex flex-wrap w-full m-auto justify-between"
                 onSubmit={handleSubmit}
               >
                 {errors._form && (
-                  <p className="w-full text-red-500 text-sm mb-2">{errors._form}</p>
+                  <p className="w-full text-red-600 dark:text-red-400 text-sm mb-2">{errors._form}</p>
                 )}
                 <div className="mx-0 my-2.5 w-full">
                   <label htmlFor="full_name" className="pb-3 inline-block text-17">
@@ -117,11 +117,11 @@ const EmailForm = () => {
                     name="full_name"
                     value={formData.full_name}
                     onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.full_name ? "border-red-500" : "border-border"
+                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.full_name ? "border-red-500" : "border-ink/15"
                       } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.full_name && (
-                    <p className="text-red-500 text-sm mt-1">
+                    <p className="text-red-600 dark:text-red-400 text-sm mt-1">
                       {errors.full_name}
                     </p>
                   )}
@@ -136,11 +136,11 @@ const EmailForm = () => {
                     name="work_email"
                     value={formData.work_email}
                     onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.work_email ? "border-red-500" : "border-border"
+                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.work_email ? "border-red-500" : "border-ink/15"
                       } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.work_email && (
-                    <p className="text-red-500 text-sm mt-1">
+                    <p className="text-red-600 dark:text-red-400 text-sm mt-1">
                       {errors.work_email}
                     </p>
                   )}
@@ -156,11 +156,11 @@ const EmailForm = () => {
                     value={formData.subject}
                     placeholder="A short text field about what the request is about"
                     onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.subject ? "border-red-500" : "border-border"
+                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.subject ? "border-red-500" : "border-ink/15"
                       } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   />
                   {errors.subject && (
-                    <p className="text-red-500 text-sm mt-1">{errors.subject}</p>
+                    <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.subject}</p>
                   )}
                 </div>
                 <div className="mx-0 my-2.5 w-full">
@@ -174,11 +174,11 @@ const EmailForm = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us a bit about your needs... "
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.message ? "border-red-500" : "border-border"
+                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.message ? "border-red-500" : "border-ink/15"
                       } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
                   ></textarea>
                   {errors.message && (
-                    <p className="text-red-500 text-sm mt-1">{errors.message}</p>
+                    <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.message}</p>
                   )}
                 </div>
 
@@ -193,7 +193,7 @@ const EmailForm = () => {
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
+                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full">
@@ -206,7 +206,7 @@ const EmailForm = () => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
+                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-ink/15 dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
                     />
                   </div>
                 </div>
@@ -221,17 +221,7 @@ const EmailForm = () => {
                 </div>
               </form>
             </div>
-            <div className="col-span-6">
-              <Image
-                src="/images/contact-page/contact.webp"
-                alt="Contact"
-                width={1300}
-                height={0}
-                quality={100}
-                style={{ width: "100%", height: "auto" }}
-                className="bg-no-repeat bg-contain"
-              />
-            </div>
+            <ContactAside />
           </div>
         </div>
       </section>
