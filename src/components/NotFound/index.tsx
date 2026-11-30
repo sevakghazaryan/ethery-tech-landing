@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
 
-// On-brand 404: a "no signal" mark drawn with the site's own colours instead of
-// a stock illustration, a plain explanation, and routes back into the site.
+// On-brand 404: a large "404" next to a radio waveform that fades out, in the
+// site's own colours. The wording stays literal ("page not found"): a Wi-Fi or
+// "signal lost" symbol would read as the visitor's own connection failing.
 const NotFound = () => {
   return (
     <section className="relative overflow-hidden bg-white dark:bg-darkmode pt-36 pb-24 md:pt-44 md:pb-32">
@@ -12,24 +13,27 @@ const NotFound = () => {
       />
       <div className="container relative mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 120 120"
-            className="h-24 w-24 md:h-28 md:w-28 text-primary"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="5"
-          >
-            <circle cx="60" cy="60" r="56" className="fill-white dark:fill-darkmode" stroke="none" />
-            <path d="M38 50a31 31 0 0 1 44 0" opacity="0.35" />
-            <path d="M46 59a19 19 0 0 1 28 0" opacity="0.6" />
-            <circle cx="60" cy="72" r="5" fill="currentColor" stroke="none" />
-            <path d="M32 88 88 32" className="text-midnight_text dark:text-white" stroke="currentColor" />
-          </svg>
+          <div aria-hidden="true" className="flex items-center gap-3 md:gap-5">
+            <svg
+              viewBox="0 0 160 80"
+              className="h-12 w-24 md:h-20 md:w-40 text-primary dark:text-blue-300"
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+            >
+              <path
+                d="M2 40 C 12 4, 22 4, 32 40 S 52 76, 62 40 S 80 18, 88 40 S 102 54, 108 40 S 116 34, 120 40"
+                strokeWidth="5"
+              />
+              <path d="M120 40 H158" strokeWidth="4" strokeDasharray="1 9" opacity="0.5" />
+            </svg>
+            <span className="text-[64px] md:text-[120px] font-bold leading-none tracking-tight text-midnight_text dark:text-white">
+              404
+            </span>
+          </div>
 
-          <p className="mt-8 text-16 font-semibold uppercase tracking-widest text-primary dark:text-blue-300">
-            Error 404 · Signal lost
+          <p className="mt-8 text-16 font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-300">
+            <span className="sr-only">Error 404: </span>Page not found
           </p>
           <h1 className="mt-4 text-28 md:text-48 font-bold text-midnight_text dark:text-white text-balance">
             We can&rsquo;t find that page
