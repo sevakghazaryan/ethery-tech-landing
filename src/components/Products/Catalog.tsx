@@ -31,8 +31,27 @@ const Catalog = () => (
           title={<>Advanced Radio Communication Systems - <span className="text-brand dark:text-brand-light">Unified, Secure and Mission-Ready</span></>}
           intro="Next-generation radio communication systems connecting defense units, UAVs, industrial automation, and smart-utility networks. Our modular hardware and intelligent software deliver encrypted, long-range, and reliable data, voice and control links. Scalable, rugged, and easy to deploy - our systems form a complete platform for secure communication across any environment."
         />
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-ink/10 dark:border-line">
-          <table className="w-full min-w-[760px] text-left text-[15px]">
+        {/* Phones: one card per product */}
+        <ul className="mt-10 grid gap-3 md:hidden">
+          {ProductItems.map((p) => {
+            const f = productFacts[p.id];
+            return (
+              <li key={p.id} className="card p-4">
+                <Link href={`/product/${p.id}/`} className="inline-block py-1 font-semibold text-brand dark:text-brand-light">{p.title}</Link>
+                <p className="text-sm text-steel dark:text-slate-400">{p.subTitle}</p>
+                <dl className="mt-3 grid grid-cols-[88px_1fr] gap-x-3 gap-y-1 text-sm">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-steel dark:text-slate-400">Range</dt>
+                  <dd className="text-ink dark:text-slate-200">{f?.range ?? "—"}</dd>
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-steel dark:text-slate-400">Data rate</dt>
+                  <dd className="text-ink dark:text-slate-200">{f?.dataRate ?? "—"}</dd>
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
+        {/* Tablet and up: comparison table */}
+        <div className="mt-10 hidden overflow-x-auto rounded-2xl border border-ink/10 md:block dark:border-line">
+          <table className="w-full text-left text-[15px]">
             <caption className="sr-only">Comparison of Ethery Tech products</caption>
             <thead className="bg-mist font-mono text-[11px] uppercase tracking-[0.12em] text-steel dark:bg-panel dark:text-slate-400">
               <tr>
@@ -40,7 +59,6 @@ const Catalog = () => (
                 <th scope="col" className="px-5 py-3.5 font-medium">Family</th>
                 <th scope="col" className="px-5 py-3.5 font-medium">Range</th>
                 <th scope="col" className="px-5 py-3.5 font-medium">Data rate</th>
-                <th scope="col" className="px-5 py-3.5 font-medium">Stand-out</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/10 dark:divide-line">
@@ -50,19 +68,18 @@ const Catalog = () => (
                   <tr key={p.id} className="align-top">
                     <th scope="row" className="px-5 py-4 font-semibold">
                       <Link href={`/product/${p.id}/`} className="inline-block py-1 text-brand hover:underline dark:text-brand-light">{p.title}</Link>
-                      <span className="mt-0.5 block text-sm font-normal text-steel dark:text-slate-400">{p.subTitle}</span>
+                      <span className="block text-sm font-normal text-steel dark:text-slate-400">{p.subTitle}</span>
                     </th>
                     <td className="px-5 py-4 text-steel dark:text-slate-300">{familyOf(p.id)}</td>
-                    <td className="px-5 py-4 font-mono text-[13px]">{f?.range ?? "—"}</td>
-                    <td className="px-5 py-4 font-mono text-[13px]">{f?.dataRate ?? "—"}</td>
-                    <td className="px-5 py-4"><span className="spec-chip">{f?.keySpec}</span></td>
+                    <td className="px-5 py-4 text-ink dark:text-slate-200">{f?.range ?? "—"}</td>
+                    <td className="px-5 py-4 text-ink dark:text-slate-200">{f?.dataRate ?? "—"}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-steel dark:text-slate-400">“—” means the figure is not published yet. Ask us for the full specification.</p>
+        <p className="mt-3 text-sm text-steel dark:text-slate-400">— not specified. Figures are taken from each product’s key features.</p>
       </div>
     </section>
 
@@ -73,13 +90,12 @@ const Catalog = () => (
         <section key={section.title} id={anchor} aria-labelledby={`${anchor}-title`} className={`section scroll-mt-32 ${i % 2 === 0 ? "surface-alt" : ""}`}>
           <div className="container-x grid items-center gap-10 lg:grid-cols-2">
             <div className={section.reverse ? "lg:order-2" : ""}>
-              <p className="eyebrow">Product family</p>
-              <h2 id={`${anchor}-title`} className="h-section mt-3">{section.title.trim()}</h2>
+              <h2 id={`${anchor}-title`} className="h-section">{section.title.trim()}</h2>
               <p className="body-copy mt-4">{section.description}</p>
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              <ul className="mt-8 grid gap-3">
                 {products.map((p) => (
                   <li key={p.id}>
-                    <ProductCard id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} />
+                    <ProductCard variant="row" id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} />
                   </li>
                 ))}
               </ul>

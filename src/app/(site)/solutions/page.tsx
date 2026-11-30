@@ -1,7 +1,6 @@
 import List from "@/components/Solutions/List";
 import PageHero from "@/components/ui/PageHero";
 import CtaBand from "@/components/ui/CtaBand";
-import { SolutionsItems } from "@/app/api/data";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
 
@@ -28,7 +27,6 @@ export default function Solutions() {
     <main>
       <PageHero
         title="Solutions"
-        eyebrow={`${SolutionsItems.length} mission areas`}
         lead="From airborne systems to fixed infrastructure-take control of how and where you connect."
         breadcrumbs={[{ href: "/", text: "Home" }, { text: "Solutions" }]}
       />

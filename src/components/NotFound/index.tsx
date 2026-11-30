@@ -27,7 +27,7 @@ const NotFound = () => (
         <DidYouMean />
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/" className="btn-primary">Back to Home</Link>
-          <Link href="/contact/?form=demo" className="btn-secondary">Request a demo</Link>
+          <Link href="/contact/?form=demo" className="btn-secondary">Request demo</Link>
         </div>
         <ul className="mt-10 divide-y divide-ink/10 border-y border-ink/10 dark:divide-line dark:border-line">
           {routes.map((r) => (

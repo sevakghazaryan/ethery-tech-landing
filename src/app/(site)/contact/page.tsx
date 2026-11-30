@@ -31,10 +31,16 @@ const Contact = () => {
     <main>
       <PageHero
         title="Contact Us"
-        eyebrow="Talk to Ethery Tech"
         lead="Contact Ethery Tech for inquiries about secure radio systems, request a demo, career opportunities, or technical support."
         breadcrumbs={[{ href: "/", text: "Home" }, { text: "Contact Us" }]}
       />
+      {/* Server-rendered so the intro is in the static HTML; the option cards and forms below need the URL query. */}
+      <section className="pb-10 pt-16 md:pt-24">
+        <div className="container-x mx-auto max-w-3xl text-center">
+          <h2 className="h-section">Let’s Connect</h2>
+          <p className="lead mt-4">Get in touch with us for demos, partnerships, or career opportunities.<br />Our team is ready to assist you.</p>
+        </div>
+      </section>
       <Suspense fallback={<div className="min-h-[400px]"></div>}>
         <ContactMain />
       </Suspense>

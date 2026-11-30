@@ -124,7 +124,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
         ]}
         actions={
           <>
-            <Link href="/contact/?form=demo" className="btn-primary">Request a quote <ArrowRight /></Link>
+            <Link href="/contact/?form=demo" className="btn-primary">Request demo <ArrowRight /></Link>
             <Link href="/products/#at-a-glance" className="btn-on-dark">Compare products</Link>
           </>
         }
@@ -135,13 +135,13 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
         }
       />
 
-      {facts && (
+      {facts && facts.highlights.length > 0 && (
         <section aria-label="Key figures" className="border-b border-ink/10 bg-mist dark:border-line dark:bg-[#0A1A31]">
-          <dl className={`container-x grid grid-cols-2 gap-px py-0 ${facts.highlights.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          <dl className={`container-x grid grid-cols-2 gap-x-6 ${facts.highlights.length === 4 ? "lg:grid-cols-4" : facts.highlights.length === 3 ? "lg:grid-cols-3" : ""}`}>
             {facts.highlights.map((h) => (
-              <div key={h.label} className="flex flex-col-reverse py-6 pr-4">
-                <dt className="mt-1 text-sm text-steel dark:text-slate-400">{h.label}</dt>
-                <dd className="text-2xl font-bold text-ink sm:text-3xl dark:text-white">{h.value}</dd>
+              <div key={h.label} className="flex flex-col py-6 pr-4">
+                <dt className="order-last mt-1 text-sm text-steel dark:text-slate-400">{h.label}</dt>
+                <dd className="text-xl font-bold text-ink sm:text-2xl lg:text-3xl dark:text-white">{h.value}</dd>
               </div>
             ))}
           </dl>
@@ -168,32 +168,13 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
             </ul>
           </section>
 
-          {facts && (
-            <section aria-labelledby="specifications">
-              <h2 id="specifications" className="text-2xl font-bold text-ink dark:text-white">Specifications</h2>
-              <div className="mt-5 overflow-hidden rounded-2xl border border-ink/10 dark:border-line">
-                <table className="w-full text-left text-[15px]">
-                  <caption className="sr-only">{product.title} specifications</caption>
-                  <tbody className="divide-y divide-ink/10 dark:divide-line">
-                    {facts.specs.map((row) => (
-                      <tr key={row.label} className="align-top">
-                        <th scope="row" className="w-1/3 bg-mist px-5 py-3.5 font-medium text-steel sm:w-48 dark:bg-panel dark:text-slate-400">{row.label}</th>
-                        <td className="px-5 py-3.5 text-ink dark:text-slate-200">{row.value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-3 text-sm text-steel dark:text-slate-400">Need frequency bands, encryption details or a datasheet? <Link href="/contact/?form=demo" className="font-medium text-brand underline-offset-4 hover:underline dark:text-brand-light">Request the full specification</Link>.</p>
-            </section>
-          )}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
           <div className="card p-6">
-            <p className="text-lg font-semibold text-ink dark:text-white">Integrating {product.title}?</p>
-            <p className="mt-2 text-sm leading-relaxed text-steel dark:text-slate-300">Tell us about your mission, range and environment. Our engineers will help you plan the deployment.</p>
-            <Link href="/contact/?form=demo" className="btn-primary mt-5 w-full">Talk to an engineer</Link>
+            <p className="text-lg font-semibold text-ink dark:text-white">Request demo</p>
+            <p className="mt-2 text-sm leading-relaxed text-steel dark:text-slate-300">Discover how our radio systems can support your mission. Schedule a personalized demo with our team.</p>
+            <Link href="/contact/?form=demo" className="btn-primary mt-5 w-full">Request Now</Link>
             <a href="mailto:contact@ethery.tech" className="mt-3 flex min-h-11 items-center justify-center gap-2 text-sm text-steel hover:text-ink dark:text-slate-300 dark:hover:text-white"><Mail /> contact@ethery.tech</a>
           </div>
           {usedIn.length > 0 && (

@@ -10,8 +10,7 @@ const Story = () => (
     <section className="section">
       <div className="container-x grid items-start gap-12 lg:grid-cols-2">
         <div className="min-w-0">
-          <p className="eyebrow">Our story</p>
-          <h2 className="h-section mt-3">Solving <span className="text-brand dark:text-brand-light">for Safer</span></h2>
+          <h2 className="h-section">Solving <span className="text-brand dark:text-brand-light">for Safer</span></h2>
           <p className="body-copy mt-6">
             At <b className="font-semibold text-ink dark:text-white">Ethery Tech</b>, our name speaks to our mission. Inspired by the Armenian word <b className="font-semibold text-ink dark:text-white">«եթեր» (yeter)</b>-meaning &quot;in air&quot; or &quot;ether&quot;-we capture the idea of boundless, invisible networks that connect people, devices and possibilities. &quot;Ethery&quot; represents the seamless flow of communication that travels through the air, overcoming barriers and bringing the world closer together. We&apos;re committed to delivering innovative, secure technologies that keep you connected-anywhere, anytime. With <b className="font-semibold text-ink dark:text-white">Ethery Tech</b>, the invisible becomes possible and connection knows no limits.
           </p>
@@ -29,8 +28,7 @@ const Story = () => (
 
     <section className="section surface-alt">
       <div className="container-x">
-        <p className="eyebrow">What we stand for</p>
-        <h2 className="h-section mt-3">Key Highlights</h2>
+        <h2 className="h-section">Key Highlights</h2>
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {aboutPerks.map((perk, i) => {
             const Icon = icons[i % icons.length];
@@ -45,11 +43,11 @@ const Story = () => (
         </ul>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           <Link href="/leadership/" className="card-link flex items-center justify-between p-6">
-            <span><span className="block font-semibold text-ink dark:text-white">Leadership</span><span className="mt-1 block text-sm text-steel dark:text-slate-300">The team behind next-generation communication</span></span>
+            <span><span className="block font-semibold text-ink dark:text-white">Leadership</span><span className="mt-1 block text-sm text-steel dark:text-slate-300">The Team Behind Next-Generation Communication</span></span>
             <ArrowRight className="shrink-0 text-brand dark:text-brand-light" />
           </Link>
           <Link href="/careers/" className="card-link flex items-center justify-between p-6">
-            <span><span className="block font-semibold text-ink dark:text-white">Careers</span><span className="mt-1 block text-sm text-steel dark:text-slate-300">Open to learners, dreamers and builders</span></span>
+            <span><span className="block font-semibold text-ink dark:text-white">Careers</span><span className="mt-1 block text-sm text-steel dark:text-slate-300">Open to learners, dreamers, and builders - no matter your background.</span></span>
             <ArrowRight className="shrink-0 text-brand dark:text-brand-light" />
           </Link>
         </div>

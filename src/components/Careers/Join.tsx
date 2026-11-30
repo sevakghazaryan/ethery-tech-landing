@@ -7,8 +7,7 @@ const Join = () => (
   <section className="section">
     <div className="container-x grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
       <div className="min-w-0">
-        <p className="eyebrow">Life at Ethery</p>
-        <h2 className="h-section mt-3">We Grow People, <span className="text-brand dark:text-brand-light">Not Just Teams</span></h2>
+        <h2 className="h-section">We Grow People, <span className="text-brand dark:text-brand-light">Not Just Teams</span></h2>
         <p className="mt-6 text-lg font-semibold text-ink dark:text-white">Open to learners, dreamers, and builders - no matter your background.</p>
         <p className="body-copy mt-4">
           At <b className="font-semibold text-ink dark:text-white">Ethery Tech</b>, we believe that talent is not only found - it&apos;s nurtured. Whether you&apos;re an engineer, a student, or someone with zero technical experience but endless curiosity, we&apos;re here to help you grow, contribute, and thrive.

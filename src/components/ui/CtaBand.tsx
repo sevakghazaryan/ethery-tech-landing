@@ -8,17 +8,20 @@ interface CtaBandProps {
   media?: ReactNode;
   primaryHref?: string;
   primaryLabel?: string;
+  /** Show the email address as a second button (default true). */
+  showEmail?: boolean;
 }
 
 const EMAIL = "contact@ethery.tech";
 
 // Closing call to action used at the end of most pages.
 const CtaBand = ({
-  title = (<>Security starts <span className="text-brand-light">with communication</span></>),
+  title = (<>Security Starts <span className="text-brand-light">With Communication</span></>),
   text = "Let’s build the safest link in your system.",
   media,
   primaryHref = "/contact/?form=demo",
-  primaryLabel = "Request a demo",
+  primaryLabel = "Request demo",
+  showEmail = true,
 }: CtaBandProps) => (
   <section className="section">
     <div className="container-x">
@@ -31,7 +34,7 @@ const CtaBand = ({
             <p className="mt-4 max-w-xl text-lg text-white/75">{text}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={primaryHref} className="btn-primary">{primaryLabel} <ArrowRight /></Link>
-              <a href={`mailto:${EMAIL}`} className="btn-on-dark"><Mail /> {EMAIL}</a>
+              {showEmail && <a href={`mailto:${EMAIL}`} className="btn-on-dark"><Mail /> {EMAIL}</a>}
             </div>
           </div>
           {media && <div className="relative flex justify-center">{media}</div>}

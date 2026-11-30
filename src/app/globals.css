@@ -99,7 +99,7 @@ html {
         @apply card block transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_18px_40px_-24px_rgba(11,27,46,.45)] motion-reduce:transform-none dark:hover:border-brand-light/40;
     }
     .spec-chip {
-        @apply inline-flex items-center rounded-md bg-brand/10 px-2 py-1 font-mono text-[11px] font-medium leading-none text-brand-dark dark:bg-brand-light/10 dark:text-brand-light;
+        @apply inline-flex items-center rounded-md bg-brand/10 px-2 py-1 font-mono text-[11px] font-medium leading-tight text-brand-dark dark:bg-brand-light/10 dark:text-brand-light;
     }
 
     /* Dark technical backdrop used by the header band, heroes and CTA bands */

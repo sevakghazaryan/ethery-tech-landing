@@ -33,5 +33,5 @@ export const navGroups: NavGroup[] = [
       { label: "Careers", href: "/careers/" },
     ],
   },
-  { label: "Contact", href: "/contact/", items: [] },
+  { label: "Contact Us", href: "/contact/", items: [] },
 ];

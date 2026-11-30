@@ -25,12 +25,14 @@ export default function AboutUs() {
     <main>
       <PageHero
         title="About Us"
-        eyebrow="Company"
         lead="Learn about Ethery Tech's mission to deliver innovative, secure radio communication technologies that keep you connected - anywhere, anytime."
         breadcrumbs={[{ href: "/", text: "Home" }, { text: "About Us" }]}
       />
       <Story />
       <CtaBand
+        primaryHref="mailto:contact@ethery.tech"
+        primaryLabel="Contact Our Team"
+        showEmail={false}
         media={
           <Image
             src="/images/about/radio-two-transparent.png"

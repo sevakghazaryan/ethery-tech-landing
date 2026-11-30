@@ -128,7 +128,7 @@ const Header: FC = () => {
         <div className="flex items-center gap-2">
           <ThemeButton />
           <Link href="/contact/?form=demo" className="btn-primary hidden min-h-11 px-4 text-sm sm:inline-flex">
-            Request a demo
+            Request demo
           </Link>
           <button
             type="button"
@@ -151,6 +151,7 @@ const Header: FC = () => {
         className={`fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-white/10 bg-night transition-[opacity,visibility] duration-200 md:top-[72px] lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
         <nav aria-label="Mobile" className="container-x flex flex-col py-4">
+          <p className="eyebrow-on-dark pb-2">Menu</p>
           <Link href="/" className={`flex min-h-12 items-center border-b border-white/10 text-lg ${path === "/" ? "text-white" : "text-white/80"}`}>Home</Link>
           {navGroups.map((g) =>
             g.items.length ? (
@@ -174,7 +175,7 @@ const Header: FC = () => {
               <Link key={g.label} href={g.href!} className={`flex min-h-12 items-center border-b border-white/10 text-lg ${isActive(path, g.href!) ? "text-white" : "text-white/80"}`}>{g.label}</Link>
             )
           )}
-          <Link href="/contact/?form=demo" className="btn-primary mt-6">Request a demo</Link>
+          <Link href="/contact/?form=demo" className="btn-primary mt-6">Request demo</Link>
           <a href="mailto:contact@ethery.tech" className="mt-4 text-center text-sm text-white/60">contact@ethery.tech</a>
         </nav>
       </div>

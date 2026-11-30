@@ -41,37 +41,34 @@ const ContactInfo: FC<ContactInfoProps> = ({ active, handleCarrers, handleDemo, 
   ];
 
   return (
-    <section className="section pb-12">
+    <section className="pb-12">
       <div className="container-x">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">Let’s Connect</p>
-          <h2 className="h-section mt-3">How can we help?</h2>
-          <p className="lead mt-4">Get in touch with us for demos, partnerships, or career opportunities. Our team is ready to assist you.</p>
-        </div>
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        <ul className="grid gap-5 md:grid-cols-3">
           {options.map((o) => {
             const on = active === o.key;
             return (
               <li key={o.key}>
-                <div className={`card flex h-full flex-col p-6 transition ${on ? "border-brand ring-1 ring-brand dark:border-brand-light dark:ring-brand-light" : ""}`}>
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-mist dark:bg-white/5">
-                    <i aria-hidden="true" className="inline-block h-8 w-8 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: `url('${o.icon}')` }} />
-                  </span>
-                  <h3 className="mt-5 text-xl font-semibold text-ink dark:text-white">{o.title}</h3>
-                  <p className="mt-2 flex-1 leading-relaxed text-steel dark:text-slate-300">{o.text}</p>
+                <div className={`card flex h-full flex-col p-5 sm:p-6 transition ${on ? "border-brand ring-1 ring-brand dark:border-brand-light dark:ring-brand-light" : ""}`}>
+                  <div className="flex items-center gap-4 md:flex-col md:items-start">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mist md:h-14 md:w-14 dark:bg-white/5">
+                      <i aria-hidden="true" className="inline-block h-7 w-7 bg-contain bg-center bg-no-repeat md:h-8 md:w-8" style={{ backgroundImage: `url('${o.icon}')` }} />
+                    </span>
+                    <h3 className="text-xl font-semibold text-ink dark:text-white">{o.title}</h3>
+                  </div>
+                  <p className="mt-2 flex-1 leading-relaxed text-steel dark:text-slate-300">
+                    {o.text}
+                    {o.key === "email" && (
+                      <> <a href={`mailto:${EMAIL}`} className="font-medium text-ink underline underline-offset-4 dark:text-white">{EMAIL}</a></>
+                    )}
+                  </p>
                   <button
                     type="button"
                     onClick={o.onClick}
                     aria-pressed={on}
-                    className={`mt-6 ${on ? "btn-primary" : "btn-secondary"}`}
+                    className={`mt-5 ${on ? "btn-primary" : "btn-secondary"}`}
                   >
                     {o.cta} <ArrowRight />
                   </button>
-                  {o.key === "email" && (
-                    <a href={`mailto:${EMAIL}`} className="mt-3 inline-flex min-h-11 items-center justify-center text-sm text-steel underline-offset-4 hover:underline dark:text-slate-300">
-                      or write to {EMAIL}
-                    </a>
-                  )}
                 </div>
               </li>
             );

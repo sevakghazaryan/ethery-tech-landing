@@ -1,7 +1,6 @@
 import Catalog from "@/components/Products/Catalog";
 import PageHero from "@/components/ui/PageHero";
 import CtaBand from "@/components/ui/CtaBand";
-import { ProductItems } from "@/app/api/data";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
 
@@ -28,12 +27,11 @@ export default function Products() {
     <main>
       <PageHero
         title="Products"
-        eyebrow={`${ProductItems.length} radio systems and modules`}
-        lead="Integrated radio systems, handheld radios, UAV and industrial modules, repeaters, smart metering and OEM platforms, all with secure, encrypted communication."
+        lead="Explore our innovative product lineup designed to meet your needs"
         breadcrumbs={[{ href: "/", text: "Home" }, { text: "Products" }]}
       />
       <Catalog />
-      <CtaBand title={<>Not sure which radio fits? <span className="text-brand-light">Ask an engineer.</span></>} text="Tell us your range, terrain and payload. We will recommend the right system and integration path." />
+      <CtaBand />
     </main>
   );
 }

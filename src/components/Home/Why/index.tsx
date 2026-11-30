@@ -8,7 +8,7 @@ const icons = [Shield, Pulse, Chip];
 const Why = () => (
   <section className="section pb-0">
     <div className="container-x">
-      <SectionHeading eyebrow="Why Ethery" title="Built for critical operations" />
+      <SectionHeading eyebrow="Why Ethery Tech" title="Key Highlights" />
       <ul className="mt-10 grid gap-5 md:grid-cols-3">
         {aboutPerks.map((perk, i) => {
           const Icon = icons[i % icons.length];

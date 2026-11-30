@@ -7,7 +7,7 @@ import PageHero from "@/components/ui/PageHero";
 import ProductCard from "@/components/ui/ProductCard";
 import CtaBand from "@/components/ui/CtaBand";
 import { ArrowRight } from "@/components/ui/Icons";
-import { productFacts, solutionLine, solutionTag } from "@/app/api/catalog";
+import { productFacts } from "@/app/api/catalog";
 import { ProductItems } from "@/app/api/data";
 import {notFound} from "next/navigation";
 
@@ -102,8 +102,6 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
         <main>
             <PageHero
                 title={product.title}
-                eyebrow={solutionTag[product.id]}
-                lead={solutionLine[product.id]}
                 breadcrumbs={[
                     {href: "/", text: "Home"},
                     {href: "/solutions/", text: "Solutions"},
@@ -111,8 +109,8 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
                 ]}
                 actions={
                     <>
-                        <Link href="/contact/?form=demo" className="btn-primary">Request a demo <ArrowRight/></Link>
-                        {related.length > 0 && <a href="#products" className="btn-on-dark">Recommended products</a>}
+                        <Link href="/contact/?form=demo" className="btn-primary">Request demo <ArrowRight/></Link>
+                        {related.length > 0 && <a href="#products" className="btn-on-dark">Related Products</a>}
                     </>
                 }
                 media={
@@ -151,9 +149,9 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
 
                 <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
                     <div className="card p-6">
-                        <p className="text-lg font-semibold text-ink dark:text-white">Plan your deployment</p>
-                        <p className="mt-2 text-sm leading-relaxed text-steel dark:text-slate-300">Share your mission, range and environment, and we will match the right radios to it.</p>
-                        <Link href="/contact/?form=demo" className="btn-primary mt-5 w-full">Talk to an engineer</Link>
+                        <p className="text-lg font-semibold text-ink dark:text-white">Request demo</p>
+                        <p className="mt-2 text-sm leading-relaxed text-steel dark:text-slate-300">Discover how our radio systems can support your mission. Schedule a personalized demo with our team.</p>
+                        <Link href="/contact/?form=demo" className="btn-primary mt-5 w-full">Request Now</Link>
                     </div>
                     <nav aria-label="Other solutions" className="card p-6">
                         <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-steel dark:text-slate-400">Other Solutions</h2>
@@ -173,8 +171,7 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
             {related.length > 0 && (
                 <section id="products" aria-labelledby="related-title" className="section surface-alt scroll-mt-24">
                     <div className="container-x">
-                        <p className="eyebrow">Related Products</p>
-                        <h2 id="related-title" className="h-section mt-3">Radios for {product.title}</h2>
+                        <h2 id="related-title" className="h-section">Related Products</h2>
                         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                             {related.map((item) => (
                                 <li key={item.id}>

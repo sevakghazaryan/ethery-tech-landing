@@ -24,7 +24,6 @@ export default function Leadership() {
     <main>
       <PageHero
         title="Leadership"
-        eyebrow="Company"
         lead="Meet the visionary team driving innovation and growth"
         breadcrumbs={[{ href: "/", text: "Home" }, { text: "Leadership" }]}
       />
