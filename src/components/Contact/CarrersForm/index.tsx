@@ -190,6 +190,7 @@ const CareersForm = () => {
                     </label>
                     <input
                         type="text"
+                        id="from_name"
                         name="from_name"
                         value={formData.from_name}
                         onChange={handleChange}
@@ -207,6 +208,7 @@ const CareersForm = () => {
                     </label>
                     <input
                         type="email"
+                        id="from_email"
                         name="from_email"
                         value={formData.from_email}
                         onChange={handleChange}
@@ -224,6 +226,7 @@ const CareersForm = () => {
                     </label>
                     <input
                         type="text"
+                        id="role"
                         name="role"
                         value={formData.role}
                         onChange={handleChange}
@@ -276,6 +279,7 @@ const CareersForm = () => {
                     </label>
                     <input
                         type="tel"
+                        id="phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
@@ -288,6 +292,7 @@ const CareersForm = () => {
                     </label>
                     <input
                         type="url"
+                        id="linkedin"
                         name="linkedin"
                         value={formData.linkedin}
                         onChange={handleChange}
@@ -299,6 +304,7 @@ const CareersForm = () => {
                       Message (optional)
                     </label>
                     <textarea
+                        id="note"
                         name="note"
                         rows={5}
                         value={formData.note}
@@ -309,10 +315,11 @@ const CareersForm = () => {
                   <div className="mx-0 my-2.5 w-full flex items-center gap-2">
                     <input
                         type="checkbox"
+                        id="consent"
                         name="consent"
                         checked={formData.consent}
                         onChange={handleChange}
-                        className={`w-5 h-5 rounded border ${errors.consent ? "border-red-500" : "border-border"}`}
+                        className={`shrink-0 w-6 h-6 rounded border ${errors.consent ? "border-red-500" : "border-border"}`}
                     />
                     <label htmlFor="consent" className="text-17">
                       I agree to be contacted about my application.*
