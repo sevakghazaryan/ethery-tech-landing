@@ -2,8 +2,9 @@
 import { LeadershipMembers } from "@/app/api/data";
 import Image from "next/image";
 import HeroSub from "@/components/SharedComponents/HeroSub";
-import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
+import { generateSEOMetadata, SITE_NAME, SITE_URL } from "@/utils/seo";
 import Link from "next/link";
+import StructuredData from "@/components/Common/StructuredData";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -79,11 +80,29 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
 
   return (
     <main className="dark:bg-darkmode overflow-x-hidden pb-14">
+      <StructuredData
+        type="person"
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: member.name,
+          jobTitle: member.role,
+          description: member.bio.join(" "),
+          image: `${SITE_URL}${member.image}`,
+          url: `${SITE_URL}/leadership/${member.id}/`,
+          worksFor: {
+            "@type": "Organization",
+            name: SITE_NAME,
+            url: SITE_URL,
+          },
+        }}
+      />
       <HeroSub
         title={"Leadership Team"}
         description="Explore our innovative product lineup designed to meet your needs"
         breadcrumbLinks={breadcrumbLinks}
         isBrodcurb={false}
+        titleTag="p"
       />
       {/* Hero Section */}
       <section className="bg-gray-50 dark:bg-darkmode px-4 py-10 md:py-16">
@@ -128,25 +147,27 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
           </div>
         </div>
 
-        {/* Other Leaders */}
-        {/* <div className="mt-16">
+        {/* Other Leaders: links every leadership profile to the others so
+            each one is reachable from more than the /leadership/ index. */}
+        <div className="mt-16">
           <h2 className="text-2xl font-bold mb-4 text-midnight_text dark:text-white">
             Other Leaders
           </h2>
 
-          <ul className="flex flex-col  gap-2">
+          <ul className="flex flex-col gap-2">
             {LeadershipMembers.filter((m) => m.id !== member.id).map((m) => (
-              <li key={m.id} className="text-16 leading-normal pb-2" >
+              <li key={m.id} className="text-16 leading-normal pb-2">
                 <Link
-                  href={`/leadership/${m.id}`}
-                  className="flex flex-row text-primary hover:underline"
+                  href={`/leadership/${m.id}/`}
+                  className="text-primary hover:underline"
                 >
-                  <span>{m.name}</span>
+                  {m.name}
                 </Link>
+                <span className="text-muted dark:text-white dark:text-opacity-70"> – {m.role}</span>
               </li>
             ))}
           </ul>
-        </div> */}
+        </div>
       </div>
       <div className="py-10" />
     </main>

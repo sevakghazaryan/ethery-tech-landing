@@ -55,7 +55,6 @@ export const metadata: Metadata = {
   },
   other: {
     "msapplication-TileColor": "#467FC1",
-    "msapplication-config": "/browserconfig.xml",
   },
 };
 
