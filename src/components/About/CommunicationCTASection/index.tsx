@@ -16,7 +16,7 @@ const CommunicationCTASection = () => {
 
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
-  const emailTech = "info@ethery.tech";
+  const emailTech = "contact@ethery.tech";
 
   const TopAnimation = {
     initial: { y: -40, opacity: 0 },

@@ -189,7 +189,6 @@ export const LeadershipMembers = [
     }
 ];
 
-
 export const SolutionsItems = [
     {
         id: "defense-military",
@@ -529,25 +528,6 @@ export const companyLinks = [
     },
 ];
 
-export const featureLinks = [
-    {
-        link: "Home",
-        href: "/",
-    },
-    {
-        link: "Products",
-        href: "/products",
-    },
-    {
-        link: "Solutions",
-        href: "/solutions",
-    },
-    {
-        link: "Contact Us",
-        href: "/contact",
-    },
-];
-
 export const supportLink = [
     {
         link: "Contact Us",
@@ -559,35 +539,6 @@ export const supportLink = [
     },
 ]
 
-export const SolutionsLink = [
-
-    {
-        link: "Defense & Military",
-        href: "/solutions",
-    },
-    {
-        link: "Unmanned Aerial Vehicles (UAVs)",
-        href: "/solutions",
-    },
-    {
-        link: "Industrial Automation",
-        href: "/solutions",
-    },
-    {
-        link: "Energy & Utilities / Smart Metering",
-        href: "/solutions",
-    },
-    {
-        link: "Custom Applications / OEM Solutions",
-        href: "/solutions",
-    },
-]
-
-export const address = "221b Baker St, London NW1 6XE, United Kingdom";
-export const phone = "+1 (123) 123 1234";
-export const email = "info@mobileapp.com";
-export const copyright = "© Copyright 2025. All rights reserved";
-export const twitter = "https://www.twitter.com/";
 export const linkedin = "https://www.linkedin.com/company/ethery-tech";
 
 export const aboutPerks = [
@@ -619,7 +570,6 @@ export const careersPerks = [
         text: " You won’t just have a job - you’ll build skills, make impact, and shape the future of communication tech.",
     },
 ];
-
 
 export const productKeyFeaturePerks = [
     "End-to-end encryption",

@@ -26,7 +26,7 @@ export default function StructuredData({ type = "organization", data }: Structur
           "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "Sales & Support",
-            "email": "info@ethery.tech"
+            "email": "contact@ethery.tech"
           },
           "sameAs": [
             "https://www.linkedin.com/company/ethery-tech"
