@@ -20,18 +20,18 @@ const Products = () => {
    */
 
   const ref = useRef(null);
-  const inView = useInView(ref);
+  const inView = useInView(ref, { once: true });
 
   const TopAnimation = {
-    initial: { y: "-100%", opacity: 0 },
-    animate: inView ? { y: 0, opacity: 1 } : { y: "-100%", opacity: 0 },
+    initial: { y: -40, opacity: 0 },
+    animate: inView ? { y: 0, opacity: 1 } : { y: -40, opacity: 0 },
     transition: { duration: 1, delay: 0.4 },
   };
 
   const bottomAnimation = (index: any) => ({
-    initial: { y: "100%", opacity: 0 },
-    animate: inView ? { y: 0, opacity: 1 } : { y: "100%", opacity: 0 },
-    transition: { duration: 1, delay: 0.4 + index * 0.4 },
+    initial: { y: 40, opacity: 0 },
+    animate: inView ? { y: 0, opacity: 1 } : { y: 40, opacity: 0 },
+    transition: { duration: 0.8, delay: 0.2 + Math.min(index, 3) * 0.15 },
   });
 
   return (
@@ -117,7 +117,7 @@ const Products = () => {
           </div>
 
 
-          <div className="swiper-buttons hidden md:block">
+          <div className="swiper-buttons hidden xl:block">
             <button className="left-btn swiper-button-prev absolute top-1/2 -translate-y-1/2 bg-white dark:bg-midnight_text p-0 rounded-md shadow" >
               {/* <ChevronLeft className="w-4 h-4 text-[#FF4C00] dark:text-[#00E5FF]" /> */}
               <Image

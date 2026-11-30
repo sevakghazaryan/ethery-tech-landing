@@ -3,10 +3,10 @@ import Link from "next/link";
 
 const Logo: React.FC = () => {
   return (
-    <Link href="/">
+    <Link href="/" aria-label="Ethery Tech home" className="flex min-h-11 items-center">
       <Image
         src="/icon/logo_vector.svg"
-        alt="logo"
+        alt=""
         width={50}
         height={18}
         quality={100}
@@ -15,7 +15,7 @@ const Logo: React.FC = () => {
 
        <Image
         src="/icon/logo_vector.svg"
-        alt="logo"
+        alt=""
         width={50}
         height={18}
         quality={100}

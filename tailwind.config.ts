@@ -47,7 +47,7 @@ const config: Config = {
         darkHeroBg: "#121C2E",
         darkheader: "#141D2F",
         dark_border: "#253C50",
-        foottext: "#668199",
+        foottext: "#8FA6BC",
         search: "#163858" ,
         dark_b:"#1B2C44",
       },

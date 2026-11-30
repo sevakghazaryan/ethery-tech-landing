@@ -29,7 +29,7 @@ export default function Careers() {
     <main className="dark:bg-darkmode overflow-x-hidden pb-14">
       <HeroSub
         title="Careers"
-        description="Letraset sheets containing Lorem Ipsum passages and more recently with desktop publishing Variou"
+        description="Join Ethery Tech and build the future of secure radio systems."
         breadcrumbLinks={breadcrumbLinks}
         isBrodcurb={true}
       />

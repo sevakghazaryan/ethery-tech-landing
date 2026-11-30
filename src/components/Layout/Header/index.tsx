@@ -76,7 +76,7 @@ const Header: FC = () => {
           <button
             aria-label="Toggle theme"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="flex h-8 w-8 items-center justify-center text-body-color duration-300 dark:text-white"
+            className="flex h-11 w-11 items-center justify-center text-body-color duration-300 dark:text-white"
           >
             {mounted ? (
               <>
@@ -107,8 +107,9 @@ const Header: FC = () => {
 
           <button
             onClick={() => setNavbarOpen(!navbarOpen)}
-            className="block lg:hidden p-2 rounded-lg"
+            className="flex lg:hidden h-11 w-11 flex-col items-center justify-center rounded-lg"
             aria-label="Toggle mobile menu"
+            aria-expanded={navbarOpen}
           >
             <span className="block w-6 h-0.5 bg-black dark:bg-white"></span>
             <span className="block w-6 h-0.5 bg-black dark:bg-white mt-1.5"></span>
@@ -118,17 +119,18 @@ const Header: FC = () => {
       </div>
       <div
         ref={mobileMenuRef}
-        className={`lg:hidden fixed top-0 right-0  h-full w-full bg-white dark:bg-darkheader shadow-lg transform transition-transform duration-300 max-w-xs ${
-          navbarOpen ? "-translate-x-0" : "translate-x-full"
+        className={`lg:hidden fixed top-0 right-0  h-full w-full bg-white dark:bg-darkheader shadow-lg transform transition-[transform,visibility] duration-300 max-w-xs ${
+          navbarOpen ? "-translate-x-0 visible" : "translate-x-full invisible"
         }`}
       >
         <div className="flex items-center justify-between p-4">
-          <h2 className="text-lg font-bold text-midnight_text dark:text-white">
+          <p className="text-lg font-bold text-midnight_text dark:text-white">
             Menu
-          </h2>
+          </p>
           <button
             onClick={() => setNavbarOpen(false)}
             aria-label="Close mobile menu"
+            className="-mr-2 flex h-11 w-11 items-center justify-center"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

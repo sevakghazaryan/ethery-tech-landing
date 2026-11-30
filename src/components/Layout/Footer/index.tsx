@@ -29,10 +29,10 @@ const Footer = () => {
             </h4>
             <ul>
               {SolutionsItems.map((item, index) => (
-                <li key={index} className="pb-3">
+                <li key={index} className="pb-1">
                   <Link
                     href={`/solution/${item.id}`}
-                    className="text-foottext text-16 hover:text-primary"
+                    className="inline-block py-1 text-foottext text-16 hover:text-white"
                   >
                     {item.title}
                   </Link>
@@ -46,10 +46,10 @@ const Footer = () => {
             <h4 className="text-18 leading-normal text-white dark:text-white mb-3">Company</h4>
             <ul>
               {companyLinks.map((item, index) => (
-                <li key={index} className="pb-3">
+                <li key={index} className="pb-1">
                   <Link
                     href={item.href}
-                    className="text-foottext text-16 hover:text-primary"
+                    className="inline-block py-1 text-foottext text-16 hover:text-white"
                   >
                     {item.link}
                   </Link>
@@ -63,10 +63,10 @@ const Footer = () => {
             <h4 className="text-18 leading-normal text-white dark:text-white mb-3">Support</h4>
             <ul>
               {supportLink.map((item, index) => (
-                <li key={index} className="pb-3">
+                <li key={index} className="pb-1">
                   <Link
                     href={item.href}
-                    className="text-foottext text-16 hover:text-primary"
+                    className="inline-block py-1 text-foottext text-16 hover:text-white"
                   >
                     {item.link}
                   </Link>
@@ -80,15 +80,13 @@ const Footer = () => {
             <p className="text-16 text-foottext sm:mb-0 mb-4">
               © {new Date().getFullYear()} Ethery Tech.{" "}
               <Link
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${emailTech}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center text-16 "
+                href={`mailto:${emailTech}`}
+                className="inline-flex items-center py-1 text-16 hover:text-white"
               >
                 <span>{emailTech}</span>
               </Link>{" "} {" "}
               |{" "}
-              <Link href={`tel:${phoneCall}`} className="text-16 ">
+              <Link href={`tel:${phoneCall}`} className="inline-block py-1 text-16 hover:text-white">
                 <span>{phoneCall}</span>
               </Link>
             </p>
@@ -97,7 +95,8 @@ const Footer = () => {
             {linkedin && (
               <Link
                 href={linkedin}
-                className="text-muted hover:text-primary"
+                className="flex h-11 w-11 items-center justify-center text-foottext hover:text-white"
+                aria-label="Ethery Tech on LinkedIn"
                 target="_blank"
                 rel="noopener noreferrer"
               >

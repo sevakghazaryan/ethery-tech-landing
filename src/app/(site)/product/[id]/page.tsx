@@ -129,7 +129,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
                 <p className="text-18 leading-normal text-muted dark:text-white dark:text-opacity-70 text-start lg:max-w-full sm:max-w-75% pb-8">
                   {product.description}
                 </p>
-                <h3 className="text-18 leading-normal text-start lg:max-w-full sm:max-w-75% pb-4 font-semibold">
+                <h3 className="text-18 leading-normal text-start lg:max-w-full sm:max-w-75% pb-4 font-semibold text-midnight_text dark:text-white">
                   {product.sectionTitle}
                 </h3>
                 <ul className="text-base list-disc list-inside space-y-2 text-muted dark:text-white">

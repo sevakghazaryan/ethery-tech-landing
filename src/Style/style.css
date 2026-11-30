@@ -114,3 +114,10 @@ html, body {
 
 /* hide default pagination completely */
 
+
+/* Carousel dots: keep 8px+ gaps so each 24px tap area is clear of its
+   neighbours (WCAG 2.2 SC 2.5.8 spacing exception). */
+.swiper {
+  --swiper-pagination-bullet-size: 10px;
+  --swiper-pagination-bullet-horizontal-gap: 8px;
+}

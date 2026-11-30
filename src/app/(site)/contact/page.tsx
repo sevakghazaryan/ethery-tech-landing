@@ -37,7 +37,7 @@ const Contact = () => {
     <>
       <HeroSub
         title="Contact Us"
-        description="Letraset sheets containing Lorem Ipsum passages and more recently with desktop publishing Variou"
+        description="Contact Ethery Tech for inquiries about secure radio systems, request a demo, career opportunities, or technical support."
         breadcrumbLinks={breadcrumbLinks}
         isBrodcurb={true}
       />

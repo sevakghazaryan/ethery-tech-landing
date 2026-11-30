@@ -38,7 +38,7 @@ const MobileHeaderLink: React.FC<MobileHeaderLinkProps> = ({
       <Link
         href={item.href}
         onClick={item.submenu ? handleToggle : handleCloseMenu}
-        className={` flex items-center justify-between w-full py-2 text-black focus:outline-none 
+        className={` flex items-center justify-between w-full py-3 text-black focus:outline-none 
           ${
           path === item.href
             ? "text-primary hover:text-grey"
@@ -73,7 +73,7 @@ const MobileHeaderLink: React.FC<MobileHeaderLinkProps> = ({
               key={index}
               href={subItem.href}
               onClick={handleCloseMenu}
-              className="block py-2 text-midnight_text dark:text-white hover:bg-primary hover:text-white "
+              className="block py-3 px-2 text-midnight_text dark:text-white hover:bg-primary hover:text-white "
             >
               {subItem.label}
             </Link>

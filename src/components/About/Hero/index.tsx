@@ -15,17 +15,17 @@ const Hero = () => {
 
 
   const ref = useRef(null);
-  const inView = useInView(ref);
+  const inView = useInView(ref, { once: true });
 
   const leftAnimation = {
-    initial: { x: "-100%", opacity: 0 },
-    animate: inView ? { x: 0, opacity: 1 } : { x: "-100%", opacity: 0 },
+    initial: { x: -40, opacity: 0 },
+    animate: inView ? { x: 0, opacity: 1 } : { x: -40, opacity: 0 },
     transition: { duration: 1, delay: 0.4 },
   };
 
   const rightAnimation = {
-    initial: { x: "100%", opacity: 0 },
-    animate: inView ? { x: 0, opacity: 1 } : { x: "100%", opacity: 0 },
+    initial: { x: 40, opacity: 0 },
+    animate: inView ? { x: 0, opacity: 1 } : { x: 40, opacity: 0 },
     transition: { duration: 1, delay: 0.4 },
   };
 

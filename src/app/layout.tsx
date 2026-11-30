@@ -4,6 +4,7 @@ import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import { ThemeProvider } from "next-themes";
 import ScrollToTop from "@/components/ScrollToTop";
+import MotionProvider from "@/components/Common/MotionProvider";
 import StructuredData from "@/components/Common/StructuredData";
 import { SITE_URL } from "@/utils/seo";
 import type { Metadata, Viewport } from "next";
@@ -73,10 +74,12 @@ export default function RootLayout({
           enableSystem={false}
           defaultTheme="light"
         >
-          <Header />
-          {children}
-          <Footer />
-          <ScrollToTop />
+          <MotionProvider>
+            <Header />
+            {children}
+            <Footer />
+            <ScrollToTop />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -23,8 +23,8 @@ const ContactInfo: FC<ContactInfoProps> = ({
     <>
       <section className="dark:bg-darkmode pt-8 pb-24">
         <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-          <div className="flex md:flex-row flex-col md:items-start items-center justify-center md:gap-28 gap-8">
-            <div className="flex sm:flex-row flex-col items-start sm:gap-8 gap-4">
+          <div className="flex md:flex-row flex-col md:items-start items-center justify-center lg:gap-28 md:gap-8 gap-8">
+            <div className="flex sm:flex-row md:flex-col lg:flex-row flex-col items-start sm:gap-8 md:gap-4 lg:gap-8 gap-4 md:flex-1 lg:flex-initial min-w-0">
               <div className="bg-heroBg dark:bg-search p-4 flex items-center justify-center rounded-full">
                 <i className="bg-[url('/icon/request-demo-icon.svg')] bg-no-repeat bg-contain w-9 h-9 inline-block"></i>
               </div>
@@ -41,7 +41,7 @@ const ContactInfo: FC<ContactInfoProps> = ({
                 <div>
                   <button
                     onClick={() => handleDemo()}
-                    className="text-primary text-18 leading-normal font-medium flex items-center gap-3 group hover:text-midnight_text dark:hover:text-white"
+                    className="text-primary text-18 leading-normal font-medium flex items-center gap-3 min-h-11 group hover:text-midnight_text dark:hover:text-white"
                   >
                     Request Now
                     <svg
@@ -58,7 +58,7 @@ const ContactInfo: FC<ContactInfoProps> = ({
                 </div>
               </div>
             </div>
-            <div className="flex sm:flex-row flex-col items-start sm:gap-8 gap-4">
+            <div className="flex sm:flex-row md:flex-col lg:flex-row flex-col items-start sm:gap-8 md:gap-4 lg:gap-8 gap-4 md:flex-1 lg:flex-initial min-w-0">
               <div className="bg-heroBg dark:bg-search p-4 flex items-center justify-center rounded-full">
                 <i className="bg-[url('/icon/email-us-icon.svg')] bg-no-repeat bg-contain w-9 h-9 inline-block"></i>
               </div>
@@ -74,10 +74,8 @@ const ContactInfo: FC<ContactInfoProps> = ({
                 </div>
                 <div>
                   <Link
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${emailTech}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary text-18 leading-normal font-medium flex items-center gap-3 group hover:text-midnight_text dark:hover:text-white"
+                    href={`mailto:${emailTech}`}
+                    className="text-primary text-18 leading-normal font-medium flex items-center gap-3 min-h-11 group hover:text-midnight_text dark:hover:text-white"
                   >
                     Send Email
                     <svg
@@ -94,7 +92,7 @@ const ContactInfo: FC<ContactInfoProps> = ({
                 </div>
               </div>
             </div>
-            <div className="flex sm:flex-row flex-col items-start sm:gap-8 gap-4">
+            <div className="flex sm:flex-row md:flex-col lg:flex-row flex-col items-start sm:gap-8 md:gap-4 lg:gap-8 gap-4 md:flex-1 lg:flex-initial min-w-0">
               <div className="bg-heroBg dark:bg-search p-4 flex items-center justify-center rounded-full">
                 <i className="bg-[url('/icon/career-icon.svg')] bg-no-repeat bg-contain w-9 h-9 inline-block"></i>
               </div>
@@ -103,7 +101,7 @@ const ContactInfo: FC<ContactInfoProps> = ({
                   <span className="text-midnight_text dark:text-white text-xl font-bold">
                     Careers
                   </span>
-                  <p className="font-normal text-xl max-w-80 pt-3 text-muted dark:text-white dark:text-opacity-70">
+                  <p className="font-normal text-xl max-w-80 pt-3 pb-7 text-muted dark:text-white dark:text-opacity-70">
                     Join our mission to build next-generation communication
                     solutions. Submit your CV today.
                   </p>
@@ -111,7 +109,7 @@ const ContactInfo: FC<ContactInfoProps> = ({
                 <div>
                   <button
                     onClick={() => handleCarrers()}
-                    className="text-primary text-18 leading-normal font-medium flex items-center gap-3 group hover:text-midnight_text dark:hover:text-white"
+                    className="text-primary text-18 leading-normal font-medium flex items-center gap-3 min-h-11 group hover:text-midnight_text dark:hover:text-white"
                   >
                     Apply Now
                     <svg

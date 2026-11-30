@@ -113,6 +113,7 @@ const EmailForm = () => {
                   </label>
                   <input
                     type="text"
+                    id="full_name"
                     name="full_name"
                     value={formData.full_name}
                     onChange={handleChange}
@@ -131,6 +132,7 @@ const EmailForm = () => {
                   </label>
                   <input
                     type="email"
+                    id="work_email"
                     name="work_email"
                     value={formData.work_email}
                     onChange={handleChange}
@@ -149,6 +151,7 @@ const EmailForm = () => {
                   </label>
                   <input
                     type="text"
+                    id="subject"
                     name="subject"
                     value={formData.subject}
                     placeholder="A short text field about what the request is about"
@@ -165,6 +168,7 @@ const EmailForm = () => {
                     Message*
                   </label>
                   <textarea
+                    id="message"
                     name="message"
                     rows={5}
                     value={formData.message}
@@ -185,6 +189,7 @@ const EmailForm = () => {
                     </label>
                     <input
                       type="text"
+                      id="company"
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
@@ -197,6 +202,7 @@ const EmailForm = () => {
                     </label>
                     <input
                       type="tel"
+                      id="phone"
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}

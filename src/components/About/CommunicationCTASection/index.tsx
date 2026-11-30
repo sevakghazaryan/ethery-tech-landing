@@ -15,12 +15,12 @@ const CommunicationCTASection = () => {
 
 
   const ref = useRef(null);
-  const inView = useInView(ref);
-  const emailTech = "info@ethery.tech";
+  const inView = useInView(ref, { once: true });
+  const emailTech = "contact@ethery.tech";
 
   const TopAnimation = {
-    initial: { y: "-50%", opacity: 0 },
-    animate: inView ? { y: 0, opacity: 1 } : { y: "50%", opacity: 0 },
+    initial: { y: -40, opacity: 0 },
+    animate: inView ? { y: 0, opacity: 1 } : { y: 40, opacity: 0 },
     transition: { duration: 1, delay: 0.4 },
   };
 
@@ -43,9 +43,7 @@ const CommunicationCTASection = () => {
                 Let’s build the safest link in your system.
               </p>
               <Link
-               href={`https://mail.google.com/mail/?view=cm&fs=1&to=${emailTech}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${emailTech}`}
                 className="lg:text-17 flex gap-4 w-fit items-center bg-primary text-white py-2 px-4 lg:py-3 lg:px-8 rounded-lg mt-12 border border-primary hover:text-primary hover:bg-transparent"
               >
                 Contact Our Team

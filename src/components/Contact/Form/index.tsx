@@ -170,6 +170,7 @@ const ContactForm = () => {
                       <label htmlFor="full_name" className="pb-3 inline-block text-17">Full Name*</label>
                       <input
                           type="text"
+                          id="full_name"
                           name="full_name"
                           value={formData.full_name}
                           onChange={handleChange}
@@ -182,6 +183,7 @@ const ContactForm = () => {
                       <label htmlFor="company" className="pb-3 inline-block text-17">Company*</label>
                       <input
                           type="text"
+                          id="company"
                           name="company"
                           value={formData.company}
                           onChange={handleChange}
@@ -195,6 +197,7 @@ const ContactForm = () => {
                       <label htmlFor="title" className="pb-3 inline-block text-17">Job Title / Role</label>
                       <input
                           type="text"
+                          id="title"
                           name="title"
                           value={formData.title}
                           onChange={handleChange}
@@ -205,6 +208,7 @@ const ContactForm = () => {
                       <label htmlFor="work_email" className="pb-3 inline-block text-17">Email*</label>
                       <input
                           type="email"
+                          id="work_email"
                           name="work_email"
                           value={formData.work_email}
                           onChange={handleChange}
@@ -217,6 +221,7 @@ const ContactForm = () => {
                     <label htmlFor="phone" className="pb-3 inline-block text-17">Phone number (optional)</label>
                     <input
                         type="tel"
+                        id="phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
@@ -224,8 +229,9 @@ const ContactForm = () => {
                     />
                   </div>
                   <div className="mx-0 my-2.5 w-full relative">
-                    <label className="pb-3 inline-block text-17">Area of Interest*</label>
+                    <label htmlFor="interest" className="pb-3 inline-block text-17">Area of Interest*</label>
                     <select
+                        id="interest"
                         name="interest"
                         value={formData.interest}
                         onChange={(e) => handleInterestSelect(e.target.value)}
@@ -241,6 +247,7 @@ const ContactForm = () => {
                   <div className="mx-0 my-2.5 w-full">
                     <label htmlFor="message" className="pb-3 inline-block text-17">Message / Notes</label>
                     <textarea
+                        id="message"
                         name="message"
                         rows={5}
                         value={formData.message}
