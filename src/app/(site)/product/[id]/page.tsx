@@ -1,7 +1,10 @@
 import { ProductItems } from "@/app/api/data";
 import Image from "next/image";
 import Link from "next/link";
-import HeroSub from "@/components/SharedComponents/HeroSub";
+import PageHero from "@/components/ui/PageHero";
+import ProductCard from "@/components/ui/ProductCard";
+import { ArrowRight, Check, Mail } from "@/components/ui/Icons";
+import { familyAnchor, familyOf, productFacts, solutionsUsing } from "@/app/api/catalog";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -82,11 +85,6 @@ export async function generateMetadata({
   });
 }
 
-const breadcrumbLinks = [
-  { href: "/", text: "Home" },
-  { href: "/products", text: "Products" },
-];
-
 export function generateStaticParams() {
   return ProductItems.map((item) => ({
     id: item.id,
@@ -107,77 +105,126 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
     notFound();
   }
 
+  const facts = productFacts[product.id];
+  const family = familyOf(product.id);
+  const usedIn = solutionsUsing(product.id);
+  const others = ProductItems.filter((item) => item.id !== product.id);
+
   return (
-      <main className="dark:bg-darkmode overflow-x-hidden pb-14">
-        <HeroSub
-            title={product.title}
-            description="Explore our innovative product lineup designed to meet your needs"
-            breadcrumbLinks={breadcrumbLinks}
-            isBrodcurb={false}
-        />
-        <div className="py-10" />
-        <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-          <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
-            <div className="w-full lg:w-8/12 order-2 lg:order-1 ">
-              <h3 className="mb-6 text-18 font-bold text-midnight_text dark:text-white lg:text-4xl">
-                {product.subTitle}
-              </h3>
-              <article className="prose dark:prose-invert max-w-none">
-                <p className="text-18 leading-normal text-muted dark:text-white dark:text-opacity-70 text-start lg:max-w-full sm:max-w-75% pb-8">
-                  {product.details}
-                </p>
-                <p className="text-18 leading-normal text-muted dark:text-white dark:text-opacity-70 text-start lg:max-w-full sm:max-w-75% pb-8">
-                  {product.description}
-                </p>
-                <h3 className="text-18 leading-normal text-start lg:max-w-full sm:max-w-75% pb-4 font-semibold text-midnight_text dark:text-white">
-                  {product.sectionTitle}
-                </h3>
-                <ul className="text-base list-disc list-inside space-y-2 text-muted dark:text-white">
-                  {product.features.map((feature, idx) => (
-                      <li
-                          key={idx}
-                          className="pb-3 text-muted dark:text-white dark:text-opacity-70"
-                      >
-                        {feature}
-                      </li>
-                  ))}
-                </ul>
-                <div className="py-4" />
-                <hr className="my-6" />
-              </article>
-            </div>
-            <div className="w-full lg:w-4/12 order-1 lg:order-2">
-              <div className="overflow-hidden rounded-3xl shadow-md">
-                <Image
-                    src={product.image}
-                    alt={product.title}
-                    width={600}
-                    height={400}
-                    quality={100}
-                    className="h-auto w-full object-cover object-center"
-                />
-              </div>
-            </div>
+    <main>
+      <PageHero
+        title={product.title}
+        eyebrow={family}
+        lead={product.subTitle}
+        breadcrumbs={[
+          { href: "/", text: "Home" },
+          { href: "/products/", text: "Products" },
+          { href: `/products/#${familyAnchor(family)}`, text: family },
+          { text: product.title },
+        ]}
+        actions={
+          <>
+            <Link href="/contact/?form=demo" className="btn-primary">Request a quote <ArrowRight /></Link>
+            <Link href="/products/#at-a-glance" className="btn-on-dark">Compare products</Link>
+          </>
+        }
+        media={
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl">
+            <Image src={product.image} alt={product.title} width={1374} height={916} priority sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
           </div>
-          <div className="mt-16">
-            <h2 className="text-2xl font-bold mb-4 text-midnight_text dark:text-white">
-              Other Products
-            </h2>
-            <ul className="flex flex-col gap-2">
-            {ProductItems.filter((item) => item.id !== product.id).map((item) => (
+        }
+      />
+
+      {facts && (
+        <section aria-label="Key figures" className="border-b border-ink/10 bg-mist dark:border-line dark:bg-[#0A1A31]">
+          <dl className={`container-x grid grid-cols-2 gap-px py-0 ${facts.highlights.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+            {facts.highlights.map((h) => (
+              <div key={h.label} className="flex flex-col-reverse py-6 pr-4">
+                <dt className="mt-1 text-sm text-steel dark:text-slate-400">{h.label}</dt>
+                <dd className="text-2xl font-bold text-ink sm:text-3xl dark:text-white">{h.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <div className="container-x grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-20">
+        <div className="min-w-0 space-y-14">
+          <section aria-labelledby="overview">
+            <h2 id="overview" className="text-2xl font-bold text-ink dark:text-white">Overview</h2>
+            <p className="body-copy mt-4">{product.details}</p>
+            <p className="body-copy mt-4">{product.description}</p>
+          </section>
+
+          <section aria-labelledby="features">
+            <h2 id="features" className="text-2xl font-bold text-ink dark:text-white">{product.sectionTitle.replace(/:$/, "")}</h2>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {product.features.map((feature) => (
+                <li key={feature} className="flex gap-3 rounded-xl border border-ink/10 p-4 dark:border-line">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand dark:bg-brand-light/10 dark:text-brand-light"><Check width={14} height={14} /></span>
+                  <span className="text-ink dark:text-slate-200">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {facts && (
+            <section aria-labelledby="specifications">
+              <h2 id="specifications" className="text-2xl font-bold text-ink dark:text-white">Specifications</h2>
+              <div className="mt-5 overflow-hidden rounded-2xl border border-ink/10 dark:border-line">
+                <table className="w-full text-left text-[15px]">
+                  <caption className="sr-only">{product.title} specifications</caption>
+                  <tbody className="divide-y divide-ink/10 dark:divide-line">
+                    {facts.specs.map((row) => (
+                      <tr key={row.label} className="align-top">
+                        <th scope="row" className="w-1/3 bg-mist px-5 py-3.5 font-medium text-steel sm:w-48 dark:bg-panel dark:text-slate-400">{row.label}</th>
+                        <td className="px-5 py-3.5 text-ink dark:text-slate-200">{row.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm text-steel dark:text-slate-400">Need frequency bands, encryption details or a datasheet? <Link href="/contact/?form=demo" className="font-medium text-brand underline-offset-4 hover:underline dark:text-brand-light">Request the full specification</Link>.</p>
+            </section>
+          )}
+        </div>
+
+        <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+          <div className="card p-6">
+            <p className="text-lg font-semibold text-ink dark:text-white">Integrating {product.title}?</p>
+            <p className="mt-2 text-sm leading-relaxed text-steel dark:text-slate-300">Tell us about your mission, range and environment. Our engineers will help you plan the deployment.</p>
+            <Link href="/contact/?form=demo" className="btn-primary mt-5 w-full">Talk to an engineer</Link>
+            <a href="mailto:contact@ethery.tech" className="mt-3 flex min-h-11 items-center justify-center gap-2 text-sm text-steel hover:text-ink dark:text-slate-300 dark:hover:text-white"><Mail /> contact@ethery.tech</a>
+          </div>
+          {usedIn.length > 0 && (
+            <div className="card p-6">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-steel dark:text-slate-400">Used in</p>
+              <ul className="mt-3 grid gap-1">
+                {usedIn.map((s) => (
+                  <li key={s.id}>
+                    <Link href={`/solution/${s.id}/`} className="flex min-h-11 items-center justify-between gap-2 font-medium text-ink hover:text-brand dark:text-white dark:hover:text-brand-light">
+                      {s.title} <ArrowRight width={16} height={16} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+
+      <section aria-labelledby="other-products" className="section surface-alt">
+        <div className="container-x">
+          <h2 id="other-products" className="h-section">Other Products</h2>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {others.map((item) => (
               <li key={item.id}>
-                <Link
-                  href={`/product/${item.id}`}
-                  className="text-16 leading-normal pb-2 flex flex-row text-primary hover:underline"
-                >
-                 
-                  <span>{item.title}</span>
-                </Link>
+                <ProductCard id={item.id} title={item.title} subTitle={item.subTitle} image={item.image} keySpec={productFacts[item.id]?.keySpec} />
               </li>
             ))}
-            </ul>
-          </div>
+          </ul>
         </div>
-      </main>
+      </section>
+    </main>
   );
 }

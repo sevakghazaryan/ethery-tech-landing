@@ -1,6 +1,7 @@
-import Intro from "@/components/Products/Intro";
-import ProductInfo from "@/components/Products/ProductInfo";
-import HeroSub from "@/components/SharedComponents/HeroSub";
+import Catalog from "@/components/Products/Catalog";
+import PageHero from "@/components/ui/PageHero";
+import CtaBand from "@/components/ui/CtaBand";
+import { ProductItems } from "@/app/api/data";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
 
@@ -23,22 +24,16 @@ export const metadata: Metadata = generateSEOMetadata({
 });
 
 export default function Products() {
-  const breadcrumbLinks = [
-    { href: "/", text: "Home" },
-    { href: "/products", text: "Products" },
-  ];
-
   return (
-    <main className="dark:bg-darkmode overflow-x-hidden pb-14">
-        <HeroSub
-          title="Products"
-          description="Explore our innovative product lineup designed to meet your needs"
-          breadcrumbLinks={breadcrumbLinks}
-          isBrodcurb={true}
-        />
-      <Intro />
-      {/* <KeyFeatures /> */}
-      <ProductInfo />
+    <main>
+      <PageHero
+        title="Products"
+        eyebrow={`${ProductItems.length} radio systems and modules`}
+        lead="Integrated radio systems, handheld radios, UAV and industrial modules, repeaters, smart metering and OEM platforms, all with secure, encrypted communication."
+        breadcrumbs={[{ href: "/", text: "Home" }, { text: "Products" }]}
+      />
+      <Catalog />
+      <CtaBand title={<>Not sure which radio fits? <span className="text-brand-light">Ask an engineer.</span></>} text="Tell us your range, terrain and payload. We will recommend the right system and integration path." />
     </main>
   );
 }

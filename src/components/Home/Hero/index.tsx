@@ -1,78 +1,68 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { Icon } from "@iconify/react";
+import { ArrowRight } from "@/components/ui/Icons";
 
-const Hero = () => {
-  /**
-   *
-   * Hero Component Hooks.
-   */
+// Proof figures come from the product data (see app/api/catalog.ts).
+const proof = [
+  { value: "100 km", label: "UAV link range", source: "Et Air 100" },
+  { value: "50 km", label: "Line-of-sight handheld", source: "Et DMR 100" },
+  { value: "MIL-STD-810G", label: "Rugged handheld", source: "Et DMR 100" },
+  { value: "15 yrs", label: "Metering battery life", source: "Et Meter 100" },
+];
 
-  const leftAnimation = {
-    initial: { x: -40, opacity: 0 },
-    animate: { x: 0, opacity: 1 },
-    exit: { x: -40, opacity: 0 },
-    transition: { duration: 1 },
-  };
-
-  const rightAnimation = {
-    initial: { x: 40, opacity: 0 },
-    animate: { x: 0, opacity: 1 },
-    exit: { x: 40, opacity: 0 },
-    transition: { duration: 1 },
-  };
-  return (
-    <section className="relative pt-44 pb-14 bg-cover bg-center dark:bg-darkmode">
-      <div className="w-full h-full absolute z-0 bg-heroBg rounded-b-[119px] -left-1/4 top-0 dark:bg-midnight_text"></div>
-      <div className="container mx-auto lg:max-w-screen-xl relative z-1 md:max-w-screen-md px-4">
-        <div className="grid grid-cols-12 items-center">
-          <motion.div {...leftAnimation} className="lg:col-span-6 col-span-12">
-            <h1 className="md:text-50 sm:text-40 text-28 text-midnight_text lg:text-start mb-9 lg:w-full w-3/4">
-              Radio Systems, Redefined by Simplicity
-            </h1>
-            <p className="text-18 leading-normal text-muted dark:text-white dark:text-opacity-70 text-start lg:max-w-full sm:max-w-75%">
-              Secure, lightweight, and adaptable radio systems for military
-              operations, UAVs and industrial applications - all with minimal
-              training, maximum efficiency, and full customization.
-            </p>
-            <div className="flex items-center mt-12 gap-11">
-              <div>
-                <Link
-                  href={{
-                    pathname: "/contact",
-                    query: { form: "demo" },
-                  }}
-                  className="text-17 flex gap-2 items-center bg-primary text-white py-3 px-8 rounded-lg border border-primary hover:text-primary hover:bg-transparent"
-                >
-                  Request demo
-                  <Icon
-                    icon="solar:alt-arrow-right-linear"
-                    width="13"
-                    height="13"
-                  />
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-          <motion.div
-            {...rightAnimation}
-            className="lg:col-span-6 col-span-12 pl-20 lg:block hidden"
-          >
-            <Image
-              src="/images/hero/hero-image.webp"
-              alt="Ethery Tech secure radio communication systems for defense, UAV, and industrial applications"
-              width={1260}
-              height={1260}
-              priority
-              style={{ width: "100%", height: "auto" }}
-            />
-          </motion.div>
+const Hero = () => (
+  <section className="relative overflow-hidden bg-night text-white">
+    <div aria-hidden="true" className="absolute inset-0 bg-grid" />
+    <div aria-hidden="true" className="absolute inset-0 bg-glow" />
+    <div className="container-x relative grid items-center gap-10 pb-12 pt-12 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-16 lg:pt-20">
+      <div className="min-w-0">
+        <p className="eyebrow-on-dark">Frequency hopping · Encrypted · Rugged</p>
+        <h1 className="mt-5 text-[40px] font-bold leading-[1.04] tracking-[-0.02em] sm:text-6xl">
+          Secure radio links for defense, drones and industry
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+          Secure, lightweight, and adaptable radio systems for military operations, UAVs and industrial
+          applications - all with minimal training, maximum efficiency, and full customization.
+        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/contact/?form=demo" className="btn-primary">Request a demo <ArrowRight /></Link>
+          <Link href="/products/" className="btn-on-dark">Explore products</Link>
         </div>
       </div>
-    </section>
-  );
-};
+      <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-brand/30 blur-[90px]" />
+        <Image
+          src="/images/hero/hero-image.webp"
+          alt="Ethery Tech secure radio communication systems for defense, UAV, and industrial applications"
+          width={1267}
+          height={1143}
+          priority
+          sizes="(min-width: 1024px) 560px, 90vw"
+          className="relative mx-auto h-auto w-full max-w-[560px]"
+        />
+        <div className="absolute left-0 top-[12%] hidden rounded-xl border border-white/10 bg-night/85 px-4 py-3 backdrop-blur sm:block">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/50">Link security</p>
+          <p className="mt-1 font-semibold">Frequency hopping + encryption</p>
+        </div>
+        <div className="absolute bottom-[10%] right-0 hidden rounded-xl border border-white/10 bg-night/85 px-4 py-3 backdrop-blur sm:block">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/50">Traffic</p>
+          <p className="mt-1 font-semibold">Voice · Data · Video · Files</p>
+        </div>
+      </div>
+    </div>
+    <div className="relative border-t border-white/10">
+      <div className="container-x">
+        <dl className="grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+          {proof.map((p) => (
+            <div key={p.value} className="flex flex-col-reverse bg-night px-4 py-6 [&:nth-child(odd)]:pl-0 lg:[&:nth-child(odd)]:pl-4 lg:first:!pl-0">
+              <dt className="mt-1 text-sm text-white/65">{p.label} · {p.source}</dt>
+              <dd className="whitespace-nowrap text-xl font-bold sm:text-3xl">{p.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;
