@@ -3,6 +3,8 @@ import { Metadata } from "next";
 import Hero from "@/components/Home/Hero";
 import Products from "@/components/Home/Products";
 import SolutionsComponent from "@/components/Home/Solutions";
+import Why from "@/components/Home/Why";
+import CtaBand from "@/components/ui/CtaBand";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 
 export const metadata: Metadata = generateSEOMetadata({
@@ -31,17 +33,13 @@ export const metadata: Metadata = generateSEOMetadata({
 });
 
 export default function Home() {
-  /**
-   * Home Page
-   */
-
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <Hero />
-      <div className="dark:bg-darkmode py-14">
-        <Products />
-      </div>
       <SolutionsComponent />
+      <Products />
+      <Why />
+      <CtaBand />
     </main>
   );
 }

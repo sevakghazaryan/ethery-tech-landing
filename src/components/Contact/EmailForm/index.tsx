@@ -1,9 +1,10 @@
 "use client";
 
 import React, { Fragment, useState, useRef } from "react";
-import Image from "next/image";
 import emailjs from "@emailjs/browser";
-import ModalDemo from "@/components/Modals/SuccesDemo";
+import SuccessDialog from "@/components/Modals/SuccessDialog";
+import { FormAlert, TextAreaField, TextField, focusFirstInvalid, revealFormTop, rules, useFormValidation } from "@/components/Contact/formKit";
+import ContactAside from "@/components/Contact/ContactAside";
 
 const EmailForm = () => {
   /**
@@ -19,40 +20,35 @@ const EmailForm = () => {
     phone: "",
   });
 
-   const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
 
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+
+  const { errors, setErrors, onChangeValue, onBlurValue, validateAll } = useFormValidation({
+    full_name: rules.required("Full Name is required"),
+    work_email: rules.email("Email is required"),
+    subject: rules.required("Subject is required"),
+    message: rules.required("Message is required"),
+  });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    onChangeValue(name, value);
   };
 
-  const validateForm = () => {
-    let newErrors: { [key: string]: string } = {};
-
-    if (!formData.full_name.trim())
-      newErrors.full_name = "Full Name is required";
-    if (!formData.work_email.trim()) {
-      newErrors.work_email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(formData.work_email)) {
-      newErrors.work_email = "Enter a valid email";
-    }
-    if (!formData.subject.trim()) newErrors.subject = "Subject is required";
-    if (!formData.message.trim()) newErrors.message = "Message is required";
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    onBlurValue(e.target.name, e.target.value);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-     if (!validateForm()) {
-      sectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (Object.keys(validateAll(formData)).length) {
+      focusFirstInvalid(formRef.current);
       return;
     }
     setLoading(true);
@@ -87,7 +83,7 @@ const EmailForm = () => {
         ...prev,
         _form: "We could not send your message right now. Please try again or email contact@ethery.tech.",
       }));
-      sectionRef.current?.scrollIntoView({ behavior: "smooth" });
+      revealFormTop(formRef.current);
     } finally {
       setLoading(false);
     }
@@ -95,153 +91,41 @@ const EmailForm = () => {
 
   return (
     <Fragment>
-      <section ref={sectionRef} className="dark:bg-darkmode pb-24">
-        <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-          <div className="grid md:grid-cols-12 grid-cols-1 gap-8">
-            <div className="col-span-6">
-              <h2 className="max-w-72 text-40 font-bold mb-9">Email Us</h2>
-              <form
-                className="flex flex-wrap w-full m-auto justify-between"
-                onSubmit={handleSubmit}
-              >
-                {errors._form && (
-                  <p className="w-full text-red-500 text-sm mb-2">{errors._form}</p>
-                )}
-                <div className="mx-0 my-2.5 w-full">
-                  <label htmlFor="full_name" className="pb-3 inline-block text-17">
-                    Full Name*
-                  </label>
-                  <input
-                    type="text"
-                    id="full_name"
-                    name="full_name"
-                    value={formData.full_name}
-                    onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.full_name ? "border-red-500" : "border-border"
-                      } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
-                  />
-                  {errors.full_name && (
-                    <p className="text-red-500 text-sm mt-1">
-                      {errors.full_name}
-                    </p>
-                  )}
+      <section ref={sectionRef} className="pb-24">
+        <div className="container-x">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div className="card min-w-0 p-6 sm:p-10">
+              <h2 ref={headingRef} tabIndex={-1} className="text-3xl font-bold text-ink focus:outline-none dark:text-white">Email Us</h2>
+              <p className="mt-2 text-sm text-steel dark:text-slate-400">Fields marked * are required.</p>
+              <form ref={formRef} noValidate className="mt-6 grid gap-5" onSubmit={handleSubmit}>
+                {errors._form && <FormAlert>{errors._form}</FormAlert>}
+                <TextField id="full_name" label="Full Name" required autoComplete="name" value={formData.full_name} onChange={handleChange} onBlur={handleBlur} error={errors.full_name} />
+                <TextField id="work_email" type="email" label="Email" required autoComplete="email" value={formData.work_email} onChange={handleChange} onBlur={handleBlur} error={errors.work_email} />
+                <TextField id="subject" label="Subject" required value={formData.subject} onChange={handleChange} onBlur={handleBlur} error={errors.subject} placeholder="A short text field about what the request is about" />
+                <TextAreaField id="message" label="Message" required value={formData.message} onChange={handleChange} onBlur={handleBlur} error={errors.message} placeholder="Tell us a bit about your needs... " />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <TextField id="company" label="Company (optional)" autoComplete="organization" value={formData.company} onChange={handleChange} />
+                  <TextField id="phone" type="tel" label="Phone (optional)" autoComplete="tel" value={formData.phone} onChange={handleChange} />
                 </div>
-                <div className="mx-0 my-2.5 w-full">
-                  <label htmlFor="work_email" className="pb-3 inline-block text-17">
-                    Email*
-                  </label>
-                  <input
-                    type="email"
-                    id="work_email"
-                    name="work_email"
-                    value={formData.work_email}
-                    onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.work_email ? "border-red-500" : "border-border"
-                      } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
-                  />
-                  {errors.work_email && (
-                    <p className="text-red-500 text-sm mt-1">
-                      {errors.work_email}
-                    </p>
-                  )}
-                </div>
-                <div className="mx-0 my-2.5 w-full">
-                  <label htmlFor="subject" className="pb-3 inline-block text-17">
-                    Subject*
-                  </label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    placeholder="A short text field about what the request is about"
-                    onChange={handleChange}
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.subject ? "border-red-500" : "border-border"
-                      } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
-                  />
-                  {errors.subject && (
-                    <p className="text-red-500 text-sm mt-1">{errors.subject}</p>
-                  )}
-                </div>
-                <div className="mx-0 my-2.5 w-full">
-                  <label htmlFor="message" className="pb-3 inline-block text-17">
-                    Message*
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell us a bit about your needs... "
-                    className={`w-full text-17 px-4 py-2.5 rounded-lg border ${errors.message ? "border-red-500" : "border-border"
-                      } dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0`}
-                  ></textarea>
-                  {errors.message && (
-                    <p className="text-red-500 text-sm mt-1">{errors.message}</p>
-                  )}
-                </div>
-
-                <div className="sm:flex gap-3 w-full">
-                  <div className="mx-0 my-2.5 w-full">
-                    <label htmlFor="company" className="pb-3 inline-block text-17">
-                      Company (optional)
-                    </label>
-                    <input
-                      type="text"
-                      id="company"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleChange}
-                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
-                    />
-                  </div>
-                  <div className="mx-0 my-2.5 w-full">
-                    <label htmlFor="phone" className="pb-3 inline-block text-17">
-                      Phone (optional)
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent transition-all duration-500 focus:border-primary focus:outline-0"
-                    />
-                  </div>
-                </div>
-                <div className="mx-0 my-2.5 w-full">
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="bg-primary rounded-lg text-white py-4 px-8 mt-4 inline-block hover:bg-blue-700 disabled:opacity-50"
-                  >
-                    {loading ? "Sending..." : "👉 Send Message"}
+                <div>
+                  <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
+                    {loading ? "Sending..." : "Send Message"}
                   </button>
                 </div>
               </form>
             </div>
-            <div className="col-span-6">
-              <Image
-                src="/images/contact-page/contact.webp"
-                alt="Contact"
-                width={1300}
-                height={0}
-                quality={100}
-                style={{ width: "100%", height: "auto" }}
-                className="bg-no-repeat bg-contain"
-              />
-            </div>
+            <ContactAside />
           </div>
         </div>
       </section>
 
       {/* Modal */}
-      <ModalDemo
+      <SuccessDialog
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
+        returnFocusRef={headingRef}
         title="Success!"
-        description={"Application submitted successfully. We’ll contact you if we move forward with your profile․ 🎉"}
+        description={"Thank you for reaching out! We’ve received your message and will get back to you as soon as possible. 🎉"}
       />
     </Fragment>
   );

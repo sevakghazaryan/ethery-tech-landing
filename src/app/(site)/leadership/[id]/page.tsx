@@ -1,7 +1,8 @@
 
 import { LeadershipMembers } from "@/app/api/data";
 import Image from "next/image";
-import HeroSub from "@/components/SharedComponents/HeroSub";
+import PageHero from "@/components/ui/PageHero";
+import { TeamGrid } from "@/components/Leadership/Team";
 import { generateSEOMetadata, SITE_NAME, SITE_URL } from "@/utils/seo";
 import Link from "next/link";
 import StructuredData from "@/components/Common/StructuredData";
@@ -40,11 +41,6 @@ export async function generateMetadata({
   });
 }
 
-const breadcrumbLinks = [
-  { href: "/", text: "Home" },
-  { href: "/leadership", text: "Leadership" },
-];
-
 export function generateStaticParams() {
   return LeadershipMembers.map((member) => ({
     id: member.id,
@@ -69,9 +65,9 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
 
   if (!member) {
     return (
-      <main className="p-10 text-center text-red-600">
+      <main id="main" tabIndex={-1} className="p-10 text-center text-red-600 focus:outline-none">
         <h1 className="text-2xl font-bold">Leader not found</h1>
-        <Link href="/leadership" className="mt-4 inline-block text-blue-600 underline">
+        <Link href="/leadership" className="mt-4 inline-block text-brand underline dark:text-brand-light">
           ← Back to Leadership
         </Link>
       </main>
@@ -79,7 +75,7 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
   }
 
   return (
-    <main className="dark:bg-darkmode overflow-x-hidden pb-14">
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <StructuredData
         type="person"
         data={{
@@ -97,79 +93,41 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
           },
         }}
       />
-      <HeroSub
-        title={"Leadership Team"}
-        description="Explore our innovative product lineup designed to meet your needs"
-        breadcrumbLinks={breadcrumbLinks}
-        isBrodcurb={false}
-        titleTag="p"
+      <PageHero
+        title={member.name}
+        eyebrow="Leadership Team"
+        lead={member.role}
+        breadcrumbs={[
+          { href: "/", text: "Home" },
+          { href: "/leadership/", text: "Leadership" },
+          { text: member.name },
+        ]}
+        media={
+          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-panel to-night">
+            <Image src={member.image} alt={member.name} fill priority sizes="384px" className="object-contain object-bottom" />
+          </div>
+        }
       />
-      {/* Hero Section */}
-      <section className="bg-gray-50 dark:bg-darkmode px-4 py-10 md:py-16">
-        <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md">
-          <h1 className="text-3xl md:text-4xl font-bold text-midnight_text dark:text-white">
-            {member.name}
-          </h1>
-          <h2 className="text-lg md:text-xl text-gray-600 dark:text-gray-300 mt-2">
-            {member.role}
-          </h2>
+
+      <section className="section">
+        <div className="container-x">
+          <div className="max-w-3xl space-y-5">
+            <h2 className="text-2xl font-bold text-ink dark:text-white">About {member.name.split(" ")[0]}</h2>
+            {member.bio.map((paragraph, index) => (
+              <p key={index} className="body-copy">{paragraph}</p>
+            ))}
+          </div>
         </div>
       </section>
 
-      <div className="py-10" />
-      <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
-          <div className="w-full lg:w-4/12 order-1 lg:order-1">
-            <div className="overflow-hidden rounded-3xl shadow-md">
-              <Image
-                src={member.image}
-                alt={member.name}
-                width={600}
-                height={400}
-                quality={100}
-                className="h-auto w-full object-cover object-center"
-              />
-            </div>
-          </div>
-
-          {/* Right Side - Content */}
-          <div className="w-full lg:w-8/12 order-2 lg:order-2">
-            <article className="prose dark:prose-invert max-w-none space-y-0">
-              {member.bio.map((paragraph, index) => (
-                <p 
-                  key={index} 
-                  className="text-18 leading-normal text-muted dark:text-white dark:text-opacity-70 text-start"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </article>
-          </div>
+      {/* Other Leaders: links every leadership profile to the others so
+          each one is reachable from more than the /leadership/ index. */}
+      <section className="section surface-alt">
+        <div className="container-x">
+          <h2 className="h-section">Other Leaders</h2>
+          <div className="mt-10"><TeamGrid exclude={member.id} /></div>
         </div>
-
-        {/* Other Leaders: links every leadership profile to the others so
-            each one is reachable from more than the /leadership/ index. */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold mb-4 text-midnight_text dark:text-white">
-            Other Leaders
-          </h2>
-
-          <ul className="flex flex-col gap-2">
-            {LeadershipMembers.filter((m) => m.id !== member.id).map((m) => (
-              <li key={m.id} className="text-16 leading-normal pb-2">
-                <Link
-                  href={`/leadership/${m.id}/`}
-                  className="text-primary hover:underline"
-                >
-                  {m.name}
-                </Link>
-                <span className="text-muted dark:text-white dark:text-opacity-70"> – {m.role}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="py-10" />
+      </section>
     </main>
   );
 }

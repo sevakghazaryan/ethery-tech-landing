@@ -1,9 +1,8 @@
 
 import React, { Suspense } from "react";
-import HeroSub from "@/components/SharedComponents/HeroSub";
+import PageHero from "@/components/ui/PageHero";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
-import BannerContact from "@/components/Contact/BannerContact";
 import ContactMain from "@/components/Contact/ContactMain";
 
 export const metadata: Metadata = generateSEOMetadata({
@@ -28,26 +27,24 @@ const Contact = () => {
    * Contact Page
    */
 
-  const breadcrumbLinks = [
-    { href: "/", text: "Home" },
-    { href: "/contact", text: "Contact" },
-  ];
-
   return (
-    <>
-      <HeroSub
+    <main id="main" tabIndex={-1} className="focus:outline-none">
+      <PageHero
         title="Contact Us"
-        description="Contact Ethery Tech for inquiries about secure radio systems, request a demo, career opportunities, or technical support."
-        breadcrumbLinks={breadcrumbLinks}
-        isBrodcurb={true}
+        lead="Contact Ethery Tech for inquiries about secure radio systems, request a demo, career opportunities, or technical support."
+        breadcrumbs={[{ href: "/", text: "Home" }, { text: "Contact Us" }]}
       />
-      <BannerContact />
-
-      <Suspense fallback={<div className=""></div>}>
+      {/* Server-rendered so the intro is in the static HTML; the option cards and forms below need the URL query. */}
+      <section className="pb-10 pt-16 md:pt-24">
+        <div className="container-x">
+          <h2 className="h-section">Let’s Connect</h2>
+          <p className="lead mt-4 max-w-2xl">Get in touch with us for demos, partnerships, or career opportunities.<br />Our team is ready to assist you.</p>
+        </div>
+      </section>
+      <Suspense fallback={<div className="min-h-[400px]"></div>}>
         <ContactMain />
       </Suspense>
-
-    </>
+    </main>
   );
 };
 

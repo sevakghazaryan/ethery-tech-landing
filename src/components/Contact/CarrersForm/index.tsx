@@ -1,8 +1,11 @@
 "use client";
 
 import React, { Fragment, useState, useRef } from "react";
-import Image from "next/image";
-import ModalDemo from "@/components/Modals/SuccesDemo";
+import SuccessDialog from "@/components/Modals/SuccessDialog";
+import { FieldLabel, FieldMessages, FormAlert, TextAreaField, TextField, focusFirstInvalid, revealFormTop, rules, useFormValidation } from "@/components/Contact/formKit";
+
+const MAX_CV_BYTES = 10 * 1024 * 1024;
+import ContactAside from "@/components/Contact/ContactAside";
 import { parseApiResponse } from "@/utils/parseApiResponse";
 
 const CareersForm = () => {
@@ -21,14 +24,24 @@ const CareersForm = () => {
   });
 
   const sectionRef = useRef<HTMLElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
 
   const [cvFile, setCvFile] = useState<File | null>(null);
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [loading, setLoading] = useState(false);
 
   const [modalOpen, setModalOpen] = useState(false);
 
   const [statusMsg, setStatusMsg] = useState<null | { type: "ok" | "err"; text: string }>(null);
+
+  const { errors, setErrors, setField, onChangeValue, onBlurValue, validateAll } = useFormValidation({
+    from_name: rules.required("Full Name is required"),
+    from_email: rules.email("Email is required"),
+    role: rules.required("Role / Department of Interest is required"),
+    cv: (file) =>
+      !file ? "CV Attachment is required" : (file as File).size > MAX_CV_BYTES ? "File size must be under 10MB" : null,
+    consent: rules.checked("You must agree to be contacted"),
+  });
 
   const handleChange = (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -40,76 +53,33 @@ const CareersForm = () => {
       ...prev,
       [name]: fieldValue,
     }));
-    const errorMessage = validateField(name, fieldValue);
-    setErrors((prev) => {
-      if (errorMessage) {
-        return { ...prev, [name]: errorMessage };
-      } else {
-        const { [name]: removed, ...rest } = prev;
-        return rest;
-      }
-    });
+    // A checkbox has no "typing" phase, so check it straight away.
+    if (type === "checkbox") setField(name, fieldValue ? null : errors[name] ?? null);
+    else onChangeValue(name, fieldValue);
   };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    onBlurValue(e.target.name, e.target.value);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
-    if (file && file.size > 10 * 1024 * 1024) {
-      setErrors((prev) => ({ ...prev, cv: "File size must be under 10MB" }));
+    if (file && file.size > MAX_CV_BYTES) {
+      setField("cv", "File size must be under 10MB");
       setCvFile(null);
       setFormData((p) => ({ ...p, cv: null }));
     } else {
       setCvFile(file);
       setFormData((prev) => ({ ...prev, cv: file }));
-      setErrors((prev) => {
-        const { cv, ...rest } = prev;
-        return rest;
-      });
+      setField("cv", null);
     }
-  };
-
-  const validateField = (name: string, value: any) => {
-    switch (name) {
-      case "from_name":
-        if (!String(value).trim()) return "Full Name is required";
-        return "";
-      case "from_email":
-        if (!String(value).trim()) return "Email is required";
-        if (!/\S+@\S+\.\S+/.test(String(value))) return "Enter a valid email";
-        return "";
-      case "role":
-        if (!String(value).trim()) return "Role / Department of Interest is required";
-        return "";
-      case "consent":
-        if (!value) return "You must agree to be contacted";
-        return "";
-      default:
-        return "";
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors: { [key: string]: string } = {};
-
-    Object.entries(formData).forEach(([key, value]) => {
-      const errorMessage = validateField(key, value);
-      if (errorMessage) newErrors[key] = errorMessage;
-    });
-
-    if (!cvFile) newErrors.cv = "Upload CV is required";
-    else if (cvFile.size > 10 * 1024 * 1024) {
-      newErrors.cv = "File size must be under 10MB";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatusMsg(null);
 
-    if (!validateForm()) {
-      sectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (Object.keys(validateAll({ ...formData, cv: cvFile })).length) {
+      focusFirstInvalid(formRef.current);
       return;
     }
 
@@ -141,6 +111,7 @@ const CareersForm = () => {
         // fields instead of only showing the banner under the button.
         if (payload.errors && typeof payload.errors === "object") {
           setErrors(payload.errors);
+          focusFirstInvalid(formRef.current);
         }
 
         throw new Error(String(msg));
@@ -165,7 +136,7 @@ const CareersForm = () => {
       // Error: show inline error text and DO NOT open success modal
       const msg = err?.message || "Failed to send application. Try again later.";
       setStatusMsg({ type: "err", text: msg });
-      sectionRef.current?.scrollIntoView({ behavior: "smooth" });
+      revealFormTop(formRef.current);
 
       // If you prefer an error modal, uncomment below and pass a different modal component/title/description
     } finally {
@@ -175,197 +146,91 @@ const CareersForm = () => {
 
   return (
       <Fragment>
-        <section ref={sectionRef} className="dark:bg-darkmode pb-24">
-          <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4">
-            <div className="grid md:grid-cols-12 grid-cols-1 gap-8">
-              <div className="col-span-6">
-                <h2 className="max-w-72 text-40 font-bold mb-9">Careers</h2>
-                <form
-                    className="flex flex-wrap w-full m-auto justify-between"
-                    onSubmit={handleSubmit}
-                >
-                  <div className="mx-0 my-2.5 w-full">
-                    <label htmlFor="from_name" className="pb-3 inline-block text-17">
-                      Full Name*
-                    </label>
-                    <input
-                        type="text"
-                        id="from_name"
-                        name="from_name"
-                        value={formData.from_name}
-                        onChange={handleChange}
-                        className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.from_name ? "border-red-500" : "border-border"
-                        } dark:border-dark_border dark:text-white dark:bg-transparent`}
-                    />
-                    {errors.from_name && (
-                        <p className="text-red-500 text-sm mt-1">{errors.from_name}</p>
-                    )}
-                  </div>
-                  <div className="mx-0 my-2.5 w-full">
-                    <label htmlFor="from_email" className="pb-3 inline-block text-17">
-                      Email*
-                    </label>
-                    <input
-                        type="email"
-                        id="from_email"
-                        name="from_email"
-                        value={formData.from_email}
-                        onChange={handleChange}
-                        className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.from_email ? "border-red-500" : "border-border"
-                        } dark:border-dark_border dark:text-white dark:bg-transparent`}
-                    />
-                    {errors.from_email && (
-                        <p className="text-red-500 text-sm mt-1">{errors.from_email}</p>
-                    )}
-                  </div>
-                  <div className="mx-0 my-2.5 w-full">
-                    <label htmlFor="role" className="pb-3 inline-block text-17">
-                      Role / Department of Interest*
-                    </label>
-                    <input
-                        type="text"
-                        id="role"
-                        name="role"
-                        value={formData.role}
-                        onChange={handleChange}
-                        className={`w-full text-17 px-4 py-2.5 rounded-lg border ${
-                            errors.role ? "border-red-500" : "border-border"
-                        } dark:border-dark_border dark:text-white dark:bg-transparent`}
-                    />
-                    {errors.role && <p className="text-red-500 text-sm mt-1">{errors.role}</p>}
-                  </div>
-                  <div className="mx-0 my-2.5 w-full">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      CV Attachment <span className="text-red-500">*</span>
-                    </label>
+        <section ref={sectionRef} className="pb-24">
+          <div className="container-x">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+              <div className="card min-w-0 p-6 sm:p-10">
+                <h2 ref={headingRef} tabIndex={-1} className="text-3xl font-bold text-ink focus:outline-none dark:text-white">Careers</h2>
+                <p className="mt-2 text-sm text-steel dark:text-slate-400">Fields marked * are required.</p>
+                <form ref={formRef} noValidate className="mt-6 grid gap-5" onSubmit={handleSubmit}>
+                  {statusMsg?.type === "err" && <FormAlert>{statusMsg.text}</FormAlert>}
+                  <TextField id="from_name" label="Full Name" required autoComplete="name" value={formData.from_name} onChange={handleChange} onBlur={handleBlur} error={errors.from_name} />
+                  <TextField id="from_email" type="email" label="Email" required autoComplete="email" value={formData.from_email} onChange={handleChange} onBlur={handleBlur} error={errors.from_email} />
+                  <TextField id="role" label="Role / Department of Interest" required value={formData.role} onChange={handleChange} onBlur={handleBlur} error={errors.role} />
+                  <div className="min-w-0">
+                    <FieldLabel htmlFor="cv-upload" required>CV Attachment</FieldLabel>
+                    {/* The native input stays focusable (visually hidden); the drop zone below is its visible face. */}
                     <div className="relative">
                       <input
                           id="cv-upload"
                           type="file"
                           name="cv"
+                          required
                           accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                           onChange={handleFileChange}
-                          className="hidden"
+                          aria-invalid={errors.cv ? true : undefined}
+                          aria-describedby={`cv-upload-hint${errors.cv ? " cv-upload-error" : ""}`}
+                          className="peer sr-only"
                       />
                       <label
                           htmlFor="cv-upload"
-                          className={`flex items-center justify-center w-full px-4 py-3 rounded-lg border-2 border-dashed cursor-pointer transition 
-                        ${errors.cv ? "border-red-500 bg-red-50 text-red-600" : "border-gray-300 hover:border-purple-500 text-gray-600"}`}
+                          className={`flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-3 text-center transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand dark:peer-focus-visible:outline-brand-light ${
+                              errors.cv
+                                  ? "border-red-600 bg-red-50 text-red-700 dark:border-red-400 dark:bg-red-950/30 dark:text-red-300"
+                                  : "border-field text-steel hover:border-brand dark:border-field-dark dark:text-slate-300 dark:hover:border-brand-light"
+                          }`}
                       >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5 mr-2 text-gray-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                          <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M7 16V4m0 0L3 8m4-4l4 4m6 12h2a2 2 0 002-2V7a2 2 0 00-2-2h-2m-4 12h-4m0 0V4m0 12l-4-4m4 4l4-4"
-                          />
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 12h2a2 2 0 002-2V7a2 2 0 00-2-2h-2m-4 12h-4m0 0V4m0 12l-4-4m4 4l4-4" />
                         </svg>
-                        <span>{formData.cv ? formData.cv.name : "Upload your CV"}</span>
+                        <span className="min-w-0 break-words">{formData.cv ? formData.cv.name : "Upload your CV"}</span>
                       </label>
                     </div>
-                    {errors.cv && <p className="text-red-500 text-sm mt-2">{errors.cv}</p>}
+                    <FieldMessages id="cv-upload" hint="PDF, DOC or DOCX, up to 10 MB." error={errors.cv} />
                   </div>
-                  <div className="mx-0 my-2.5 w-full">
-                    <label htmlFor="phone" className="pb-3 inline-block text-17">
-                      Phone (optional)
-                    </label>
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent"
-                    />
+                  <TextField id="phone" type="tel" label="Phone (optional)" autoComplete="tel" value={formData.phone} onChange={handleChange} />
+                  <TextField id="linkedin" type="url" label="LinkedIn / Portfolio link (optional)" autoComplete="url" value={formData.linkedin} onChange={handleChange} />
+                  <TextAreaField id="note" label="Message (optional)" value={formData.note} onChange={handleChange} />
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <input
+                          type="checkbox"
+                          id="consent"
+                          name="consent"
+                          required
+                          checked={formData.consent}
+                          onChange={handleChange}
+                          aria-invalid={errors.consent ? true : undefined}
+                          aria-describedby={errors.consent ? "consent-error" : undefined}
+                          className="h-6 w-6 shrink-0 accent-brand"
+                      />
+                      <label htmlFor="consent">
+                        I agree to be contacted about my application.<span aria-hidden="true">*</span>
+                      </label>
+                    </div>
+                    <FieldMessages id="consent" error={errors.consent} />
                   </div>
-                  <div className="mx-0 my-2.5 w-full">
-                    <label htmlFor="linkedin" className="pb-3 inline-block text-17">
-                      LinkedIn / Portfolio link (optional)
-                    </label>
-                    <input
-                        type="url"
-                        id="linkedin"
-                        name="linkedin"
-                        value={formData.linkedin}
-                        onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent"
-                    />
-                  </div>
-                  <div className="mx-0 my-2.5 w-full">
-                    <label htmlFor="note" className="pb-3 inline-block text-17">
-                      Message (optional)
-                    </label>
-                    <textarea
-                        id="note"
-                        name="note"
-                        rows={5}
-                        value={formData.note}
-                        onChange={handleChange}
-                        className="w-full text-17 px-4 py-2.5 rounded-lg border border-border dark:border-dark_border dark:text-white dark:bg-transparent"
-                    />
-                  </div>
-                  <div className="mx-0 my-2.5 w-full flex items-center gap-2">
-                    <input
-                        type="checkbox"
-                        id="consent"
-                        name="consent"
-                        checked={formData.consent}
-                        onChange={handleChange}
-                        className={`shrink-0 w-6 h-6 rounded border ${errors.consent ? "border-red-500" : "border-border"}`}
-                    />
-                    <label htmlFor="consent" className="text-17">
-                      I agree to be contacted about my application.*
-                    </label>
-                  </div>
-                  {errors.consent && (
-                      <p className="text-red-500 text-sm mt-1">{errors.consent}</p>
-                  )}
-                  <div className="mx-0 my-2.5 w-full">
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="bg-primary rounded-lg text-white py-4 px-8 mt-4 inline-block hover:bg-blue-700 disabled:opacity-50"
-                    >
+                  <div>
+                    <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
                       {loading ? "Submitting..." : "Submit Application"}
                     </button>
-                    {statusMsg && (
-                        <p className={`mt-3 text-sm ${statusMsg.type === "ok" ? "text-green-600" : "text-red-600" }`}>
-                          {statusMsg.text}
-                        </p>
+                    {statusMsg?.type === "ok" && (
+                        <p role="status" className="mt-3 text-sm text-emerald-700 dark:text-emerald-400">{statusMsg.text}</p>
                     )}
                   </div>
                 </form>
               </div>
-              <div className="col-span-6">
-                <Image
-                    src="/images/contact-page/contact.webp"
-                    alt="Contact"
-                    width={1300}
-                    height={0}
-                    quality={100}
-                    style={{ width: "100%", height: "auto" }}
-                    className="bg-no-repeat bg-contain"
-                />
-              </div>
+              <ContactAside />
             </div>
           </div>
         </section>
         {/* Success Modal */}
-        <ModalDemo
+        <SuccessDialog
             isOpen={modalOpen}
             onClose={() => setModalOpen(false)}
+            returnFocusRef={headingRef}
             title="Success!"
-            description={
-              "Thank you for reaching out! We’ve received your message and will get back to you as soon as possible. 🎉"
-            }
+            description={"Application submitted successfully. We’ll contact you if we move forward with your profile․ 🎉"}
         />
       </Fragment>
   );

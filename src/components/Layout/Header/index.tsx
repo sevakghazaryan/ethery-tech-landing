@@ -1,164 +1,223 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, FC } from "react";
-import { headerData } from "../Header/Navigation/menuData";
-import Logo from "./Logo";
-import HeaderLink from "../Header/Navigation/HeaderLink";
-import MobileHeaderLink from "../Header/Navigation/MobileHeaderLink";
+import { useEffect, useRef, useState, type FC } from "react";
 import { useTheme } from "next-themes";
+import { navGroups, type NavGroup } from "./Navigation/menuData";
+import { ArrowRight, ChevronDown } from "@/components/ui/Icons";
 
-const Header: FC = () => {
-  /**
-   *
-   * Header Component
-   */
+const isActive = (path: string, href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, ""));
 
-  const pathUrl = usePathname();
-  const { theme, setTheme } = useTheme();
-
+const ThemeButton: FC = () => {
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [navbarOpen, setNavbarOpen] = useState(false);
-  const [sticky, setSticky] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const dark = mounted && resolvedTheme === "dark";
+  return (
+    <button
+      type="button"
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      className="flex h-11 w-11 items-center justify-center rounded-lg text-white/80 hover:bg-white/10 hover:text-white"
+    >
+      {!mounted ? (
+        <span className="h-5 w-5" />
+      ) : dark ? (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+      )}
+    </button>
+  );
+};
 
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
-
-  const handleScroll = () => {
-    setSticky(window.scrollY >= 80);
-  };
-
-  const handleClickOutside = (event: MouseEvent) => {
-    if (
-      mobileMenuRef.current &&
-      !mobileMenuRef.current.contains(event.target as Node) &&
-      navbarOpen
-    ) {
-      setNavbarOpen(false);
-    }
-  };
+const DesktopMenu: FC<{ group: NavGroup; path: string }> = ({ group, path }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  // Set when a mouse hover opened the menu, so the click that usually follows
+  // keeps it open instead of toggling it shut. Touch and pen never hover-open.
+  const hoverOpened = useRef(false);
 
   useEffect(() => {
-    setMounted(true);
-    handleScroll();
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      document.removeEventListener("mousedown", handleClickOutside);
+    if (!open) return;
+    const onDown = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const hadFocus = ref.current?.contains(document.activeElement);
+      setOpen(false);
+      if (hadFocus) btnRef.current?.focus();
     };
-  }, [navbarOpen]);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
 
-  useEffect(() => {
-    if (navbarOpen) {
-      document.body.style.overflow = "hidden"; // Prevent scrolling
-    } else {
-      document.body.style.overflow = ""; // Reset scrolling
-    }
-  }, [navbarOpen]);
+  useEffect(() => setOpen(false), [path]);
+
+  const active = group.items.some((i) => isActive(path, i.href)) || (group.href ? isActive(path, group.href) : false);
+
+  if (!group.items.length && group.href) {
+    return (
+      <Link href={group.href} className={`flex h-11 items-center rounded-lg px-3 text-[15px] hover:text-white ${active ? "text-white" : "text-white/70"}`}>
+        {group.label}
+      </Link>
+    );
+  }
 
   return (
-    <header
-      className={`fixed h-24 top-0 py-1 z-50 w-full bg-transparent transition-all ${
-        sticky ? "shadow-lg bg-white dark:bg-darkheader" : "shadow-none"
-      }`}
+    <div
+      ref={ref}
+      className="relative"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") { hoverOpened.current = true; setOpen(true); } }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") { hoverOpened.current = false; setOpen(false); } }}
+      onBlur={(e) => { if (!ref.current?.contains(e.relatedTarget as Node)) setOpen(false); }}
     >
-      <div className="container mx-auto lg:max-w-screen-xl md:max-w-screen-md flex justify-between items-center xl:gap-16 lg:gap-8 px-4 py-6">
-        <Logo />
-        <nav className="hidden lg:flex flex-grow items-center xl:justify-start justify-center space-x-10 text-17 text-midnight_text">
-          {headerData.map((item, index) => (
-            <HeaderLink key={index} item={item} />
-          ))}
-        </nav>
-        <div className="flex items-center gap-4">
-          <button
-            aria-label="Toggle theme"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="flex h-11 w-11 items-center justify-center text-body-color duration-300 dark:text-white"
-          >
-            {mounted ? (
-              <>
-                <svg
-                  viewBox="0 0 16 16"
-                  className={`hidden h-6 w-6 dark:block ${
-                    !sticky && pathUrl === "/" && "text-white"
-                  }`}
+      <button
+        ref={btnRef}
+        type="button"
+        aria-expanded={open}
+        onClick={() => {
+          if (hoverOpened.current) { hoverOpened.current = false; setOpen(true); }
+          else setOpen((o) => !o);
+        }}
+        className={`flex h-11 items-center gap-1 rounded-lg px-3 text-[15px] hover:text-white ${active ? "text-white" : "text-white/70"}`}
+      >
+        {group.label}
+        <ChevronDown className={`transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      <div className={`absolute left-0 top-full z-50 pt-2 ${open ? "block" : "hidden"}`}>
+        <div className={`overflow-hidden rounded-xl border border-white/10 bg-night shadow-2xl ${group.wide ? "w-[520px]" : "w-64"}`}>
+          {group.href && (
+            <Link href={group.href} className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-sm font-medium text-brand-light hover:bg-white/5">
+              {group.overviewLabel ?? `All ${group.label.toLowerCase()}`} <ArrowRight width={16} height={16} />
+            </Link>
+          )}
+          <ul className={`p-2 ${group.wide ? "grid grid-cols-2 gap-1" : "grid gap-1"}`}>
+            {group.items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`block rounded-lg px-3 py-2.5 hover:bg-white/5 ${isActive(path, item.href) ? "bg-white/5" : ""}`}
                 >
-                  <path
-                    d="M4.50663 3.2267L3.30663 2.03337L2.36663 2.97337L3.55996 4.1667L4.50663 3.2267ZM2.66663 7.00003H0.666626V8.33337H2.66663V7.00003ZM8.66663 0.366699H7.33329V2.33337H8.66663V0.366699V0.366699ZM13.6333 2.97337L12.6933 2.03337L11.5 3.2267L12.44 4.1667L13.6333 2.97337ZM11.4933 12.1067L12.6866 13.3067L13.6266 12.3667L12.4266 11.1734L11.4933 12.1067ZM13.3333 7.00003V8.33337H15.3333V7.00003H13.3333ZM7.99996 3.6667C5.79329 3.6667 3.99996 5.46003 3.99996 7.6667C3.99996 9.87337 5.79329 11.6667 7.99996 11.6667C10.2066 11.6667 12 9.87337 12 7.6667C12 5.46003 10.2066 3.6667 7.99996 3.6667ZM7.33329 14.9667H8.66663V13H7.33329V14.9667ZM2.36663 12.36L3.30663 13.3L4.49996 12.1L3.55996 11.16L2.36663 12.36Z"
-                    fill="#FFFFFF"
-                  />
-                </svg>
-                <svg
-                  viewBox="0 0 23 23"
-                  className={`h-8 w-8 text-dark dark:hidden ${
-                    !sticky && pathUrl === "/" && "text-white"
-                  }`}
-                >
-                  <path d="M16.6111 15.855C17.591 15.1394 18.3151 14.1979 18.7723 13.1623C16.4824 13.4065 14.1342 12.4631 12.6795 10.4711C11.2248 8.47905 11.0409 5.95516 11.9705 3.84818C10.8449 3.9685 9.72768 4.37162 8.74781 5.08719C5.7759 7.25747 5.12529 11.4308 7.29558 14.4028C9.46586 17.3747 13.6392 18.0253 16.6111 15.855Z" />
-                </svg>
-              </>
-            ) : (
-              <span className="h-8 w-8" />
-            )}
-          </button>
-
-          <button
-            onClick={() => setNavbarOpen(!navbarOpen)}
-            className="flex lg:hidden h-11 w-11 flex-col items-center justify-center rounded-lg"
-            aria-label="Toggle mobile menu"
-            aria-expanded={navbarOpen}
-          >
-            <span className="block w-6 h-0.5 bg-black dark:bg-white"></span>
-            <span className="block w-6 h-0.5 bg-black dark:bg-white mt-1.5"></span>
-            <span className="block w-6 h-0.5 bg-black dark:bg-white mt-1.5"></span>
-          </button>
+                  <span className="block text-sm font-medium text-white">{item.label}</span>
+                  {item.hint && <span className="mt-0.5 block text-xs text-white/55">{item.hint}</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <div
-        ref={mobileMenuRef}
-        className={`lg:hidden fixed top-0 right-0  h-full w-full bg-white dark:bg-darkheader shadow-lg transform transition-[transform,visibility] duration-300 max-w-xs ${
-          navbarOpen ? "-translate-x-0 visible" : "translate-x-full invisible"
-        }`}
-      >
-        <div className="flex items-center justify-between p-4">
-          <p className="text-lg font-bold text-midnight_text dark:text-white">
-            Menu
-          </p>
+    </div>
+  );
+};
+
+const Header: FC = () => {
+  const path = usePathname() || "/";
+  const [open, setOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setOpen(false), [path]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    // Move focus into the drawer, keep Tab inside it, and give focus back on close.
+    const first = drawerRef.current?.querySelector<HTMLElement>("a, summary, button");
+    requestAnimationFrame(() => requestAnimationFrame(() => first?.focus()));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); menuBtnRef.current?.focus(); return; }
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const items = [menuBtnRef.current, ...Array.from(drawerRef.current.querySelectorAll<HTMLElement>("a, summary, button"))].filter(
+        (el): el is HTMLElement => !!el && el.offsetParent !== null
+      );
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1]?.focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0]?.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Any link in the drawer closes it, including links to the current page
+  // (for example "Request demo" while already on /contact/).
+  const onDrawerClick = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a")) setOpen(false);
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-night text-white print:hidden">
+      <div className="container-x flex h-16 items-center justify-between gap-6 md:h-[72px]">
+        <Link href="/" aria-label="Ethery Tech home" className="flex min-h-11 shrink-0 items-center gap-2.5">
+          <Image src="/icon/logo_vector.svg" alt="" width={44} height={25} className="h-6 w-auto" priority />
+          <span className="text-[17px] font-semibold tracking-tight">Ethery Tech</span>
+        </Link>
+
+        <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
+          {navGroups.map((g) => (
+            <DesktopMenu key={g.label} group={g} path={path} />
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <ThemeButton />
+          <Link href="/contact/?form=demo" className="btn-primary hidden min-h-11 px-4 text-sm sm:inline-flex">
+            Request demo
+          </Link>
           <button
-            onClick={() => setNavbarOpen(false)}
-            aria-label="Close mobile menu"
-            className="-mr-2 flex h-11 w-11 items-center justify-center"
+            ref={menuBtnRef}
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 lg:hidden"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              className="text-midnight_text dark:text-white"
-            >
-              <path
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
           </button>
         </div>
-        <nav className="flex flex-col items-start p-4">
-          {headerData.map((item, index) => (
-            <MobileHeaderLink
-              key={index}
-              item={item}
-              navbarOpen={navbarOpen}
-              setNavbarOpen={setNavbarOpen}
-            />
-          ))}
+      </div>
+
+      {/* Mobile drawer: full-height panel below the bar; hidden (and out of the tab order) when closed. */}
+      <div
+        id="mobile-menu"
+        ref={drawerRef}
+        onClick={onDrawerClick}
+        className={`fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-white/10 bg-night duration-200 md:top-[72px] lg:hidden ${open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]"}`}
+      >
+        <nav aria-label="Mobile" className="container-x flex flex-col py-4">
+          <p className="eyebrow-on-dark pb-2">Menu</p>
+          <Link href="/" className={`flex min-h-12 items-center border-b border-white/10 text-lg ${path === "/" ? "text-white" : "text-white/80"}`}>Home</Link>
+          {navGroups.map((g) =>
+            g.items.length ? (
+              <details key={g.label} className="group border-b border-white/10" open={g.items.some((i) => isActive(path, i.href))}>
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-lg text-white/80 [&::-webkit-details-marker]:hidden">
+                  {g.label}
+                  <ChevronDown className="transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="pb-3">
+                  {g.href && (
+                    <li><Link href={g.href} className="flex min-h-11 items-center gap-2 pl-3 text-brand-light">{g.overviewLabel ?? `All ${g.label.toLowerCase()}`} <ArrowRight width={16} height={16} /></Link></li>
+                  )}
+                  {g.items.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className={`flex min-h-11 items-center pl-3 ${isActive(path, item.href) ? "text-white" : "text-white/70"}`}>{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <Link key={g.label} href={g.href!} className={`flex min-h-12 items-center border-b border-white/10 text-lg ${isActive(path, g.href!) ? "text-white" : "text-white/80"}`}>{g.label}</Link>
+            )
+          )}
+          <Link href="/contact/?form=demo" className="btn-primary mt-6">Request demo</Link>
+          <a href="mailto:contact@ethery.tech" className="mt-4 text-center text-sm text-white/60">contact@ethery.tech</a>
         </nav>
       </div>
     </header>
