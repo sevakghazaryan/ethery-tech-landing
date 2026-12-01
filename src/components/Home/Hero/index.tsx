@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FigureBand from "@/components/ui/FigureBand";
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/Icons";
 
@@ -43,18 +44,10 @@ const Hero = () => (
       </div>
     </div>
     {/* Solid full-width band (no grid behind it) so the figures read as one strip. */}
-    <div className="relative border-y border-white/10 bg-[#081325]">
-      <div className="container-x">
-        <dl className="grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
-          {proof.map((p) => (
-            <div key={p.value} className="flex flex-col bg-[#081325] px-4 py-5 sm:py-6 [&:nth-child(odd)]:pl-0 lg:[&:nth-child(odd)]:pl-4 lg:first:!pl-0">
-              <dt className="order-last mt-1 text-sm text-white/65">{p.label} · <span className="whitespace-nowrap">{p.source}</span></dt>
-              <dd className="whitespace-nowrap text-lg font-bold sm:text-2xl xl:text-3xl">{p.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
+    <FigureBand
+      nowrapValues
+      figures={proof.map((p) => ({ value: p.value, label: <>{p.label} · <span className="whitespace-nowrap">{p.source}</span></> }))}
+    />
   </section>
 );
 

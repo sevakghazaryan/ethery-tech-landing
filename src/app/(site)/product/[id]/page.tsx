@@ -5,6 +5,7 @@ import PageHero from "@/components/ui/PageHero";
 import ProductCard from "@/components/ui/ProductCard";
 import { ArrowRight, Check, Mail } from "@/components/ui/Icons";
 import PrintButton from "@/components/ui/PrintButton";
+import FigureBand from "@/components/ui/FigureBand";
 import { familyAnchor, familyOf, productFacts, solutionsUsing } from "@/app/api/catalog";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import type { Metadata } from "next";
@@ -142,16 +143,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
       />
 
       {facts && facts.highlights.length > 0 && (
-        <section aria-label="Key figures" className="border-b border-ink/10 bg-mist dark:border-line dark:bg-surface-alt-dark">
-          <dl className={`container-x grid grid-cols-2 gap-x-6 ${facts.highlights.length === 4 ? "lg:grid-cols-4 print:grid-cols-4" : facts.highlights.length === 3 ? "lg:grid-cols-3 print:grid-cols-3" : ""}`}>
-            {facts.highlights.map((h) => (
-              <div key={h.label} className="flex flex-col py-6 pr-4 print:py-3">
-                <dt className="order-last mt-1 text-sm text-steel dark:text-slate-400">{h.label}</dt>
-                <dd className="text-xl font-bold text-ink sm:text-2xl lg:text-3xl dark:text-white">{h.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <FigureBand label="Key figures" figures={facts.highlights.map((h) => ({ value: h.value, label: h.label }))} />
       )}
 
       <div className="container-x grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-20 print:block">

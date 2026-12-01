@@ -32,14 +32,16 @@ export const TeamGrid = ({ exclude, headingTag: H = "h3" }: TeamProps) => (
 const Team = () => (
   <>
     <section className="section">
-      <div className="container-x mx-auto max-w-3xl text-center">
-        <h2 className="h-section">The Team Behind Next-Generation Communication</h2>
+      <div className="container-x">
+        <div className="max-w-3xl">
+        <h2 className="h-section">The Team Behind <span className="whitespace-nowrap">Next-Generation</span> Communication</h2>
         <p className="lead mt-6">
           At Ethery Tech, we believe innovation starts with people. Our leadership team brings together engineers, strategists, and creative minds to build secure and reliable radio communication systems. We are driven by responsibility, precision, and innovation—ensuring the highest level of performance in every project.
         </p>
         <p className="lead mt-4">
           Our leaders shape the company’s direction with their expertise and vision, combining technical excellence with a trusted, partner-focused approach.
         </p>
+        </div>
       </div>
     </section>
     <section id="team" className="section surface-alt">

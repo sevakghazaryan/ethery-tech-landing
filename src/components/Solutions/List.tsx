@@ -8,7 +8,7 @@ import { ArrowRight } from "@/components/ui/Icons";
 const List = () => (
   <section className="section">
     <div className="container-x">
-      <div className="mx-auto max-w-3xl text-center">
+      <div className="max-w-3xl">
         <h2 className="h-section">Flexible Communication, <span className="text-brand dark:text-brand-light">Designed for Your Mission</span></h2>
       </div>
       <ul className="mt-14 grid gap-6">

@@ -18,7 +18,8 @@ const config: Config = {
         brand: { DEFAULT: "#2563EB", dark: "#1D4ED8", light: "#7FA9F8", soft: "#E6EEFD" },
         // Industrial palette: night (header, heroes, footer), ink (text),
         // steel (secondary text), mist (alt light sections), panel/line (dark surfaces).
-        night: "#050C18",
+        // night: header, heroes, footer; night-band: the key-figure strip under heroes.
+        night: { DEFAULT: "#050C18", band: "#081325" },
         ink: "#0B1B2E",
         steel: "#526175",
         mist: "#F4F7FB",
