@@ -34,7 +34,7 @@ export const metadata: Metadata = generateSEOMetadata({
 
 export default function Home() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <Hero />
       <SolutionsComponent />
       <Products />

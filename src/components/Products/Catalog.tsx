@@ -10,7 +10,7 @@ const byId = (id: string) => ProductItems.find((p) => p.id === id);
 // one section per product family with its products.
 const Catalog = () => (
   <>
-    <nav aria-label="Product families" className="sticky top-16 z-30 border-b border-ink/10 bg-white/95 backdrop-blur md:top-[72px] dark:border-line dark:bg-[#08162B]/95">
+    <nav aria-label="Product families" className="sticky top-16 z-30 border-b border-ink/10 bg-white/95 backdrop-blur md:top-[72px] dark:border-line dark:bg-surface-dark/95">
       <ul className="container-x flex gap-2 overflow-x-auto py-3 text-sm [scrollbar-width:none]">
         <li><a href="#at-a-glance" className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full bg-ink px-4 font-medium text-white dark:bg-white dark:text-ink">At a glance</a></li>
         {ProductSections.map((s) => (
@@ -44,10 +44,10 @@ const Catalog = () => (
               <h2 id={`${anchor}-title`} className="h-section">{section.title.trim()}</h2>
               <p className="body-copy mt-4">{section.description}</p>
             </div>
-            <ul className={`grid gap-4 ${products.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}>
+            <ul className={`grid gap-3 sm:gap-4 ${products.length > 1 ? "sm:grid-cols-2" : ""}`}>
               {products.map((p) => (
                 <li key={p.id}>
-                  <ProductCard id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} />
+                  <ProductCard id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} layout={products.length > 1 ? "grid" : "row"} />
                 </li>
               ))}
             </ul>

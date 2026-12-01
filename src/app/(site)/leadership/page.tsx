@@ -21,7 +21,7 @@ export const metadata: Metadata = generateSEOMetadata({
 
 export default function Leadership() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <PageHero
         title="Leadership"
         lead="Meet the visionary team driving innovation and growth"

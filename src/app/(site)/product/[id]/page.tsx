@@ -112,9 +112,9 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
   const others = ProductItems.filter((item) => item.id !== product.id);
 
   return (
-    <main className="print-sheet">
+    <main id="main" tabIndex={-1} className="print-sheet focus:outline-none">
       {/* Print-only letterhead for the spec sheet */}
-      <div className="hidden print:mb-6 print:flex print:items-center print:justify-between print:border-b print:pb-3">
+      <div className="hidden print:mb-4 print:flex print:items-center print:justify-between print:border-b print:pb-3">
         <span className="text-lg font-semibold">Ethery Tech</span>
         <span className="font-mono text-xs">Product specification · {SITE_URL.replace(/^https?:\/\//, "")}/product/{product.id}/</span>
       </div>
@@ -135,17 +135,17 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
           </>
         }
         media={
-          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl print:w-[80mm]">
+          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl">
             <Image src={product.image} alt={product.title} width={1374} height={916} priority sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
           </div>
         }
       />
 
       {facts && facts.highlights.length > 0 && (
-        <section aria-label="Key figures" className="border-b border-ink/10 bg-mist dark:border-line dark:bg-[#0A1A31]">
+        <section aria-label="Key figures" className="border-b border-ink/10 bg-mist dark:border-line dark:bg-surface-alt-dark">
           <dl className={`container-x grid grid-cols-2 gap-x-6 ${facts.highlights.length === 4 ? "lg:grid-cols-4 print:grid-cols-4" : facts.highlights.length === 3 ? "lg:grid-cols-3 print:grid-cols-3" : ""}`}>
             {facts.highlights.map((h) => (
-              <div key={h.label} className="flex flex-col py-6 pr-4 print:py-2">
+              <div key={h.label} className="flex flex-col py-6 pr-4 print:py-3">
                 <dt className="order-last mt-1 text-sm text-steel dark:text-slate-400">{h.label}</dt>
                 <dd className="text-xl font-bold text-ink sm:text-2xl lg:text-3xl dark:text-white">{h.value}</dd>
               </div>
@@ -154,8 +154,8 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
         </section>
       )}
 
-      <div className="container-x grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-20">
-        <div className="min-w-0 space-y-14">
+      <div className="container-x grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-20 print:block">
+        <div className="min-w-0 space-y-14 print:space-y-4">
           <section aria-labelledby="overview">
             <h2 id="overview" className="text-2xl font-bold text-ink dark:text-white">Overview</h2>
             <p className="body-copy mt-4">{product.details}</p>
@@ -164,9 +164,9 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
 
           <section aria-labelledby="features">
             <h2 id="features" className="text-2xl font-bold text-ink dark:text-white">{product.sectionTitle}</h2>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2 print:mt-3 print:gap-2">
               {product.features.map((feature) => (
-                <li key={feature} className="flex gap-3 rounded-xl border border-ink/10 p-4 dark:border-line">
+                <li key={feature} className="flex gap-3 rounded-xl border border-ink/10 p-4 dark:border-line print:p-2.5">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand dark:bg-brand-light/10 dark:text-brand-light"><Check width={14} height={14} /></span>
                   <span className="text-ink dark:text-slate-200">{feature}</span>
                 </li>
@@ -204,7 +204,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
       <section aria-labelledby="other-products" className="section surface-alt print:hidden">
         <div className="container-x">
           <h2 id="other-products" className="h-section">Other Products</h2>
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {others.map((item) => (
               <li key={item.id}>
                 <ProductCard id={item.id} title={item.title} subTitle={item.subTitle} image={item.image} keySpec={productFacts[item.id]?.keySpec} />
@@ -214,7 +214,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
         </div>
       </section>
       {/* Print-only contact line */}
-      <p className="hidden print:mt-8 print:block print:border-t print:pt-3 print:text-sm">
+      <p className="hidden print:mt-4 print:block print:border-t print:pt-2 print:text-sm">
         Ethery Tech · contact@ethery.tech · +37494426764 · {SITE_URL.replace(/^https?:\/\//, "")}
       </p>
     </main>

@@ -12,7 +12,7 @@ export const metadata: Metadata = generateSEOMetadata({
 // Error page and 404 page. NotFound renders the page's single <h1>.
 const ErrorPage = () => {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <NotFound />
     </main>
   );

@@ -24,7 +24,7 @@ export const metadata: Metadata = generateSEOMetadata({
 
 export default function Products() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <PageHero
         title="Products"
         lead="Explore our innovative product lineup designed to meet your needs"

@@ -99,7 +99,7 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
         .filter(Boolean) as typeof ProductItems;
 
     return (
-        <main>
+        <main id="main" tabIndex={-1} className="focus:outline-none">
             <PageHero
                 title={product.title}
                 breadcrumbs={[
@@ -172,10 +172,10 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
                 <section id="products" aria-labelledby="related-title" className="section surface-alt scroll-mt-24">
                     <div className="container-x">
                         <h2 id="related-title" className="h-section">Related Products</h2>
-                        <ul className={`mt-10 grid grid-cols-2 gap-3 sm:gap-5 ${related.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+                        <ul className={`mt-10 grid gap-3 sm:gap-5 ${related.length === 1 ? "max-w-2xl" : `sm:grid-cols-2 ${related.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}`}>
                             {related.map((item) => (
                                 <li key={item.id}>
-                                    <ProductCard id={item.id} title={item.title} subTitle={item.subTitle} image={item.image} keySpec={productFacts[item.id]?.keySpec}/>
+                                    <ProductCard id={item.id} title={item.title} subTitle={item.subTitle} image={item.image} keySpec={productFacts[item.id]?.keySpec} layout={related.length === 1 ? "row" : "grid"}/>
                                 </li>
                             ))}
                         </ul>

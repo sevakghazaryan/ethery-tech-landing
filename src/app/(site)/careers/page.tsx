@@ -23,7 +23,7 @@ export const metadata: Metadata = generateSEOMetadata({
 
 export default function Careers() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <PageHero
         title="Careers"
         lead="Join Ethery Tech and build the future of secure radio systems."

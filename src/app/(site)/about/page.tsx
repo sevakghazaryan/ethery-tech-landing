@@ -22,7 +22,7 @@ export const metadata: Metadata = generateSEOMetadata({
 
 export default function AboutUs() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <PageHero
         title="About Us"
         lead="Learn about Ethery Tech's mission to deliver innovative, secure radio communication technologies that keep you connected - anywhere, anytime."

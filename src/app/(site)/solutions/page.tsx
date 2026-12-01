@@ -24,7 +24,7 @@ export const metadata: Metadata = generateSEOMetadata({
 
 export default function Solutions() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <PageHero
         title="Solutions"
         lead="From airborne systems to fixed infrastructure-take control of how and where you connect."

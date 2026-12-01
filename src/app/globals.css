@@ -36,7 +36,7 @@ html {
 
 @layer base {
     body {
-        @apply font-sans text-base font-normal text-ink bg-white antialiased overflow-x-clip dark:bg-[#08162B] dark:text-slate-100;
+        @apply font-sans text-base font-normal text-ink bg-white antialiased overflow-x-clip dark:bg-surface-dark dark:text-slate-100;
         -webkit-text-size-adjust: 100%;
     }
 
@@ -69,7 +69,7 @@ html {
         @apply py-16 md:py-24;
     }
     .surface-alt {
-        @apply bg-mist dark:bg-[#0A1A31];
+        @apply bg-mist dark:bg-surface-alt-dark;
     }
 
     /* Type */
@@ -101,6 +101,27 @@ html {
     }
     .btn-on-dark {
         @apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/5;
+    }
+
+    /* Form fields (contact forms). Borders reach 3:1 against the card in both themes. */
+    .field-label {
+        @apply inline-block pb-2 text-base text-ink dark:text-slate-200;
+    }
+    .field {
+        @apply block w-full rounded-lg border border-field bg-transparent px-4 py-2.5 text-base text-ink transition-colors placeholder:text-steel focus:border-brand dark:border-field-dark dark:text-white dark:placeholder:text-slate-400 dark:focus:border-brand-light;
+        scroll-margin-top: 7rem;
+    }
+    select.field {
+        @apply dark:bg-panel;
+    }
+    .field-invalid {
+        @apply border-red-600 dark:border-red-400;
+    }
+    .field-hint {
+        @apply mt-1.5 text-sm text-steel dark:text-slate-400;
+    }
+    .field-error {
+        @apply mt-1.5 text-sm text-red-700 dark:text-red-300;
     }
 
     /* Surfaces */
@@ -145,9 +166,20 @@ html {
         size: A4;
         margin: 14mm;
     }
+    /* Light paper in either theme; smaller root size so the sheet fits one A4 page. */
+    /* !important: next-themes sets color-scheme inline on <html>. */
+    :root {
+        color-scheme: light !important;
+    }
+    html {
+        font-size: 12px;
+    }
     html,
     body {
         background: #fff !important;
+    }
+    .print-sheet h2 {
+        break-after: avoid;
     }
     .print-sheet,
     .print-sheet * {

@@ -20,7 +20,7 @@ const PageHero = ({ title, titleTag: TitleTag = "h1", eyebrow, lead, breadcrumbs
   <section className="relative overflow-hidden bg-night text-white">
     <div aria-hidden="true" className="absolute inset-0 bg-grid" />
     <div aria-hidden="true" className="absolute inset-0 bg-glow" />
-    <div className={`container-x relative grid gap-10 py-12 md:py-16 ${media ? "lg:grid-cols-[1.1fr_1fr] lg:items-center" : ""}`}>
+    <div className={`container-x relative grid gap-10 py-12 md:py-16 ${media ? "lg:grid-cols-[1.1fr_1fr] lg:items-center print:grid-cols-[1.5fr_1fr] print:items-center print:gap-6" : ""}`}>
       <div className="min-w-0">
         <nav aria-label="Breadcrumb" className="print:hidden">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/60">
@@ -36,7 +36,7 @@ const PageHero = ({ title, titleTag: TitleTag = "h1", eyebrow, lead, breadcrumbs
             ))}
           </ol>
         </nav>
-        {eyebrow && <p className="eyebrow-on-dark mt-8">{eyebrow}</p>}
+        {eyebrow && <p className="eyebrow-on-dark mt-8 print:mt-0">{eyebrow}</p>}
         <TitleTag className={`${eyebrow ? "mt-3" : "mt-8"} text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl`}>
           {title}
         </TitleTag>

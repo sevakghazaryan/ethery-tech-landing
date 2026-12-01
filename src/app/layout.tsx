@@ -29,7 +29,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    // The header bar is always night blue, so the browser chrome matches it in both themes.
+    { media: "(prefers-color-scheme: light)", color: "#050C18" },
     { media: "(prefers-color-scheme: dark)", color: "#050C18" },
   ],
 };
@@ -81,6 +82,12 @@ export default function RootLayout({
           enableSystem={false}
           defaultTheme="light"
         >
+          <a
+            href="#main"
+            className="sr-only z-[60] rounded-lg bg-brand px-4 py-3 font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+          >
+            Skip to content
+          </a>
           <Header />
           {children}
           <Footer />

@@ -15,7 +15,7 @@ export const TeamGrid = ({ exclude, headingTag: H = "h3" }: TeamProps) => (
     {LeadershipMembers.filter((m) => m.id !== exclude).map((m) => (
       <li key={m.id}>
         <Link href={`/leadership/${m.id}/`} className="card-link group flex h-full flex-col overflow-hidden">
-          <div className="relative aspect-square bg-gradient-to-b from-mist to-[#E3EAF4] dark:from-[#0E2038] dark:to-[#0A1A31]">
+          <div className="relative aspect-square bg-gradient-to-b from-mist to-[#E3EAF4] dark:from-panel dark:to-surface-alt-dark">
             <Image src={m.image} alt={m.name} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-contain object-bottom" />
           </div>
           <div className="flex flex-1 flex-col p-4 sm:p-5">

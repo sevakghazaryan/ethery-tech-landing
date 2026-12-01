@@ -65,9 +65,9 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
 
   if (!member) {
     return (
-      <main className="p-10 text-center text-red-600">
+      <main id="main" tabIndex={-1} className="p-10 text-center text-red-600 focus:outline-none">
         <h1 className="text-2xl font-bold">Leader not found</h1>
-        <Link href="/leadership" className="mt-4 inline-block text-blue-600 underline">
+        <Link href="/leadership" className="mt-4 inline-block text-brand underline dark:text-brand-light">
           ← Back to Leadership
         </Link>
       </main>
@@ -75,7 +75,7 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
   }
 
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <StructuredData
         type="person"
         data={{
@@ -103,7 +103,7 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
           { text: member.name },
         ]}
         media={
-          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#0E2038] to-night">
+          <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-panel to-night">
             <Image src={member.image} alt={member.name} fill priority sizes="384px" className="object-contain object-bottom" />
           </div>
         }

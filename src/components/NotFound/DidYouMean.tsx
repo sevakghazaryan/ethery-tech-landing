@@ -35,14 +35,25 @@ const DidYouMean = () => {
       if (d < bestScore) { bestScore = d; best = r; }
     }
     // Only suggest when the typo is small relative to the route length.
-    if (best && bestScore > 0 && bestScore <= Math.max(3, Math.floor(best.length * 0.35))) setMatch(best);
+    if (best && bestScore > 0 && bestScore <= Math.max(3, Math.floor(best.length * 0.35))) {
+      setMatch(best);
+      return;
+    }
+    // Shortened links such as /solution/uav/: suggest the only page whose last
+    // segment starts with what was typed.
+    const segments = path.split("/").filter(Boolean);
+    const last = segments.pop();
+    if (!last || last.length < 3) return;
+    const parent = `/${segments.map((s) => `${s}/`).join("")}`;
+    const candidates = ROUTES.filter((r) => r !== path && r.startsWith(parent) && r.slice(parent.length).startsWith(last));
+    if (candidates.length === 1) setMatch(candidates[0]);
   }, []);
 
   if (!match) return null;
   return (
     <p className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-lg border border-ink/10 bg-white px-4 py-2.5 text-steel dark:border-line dark:bg-panel dark:text-slate-300">
       Did you mean
-      <Link href={match} className="font-mono text-sm font-medium text-brand underline underline-offset-4 dark:text-brand-light">{match}</Link>?
+      <Link href={match} className="inline-block py-1 font-mono text-sm font-medium text-brand underline underline-offset-4 dark:text-brand-light">{match}</Link>?
     </p>
   );
 };
