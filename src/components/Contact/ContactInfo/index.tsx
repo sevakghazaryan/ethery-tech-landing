@@ -48,7 +48,8 @@ const ContactInfo: FC<ContactInfoProps> = ({ active, handleCarrers, handleDemo, 
             const on = active === o.key;
             return (
               <li key={o.key}>
-                <div className={`card flex h-full flex-col p-5 sm:p-6 transition ${on ? "border-brand ring-1 ring-brand dark:border-brand-light dark:ring-brand-light" : ""}`}>
+                {/* The whole card is the button's click area (stretched ::after); the email link sits above it. */}
+                <div className={`card relative flex h-full cursor-pointer flex-col p-5 transition-colors sm:p-6 ${on ? "border-brand ring-1 ring-brand dark:border-brand-light dark:ring-brand-light" : "hover:border-brand/40 dark:hover:border-brand-light/40"}`}>
                   <div className="flex items-center gap-4 md:flex-col md:items-start">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mist md:h-14 md:w-14 dark:bg-white/5">
                       <i aria-hidden="true" className="inline-block h-7 w-7 bg-contain bg-center bg-no-repeat md:h-8 md:w-8" style={{ backgroundImage: `url('${o.icon}')` }} />
@@ -58,14 +59,14 @@ const ContactInfo: FC<ContactInfoProps> = ({ active, handleCarrers, handleDemo, 
                   <p className="mt-2 flex-1 leading-relaxed text-steel dark:text-slate-300">
                     {o.text}
                     {o.key === "email" && (
-                      <> <a href={`mailto:${EMAIL}`} className="font-medium text-ink underline underline-offset-4 dark:text-white">{EMAIL}</a></>
+                      <> <a href={`mailto:${EMAIL}`} className="relative z-10 font-medium text-ink underline underline-offset-4 dark:text-white">{EMAIL}</a></>
                     )}
                   </p>
                   <button
                     type="button"
                     onClick={o.onClick}
                     aria-pressed={on}
-                    className={`mt-5 ${on ? "btn-primary" : "btn-secondary"}`}
+                    className={`mt-5 after:absolute after:inset-0 after:rounded-2xl after:content-[''] ${on ? "btn-primary" : "btn-secondary"}`}
                   >
                     {o.cta} <ArrowRight />
                   </button>
