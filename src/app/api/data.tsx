@@ -534,7 +534,7 @@ export const supportLink = [
         href: "/contact",
     },
     {
-        link: "Request Demo",
+        link: "Request demo",
         href: "/contact",
     },
 ]

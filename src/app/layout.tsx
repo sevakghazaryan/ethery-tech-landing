@@ -79,8 +79,8 @@ export default function RootLayout({
         <StructuredData type="website" />
         <ThemeProvider
           attribute="class"
-          enableSystem={false}
-          defaultTheme="light"
+          enableSystem
+          defaultTheme="system"
         >
           <a
             href="#main"

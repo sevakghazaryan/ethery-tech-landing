@@ -5,6 +5,7 @@ import { LinkedIn } from "@/components/ui/Icons";
 
 const EMAIL = "contact@ethery.tech";
 const PHONE = "+37494426764";
+const PHONE_DISPLAY = "+374 94 426764";
 
 const linkCls = "inline-block py-1 text-foottext hover:text-white";
 const headCls = "font-mono text-xs uppercase tracking-[0.16em] text-white/50";
@@ -55,7 +56,7 @@ const Footer = () => (
           <h2 className={headCls}>Support</h2>
           <ul className="mt-4 grid gap-1">
             {supportLink.map((s) => (
-              <li key={s.link}><Link href={s.link === "Request Demo" ? "/contact/?form=demo" : `${s.href}/`} className={linkCls}>{s.link}</Link></li>
+              <li key={s.link}><Link href={s.link === "Request demo" ? "/contact/?form=demo" : `${s.href}/`} className={linkCls}>{s.link}</Link></li>
             ))}
           </ul>
         </div>
@@ -70,7 +71,7 @@ const Footer = () => (
           <span>© {new Date().getFullYear()} Ethery Tech.</span>
           <a href={`mailto:${EMAIL}`} className="inline-block py-1 hover:text-white">{EMAIL}</a>
           <span aria-hidden="true" className="hidden sm:inline">|</span>
-          <a href={`tel:${PHONE}`} className="inline-block py-1 hover:text-white">{PHONE}</a>
+          <a href={`tel:${PHONE}`} className="inline-block py-1 hover:text-white">{PHONE_DISPLAY}</a>
         </p>
         {linkedin && (
           <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Ethery Tech on LinkedIn" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-white/5 hover:text-white">

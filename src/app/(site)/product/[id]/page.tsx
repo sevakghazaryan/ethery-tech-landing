@@ -215,7 +215,7 @@ export default async function ProductItemPage({ params }: ProductItemPageProps) 
       </section>
       {/* Print-only contact line */}
       <p className="hidden print:mt-4 print:block print:border-t print:pt-2 print:text-sm">
-        Ethery Tech · contact@ethery.tech · +37494426764 · {SITE_URL.replace(/^https?:\/\//, "")}
+        Ethery Tech · contact@ethery.tech · +374 94 426764 · {SITE_URL.replace(/^https?:\/\//, "")}
       </p>
     </main>
   );

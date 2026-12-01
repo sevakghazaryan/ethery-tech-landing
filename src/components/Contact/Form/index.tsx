@@ -144,7 +144,7 @@ const ContactForm = () => {
           <div className="container-x">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <div className="card min-w-0 p-6 sm:p-10">
-                <h2 ref={headingRef} tabIndex={-1} className="text-3xl focus:outline-none font-bold text-ink dark:text-white">Request Demo</h2>
+                <h2 ref={headingRef} tabIndex={-1} className="text-3xl focus:outline-none font-bold text-ink dark:text-white">Request demo</h2>
                 <p className="mt-2 text-sm text-steel dark:text-slate-400">Fields marked * are required.</p>
 
                 <form ref={formRef} noValidate className="mt-6 grid gap-5" onSubmit={handleSubmit}>
@@ -169,7 +169,7 @@ const ContactForm = () => {
 
                   <div>
                     <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-60 sm:w-auto">
-                      {loading ? "Sending..." : "Request Demo"}
+                      {loading ? "Sending..." : "Request demo"}
                     </button>
                   </div>
                 </form>
