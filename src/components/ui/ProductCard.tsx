@@ -31,7 +31,7 @@ const ProductCard = ({ id, title, subTitle, image, keySpec, headingTag: H = "h3"
           src={image}
           alt={title}
           fill
-          sizes={row ? "(min-width: 640px) 320px, 112px" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 112px"}
+          sizes={row ? "(min-width: 640px) 320px, 112px" : "(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 112px"}
           className="object-cover transition duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
         />
       </div>
