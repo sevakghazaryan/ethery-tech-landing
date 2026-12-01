@@ -1,8 +1,11 @@
-import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight } from "./Icons";
 
 export interface Figure {
   value: string;
-  label: ReactNode;
+  label: string;
+  /** Product the figure belongs to (home page). Shown first and linked. */
+  source?: { name: string; href: string };
 }
 
 interface FigureBandProps {
@@ -18,10 +21,23 @@ const lgCols: Record<number, string> = {
   4: "lg:grid-cols-4 print:grid-cols-4",
 };
 
+// "Up to 50 km": the qualifier stays, set smaller so the number reads first.
+const Value = ({ text }: { text: string }) => {
+  const m = /^(Up to) (.+)$/.exec(text);
+  if (!m) return <>{text}</>;
+  return (
+    <>
+      <span className="text-sm font-medium text-white/70 sm:text-base xl:text-lg">{m[1]}</span> {m[2]}
+    </>
+  );
+};
+
 // Key-figure strip under a dark hero: one solid band with hairline dividers.
 // Used on the home page and on every product page so the pattern looks the same.
+// An odd last figure spans the row on phones, so the 2-column grid has no empty cell.
 const FigureBand = ({ figures, label, nowrapValues = false }: FigureBandProps) => {
   const Tag = label ? "section" : "div";
+  const valueClass = `text-lg font-bold sm:text-2xl xl:text-3xl ${nowrapValues ? "whitespace-nowrap" : ""}`;
   return (
     <Tag aria-label={label} className="relative border-y border-white/10 bg-night-band text-white">
       <div className="container-x">
@@ -29,10 +45,31 @@ const FigureBand = ({ figures, label, nowrapValues = false }: FigureBandProps) =
           {figures.map((f) => (
             <div
               key={f.value}
-              className="flex flex-col bg-night-band px-4 py-5 sm:py-6 print:py-3 [&:nth-child(odd)]:pl-0 [&:nth-child(even)]:pr-0 lg:[&:nth-child(even)]:pr-4 lg:[&:nth-child(odd)]:pl-4 lg:first:!pl-0"
+              className={`flex flex-col bg-night-band px-4 py-5 sm:py-6 print:py-3 [&:nth-child(odd)]:pl-0 [&:nth-child(even)]:pr-0 lg:[&:nth-child(even)]:pr-4 lg:[&:nth-child(odd)]:pl-4 lg:first:!pl-0 [&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1 print:[&:last-child:nth-child(odd)]:col-span-1 ${
+                f.source ? "group relative" : ""
+              }`}
             >
-              <dt className="order-last mt-1 text-sm text-white/65">{f.label}</dt>
-              <dd className={`text-lg font-bold sm:text-2xl xl:text-3xl ${nowrapValues ? "whitespace-nowrap" : ""}`}>{f.value}</dd>
+              {f.source ? (
+                <>
+                  {/* The product is the term: "Et Air 100: Up to 100 km, coverage". */}
+                  <dt className="mb-1.5">
+                    <Link
+                      href={f.source.href}
+                      className="inline-flex items-center gap-1 text-[13px] font-medium text-brand-light after:absolute after:inset-0 after:content-[''] group-hover:underline group-hover:underline-offset-4 sm:text-sm"
+                    >
+                      {f.source.name}
+                      <ArrowRight width={14} height={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                    </Link>
+                  </dt>
+                  <dd className={valueClass}><Value text={f.value} /></dd>
+                  <dd className="mt-1 text-sm text-white/65">{f.label}</dd>
+                </>
+              ) : (
+                <>
+                  <dt className="order-last mt-1 text-sm text-white/65">{f.label}</dt>
+                  <dd className={valueClass}><Value text={f.value} /></dd>
+                </>
+              )}
             </div>
           ))}
         </dl>

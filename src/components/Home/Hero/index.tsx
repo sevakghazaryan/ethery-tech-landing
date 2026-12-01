@@ -3,12 +3,13 @@ import FigureBand from "@/components/ui/FigureBand";
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/Icons";
 
-// Headline figures, copied with their qualifiers from the product data.
+// Headline figures, copied with their qualifiers from the product data. Each
+// names its product first and links to it, so no figure reads as a company-wide claim.
 const proof = [
-  { value: "Up to 100 km", label: "coverage", source: "Et Air 100" },
-  { value: "Up to 50 km", label: "line-of-sight", source: "Et DMR 100" },
-  { value: "MIL-STD-810G", label: "compliant", source: "Et DMR 100" },
-  { value: "Up to 15 years", label: "battery life", source: "Et Meter 100" },
+  { value: "Up to 100 km", label: "coverage", product: "Et Air 100", id: "et-air-100" },
+  { value: "Up to 50 km", label: "line-of-sight", product: "Et DMR 100", id: "et-dmr-100" },
+  { value: "MIL-STD-810G", label: "compliant", product: "Et DMR 100", id: "et-dmr-100" },
+  { value: "Up to 15 years", label: "battery life", product: "Et Meter 100", id: "et-meter-100" },
 ];
 
 const Hero = () => (
@@ -46,7 +47,7 @@ const Hero = () => (
     {/* Solid full-width band (no grid behind it) so the figures read as one strip. */}
     <FigureBand
       nowrapValues
-      figures={proof.map((p) => ({ value: p.value, label: <>{p.label} · <span className="whitespace-nowrap">{p.source}</span></> }))}
+      figures={proof.map((p) => ({ value: p.value, label: p.label, source: { name: p.product, href: `/product/${p.id}/` } }))}
     />
   </section>
 );
