@@ -4,6 +4,7 @@ import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import { ThemeProvider } from "next-themes";
 import ScrollToTop from "@/components/ScrollToTop";
+import RevealObserver from "@/components/Common/RevealObserver";
 import StructuredData from "@/components/Common/StructuredData";
 import { SITE_URL } from "@/utils/seo";
 import type { Metadata, Viewport } from "next";
@@ -81,6 +82,9 @@ export default function RootLayout({
           attribute="class"
           enableSystem
           defaultTheme="system"
+          // Switch every colour at once; otherwise elements with colour
+          // transitions fade at different speeds and the page looks half-switched.
+          disableTransitionOnChange
         >
           <a
             href="#main"
@@ -92,6 +96,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <ScrollToTop />
+          <RevealObserver />
         </ThemeProvider>
       </body>
     </html>

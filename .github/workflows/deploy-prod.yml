@@ -20,7 +20,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          # Node 18 reached end of life in April 2025; 20 is a supported LTS
+          # and satisfies Next.js 15 (>= 18.18) and sharp 0.33 (>= 20.3).
+          node-version: '20'
 
       - name: Install dependencies
         run: npm ci

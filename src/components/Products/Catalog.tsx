@@ -3,6 +3,7 @@ import { familyAnchor, productFacts } from "@/app/api/catalog";
 import ProductCard from "@/components/ui/ProductCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Comparison from "./Comparison";
+import { reveal } from "@/components/ui/reveal";
 
 const byId = (id: string) => ProductItems.find((p) => p.id === id);
 
@@ -34,19 +35,23 @@ const Catalog = () => (
       </div>
     </section>
 
+    {/* All families share one tinted block so the comparison above stays separate. */}
+    <div className="surface-alt">
     {ProductSections.map((section, i) => {
       const anchor = familyAnchor(section.title);
       const products = section.relatedProducts.map((r) => byId(r.link)).filter(Boolean) as typeof ProductItems;
       return (
-        <section key={section.title} id={anchor} aria-labelledby={`${anchor}-title`} className={`section scroll-mt-36 ${i % 2 === 0 ? "surface-alt" : ""}`}>
-          <div className="container-x grid items-start gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
-            <div className="min-w-0 lg:sticky lg:top-40">
-              <h2 id={`${anchor}-title`} className="h-section">{section.title.trim()}</h2>
+        // One background with hairline dividers: seven alternating bands read as stripes.
+        <section key={section.title} id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-36">
+          <div className={`container-x grid items-start gap-6 py-12 md:py-16 lg:grid-cols-[1fr_1.25fr] lg:gap-12 ${i > 0 ? "border-t border-ink/10 dark:border-line" : ""}`}>
+            <div {...reveal()} className="min-w-0 lg:sticky lg:top-40">
+              <p className="eyebrow">{String(i + 1).padStart(2, "0")} / {String(ProductSections.length).padStart(2, "0")}</p>
+              <h2 id={`${anchor}-title`} className="h-section mt-3">{section.title.trim()}</h2>
               <p className="body-copy mt-4">{section.description}</p>
             </div>
             <ul className={`grid gap-3 sm:gap-4 ${products.length > 1 ? "sm:grid-cols-2" : ""}`}>
-              {products.map((p) => (
-                <li key={p.id}>
+              {products.map((p, j) => (
+                <li key={p.id} {...reveal(j + 1)}>
                   <ProductCard id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} layout={products.length > 1 ? "grid" : "row"} />
                 </li>
               ))}
@@ -55,6 +60,7 @@ const Catalog = () => (
         </section>
       );
     })}
+    </div>
   </>
 );
 

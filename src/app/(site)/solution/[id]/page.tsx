@@ -6,6 +6,7 @@ import {generateSEOMetadata, SITE_URL} from "@/utils/seo";
 import PageHero from "@/components/ui/PageHero";
 import ProductCard from "@/components/ui/ProductCard";
 import CtaBand from "@/components/ui/CtaBand";
+import RadioBlueprint from "@/components/ui/RadioBlueprint";
 import { ArrowRight } from "@/components/ui/Icons";
 import { photoFocus, productFacts } from "@/app/api/catalog";
 import { ProductItems } from "@/app/api/data";
@@ -185,7 +186,8 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
                 </section>
             )}
 
-            <CtaBand/>
+            {/* The Et DMR 100 drawing only where it is one of the solution's products (today: Defense & Military). */}
+            <CtaBand media={product.relatedProducts?.some((p) => p.link === "et-dmr-100") ? <RadioBlueprint /> : undefined} />
         </main>
     );
 }

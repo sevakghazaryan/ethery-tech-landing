@@ -1,6 +1,7 @@
 import Team from "@/components/Leadership/Team";
 import PageHero from "@/components/ui/PageHero";
 import CtaBand from "@/components/ui/CtaBand";
+import RadioBlueprint from "@/components/ui/RadioBlueprint";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
 
@@ -28,7 +29,7 @@ export default function Leadership() {
         breadcrumbs={[{ href: "/", text: "Home" }, { text: "Leadership" }]}
       />
       <Team />
-      <CtaBand />
+      <CtaBand media={<RadioBlueprint />} />
     </main>
   );
 }

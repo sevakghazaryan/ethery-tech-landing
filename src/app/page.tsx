@@ -3,8 +3,9 @@ import { Metadata } from "next";
 import Hero from "@/components/Home/Hero";
 import Products from "@/components/Home/Products";
 import SolutionsComponent from "@/components/Home/Solutions";
-import Why from "@/components/Home/Why";
+import System from "@/components/Home/System";
 import CtaBand from "@/components/ui/CtaBand";
+import RadioBlueprint from "@/components/ui/RadioBlueprint";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 
 export const metadata: Metadata = generateSEOMetadata({
@@ -37,9 +38,9 @@ export default function Home() {
     <main id="main" tabIndex={-1} className="focus:outline-none">
       <Hero />
       <SolutionsComponent />
+      <System />
       <Products />
-      <Why />
-      <CtaBand />
+      <CtaBand media={<RadioBlueprint />} />
     </main>
   );
 }
