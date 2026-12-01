@@ -135,9 +135,11 @@ export default async function SolutionItemPage({params}: SolutionPageProps) {
                             </h2>
                             <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                                 {product.priorities.map((priority) => (
-                                    <li key={priority.title} className="card p-5 sm:[&:last-child:nth-child(odd)]:col-span-2">
-                                        <h3 className="font-semibold text-ink dark:text-white">{priority.title}</h3>
-                                        <p className="mt-1.5 text-[15px] leading-relaxed text-steel dark:text-slate-300">{priority.text}</p>
+                                    // One sentence, as on the original site: most items continue the
+                                    // title ("Low-latency links" + "for real-time command and control.").
+                                    <li key={priority.title} className="card p-5 text-[15px] leading-relaxed text-steel sm:[&:last-child:nth-child(odd)]:col-span-2 dark:text-slate-300">
+                                        <strong className="font-semibold text-ink dark:text-white">{priority.title.trim()}:</strong>{" "}
+                                        {priority.text.trim()}
                                     </li>
                                 ))}
                             </ul>

@@ -347,7 +347,7 @@ export const SolutionsItems = [
                 text: "supporting small utilities to nationwide rollouts."
             },
             {
-                title: "eamless integration",
+                title: "Seamless integration",
                 text: "with utility management systems."
             }
         ],
