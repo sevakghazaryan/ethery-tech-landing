@@ -1,6 +1,7 @@
 import List from "@/components/Solutions/List";
 import PageHero from "@/components/ui/PageHero";
 import CtaBand from "@/components/ui/CtaBand";
+import RadioBlueprint from "@/components/ui/RadioBlueprint";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
 
@@ -31,7 +32,7 @@ export default function Solutions() {
         breadcrumbs={[{ href: "/", text: "Home" }, { text: "Solutions" }]}
       />
       <List />
-      <CtaBand />
+      <CtaBand media={<RadioBlueprint />} />
     </main>
   );
 }

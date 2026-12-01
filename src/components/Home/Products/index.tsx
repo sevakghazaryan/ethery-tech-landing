@@ -4,6 +4,7 @@ import { productFacts } from "@/app/api/catalog";
 import ProductCard from "@/components/ui/ProductCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ArrowRight } from "@/components/ui/Icons";
+import { reveal } from "@/components/ui/reveal";
 
 // All eight products in a grid (replaces the carousel that hid five of them).
 const Products = () => (
@@ -18,8 +19,8 @@ const Products = () => (
         <Link href="/products/" className="btn-secondary shrink-0">Compare all products <ArrowRight /></Link>
       </div>
       <ul className="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-        {ProductItems.map((p) => (
-          <li key={p.id}>
+        {ProductItems.map((p, i) => (
+          <li key={p.id} {...reveal(i % 4)}>
             <ProductCard id={p.id} title={p.title} subTitle={p.subTitle} image={p.image} keySpec={productFacts[p.id]?.keySpec} />
           </li>
         ))}

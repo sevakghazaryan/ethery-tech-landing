@@ -1,6 +1,7 @@
 import Catalog from "@/components/Products/Catalog";
 import PageHero from "@/components/ui/PageHero";
 import CtaBand from "@/components/ui/CtaBand";
+import RadioBlueprint from "@/components/ui/RadioBlueprint";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
 import { Metadata } from "next";
 
@@ -31,7 +32,7 @@ export default function Products() {
         breadcrumbs={[{ href: "/", text: "Home" }, { text: "Products" }]}
       />
       <Catalog />
-      <CtaBand />
+      <CtaBand media={<RadioBlueprint />} />
     </main>
   );
 }

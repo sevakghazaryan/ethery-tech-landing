@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Story from "@/components/About/Story";
+import RadioBlueprint from "@/components/ui/RadioBlueprint";
 import PageHero from "@/components/ui/PageHero";
 import CtaBand from "@/components/ui/CtaBand";
 import { generateSEOMetadata, SITE_URL } from "@/utils/seo";
@@ -33,16 +33,7 @@ export default function AboutUs() {
         primaryHref="mailto:contact@ethery.tech"
         primaryLabel="Contact Our Team"
         showEmail={false}
-        media={
-          <Image
-            src="/images/about/radio-two-transparent.webp"
-            alt="Ethery Tech tactical radio communication device"
-            width={800}
-            height={800}
-            sizes="(min-width: 1024px) 380px, 70vw"
-            className="h-auto w-full max-w-[340px]"
-          />
-        }
+        media={<RadioBlueprint />}
       />
     </main>
   );

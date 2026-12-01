@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens that CSS (not only Tailwind classes) needs: brand colour channels
+   for translucent backdrops, and one motion scale shared by every transition. */
+:root {
+    --brand-rgb: 37 99 235;        /* brand  #2563EB */
+    --brand-light-rgb: 127 169 248; /* brand-light #7FA9F8 */
+    --sky-rgb: 56 189 248;
+    --night-rgb: 5 12 24;          /* night  #050C18 */
+    --ink-rgb: 11 27 46;           /* ink    #0B1B2E */
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: 150ms;
+    --dur-base: 250ms;
+    --dur-slow: 600ms;
+}
+
 
 html {
     scroll-behavior: smooth;
@@ -101,9 +117,15 @@ main {
         @apply text-base leading-relaxed text-steel md:text-[17px] dark:text-slate-300;
     }
 
-    /* Buttons: 48px tall, one primary action per view */
+    /* Buttons: 48px tall, one primary action per view. A short press-down on
+       click and the trailing arrow nudging forward on hover confirm the action. */
     .btn {
-        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-base font-medium transition-colors;
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-base font-medium;
+        transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease,
+            border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+    }
+    .btn:active {
+        transform: translateY(1px);
     }
     .btn-primary {
         @apply btn bg-brand text-white hover:bg-brand-dark;
@@ -141,7 +163,9 @@ main {
         @apply rounded-2xl border border-ink/10 bg-white dark:border-line dark:bg-panel;
     }
     .card-link {
-        @apply card block transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_18px_40px_-24px_rgba(11,27,46,.45)] motion-reduce:transform-none dark:hover:border-brand-light/40;
+        @apply card block hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_18px_40px_-24px_rgba(11,27,46,.45)] motion-reduce:transform-none dark:hover:border-brand-light/40;
+        transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) ease,
+            box-shadow var(--dur-base) ease;
     }
     .spec-chip {
         @apply inline-flex items-center rounded-md bg-brand/10 px-2 py-1 font-mono text-[11px] font-medium leading-tight text-brand-dark dark:bg-brand-light/10 dark:text-brand-light;
@@ -150,8 +174,8 @@ main {
     /* Dark technical backdrop used by the header band, heroes and CTA bands */
     .bg-grid {
         background-image:
-            linear-gradient(rgba(127, 169, 248, .07) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(127, 169, 248, .07) 1px, transparent 1px);
+            linear-gradient(rgb(var(--brand-light-rgb) / .07) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(var(--brand-light-rgb) / .07) 1px, transparent 1px);
         background-size: 48px 48px;
     }
     .bg-grid-light {
@@ -167,8 +191,79 @@ main {
     }
     .bg-glow {
         background:
-            radial-gradient(640px 320px at 75% 15%, rgba(37, 99, 235, .30), transparent 70%),
-            radial-gradient(520px 260px at 5% 95%, rgba(56, 189, 248, .10), transparent 70%);
+            radial-gradient(640px 320px at 75% 15%, rgb(var(--brand-rgb) / .30), transparent 70%),
+            radial-gradient(520px 260px at 5% 95%, rgb(var(--sky-rgb) / .10), transparent 70%);
+    }
+}
+
+/* Trailing arrow in buttons and linked cards moves forward on hover. */
+.arrow-nudge {
+    transition: transform var(--dur-base) var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .btn:hover .arrow-nudge,
+    .group:hover .arrow-nudge,
+    .group:focus-visible .arrow-nudge {
+        transform: translateX(3px);
+    }
+}
+
+/* Scroll reveal: sections fade up once as they enter the viewport.
+   Content is visible by default; the hidden start state applies only after
+   RevealObserver has run (html.reveal-ready), only without reduced motion,
+   and never in print, so nothing can stay invisible. */
+@media (prefers-reduced-motion: no-preference) {
+    html.reveal-ready [data-reveal]:not([data-revealed]) {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    html.reveal-ready [data-reveal] {
+        transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+}
+@media print {
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* Network diagram (home "How it fits together"). The data flow runs a few
+   cycles when a link is selected, then rests (WCAG 2.2.2: no endless motion). */
+@keyframes link-flow {
+    to { stroke-dashoffset: -24; }
+}
+@keyframes node-ping {
+    from { transform: scale(1); opacity: .6; }
+    to { transform: scale(2.6); opacity: 0; }
+}
+.net-flow {
+    stroke-dasharray: 4 8;
+}
+.net-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+}
+/* Radio drawing in the CTA band: the signal arcs pulse three times, then rest. The
+   pulse starts when the band is revealed, so it plays while visible, not off-screen. */
+@keyframes signal-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .15; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    [data-revealed] .signal-arc,
+    html:not(.reveal-ready) .signal-arc {
+        animation: signal-pulse 1400ms var(--ease-in-out) 3 both;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .net-flow {
+        animation: link-flow 900ms linear 5;
+    }
+    .net-ping {
+        animation: node-ping 1600ms var(--ease-out) 3;
     }
 }
 

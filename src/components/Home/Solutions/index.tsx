@@ -4,6 +4,7 @@ import { SolutionsItems } from "@/app/api/data";
 import { photoFocus, summaryOf } from "@/app/api/catalog";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ArrowRight } from "@/components/ui/Icons";
+import { reveal } from "@/components/ui/reveal";
 
 // Mission grid: one large tile for defense, four supporting tiles.
 const Solutions = () => (
@@ -19,8 +20,9 @@ const Solutions = () => (
       </div>
       <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
         {SolutionsItems.map((s, i) => (
-          <li key={s.id} className={i === 0 ? "md:col-span-2 lg:row-span-2" : ""}>
-            <Link href={`/solution/${s.id}/`} className="group relative block h-full min-h-[240px] overflow-hidden rounded-2xl bg-night">
+          <li key={s.id} {...reveal(i)} className={i === 0 ? "md:col-span-2 lg:row-span-2" : ""}>
+            {/* Phones: shorter supporting tiles keep five missions to about one and a half screens. */}
+            <Link href={`/solution/${s.id}/`} className={`group relative block h-full overflow-hidden rounded-2xl bg-night ${i === 0 ? "min-h-[280px]" : "min-h-[164px] md:min-h-[240px]"}`}>
               <div className="photo-tone absolute inset-0">
                 <Image src={s.image} alt="" fill sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"} className={`object-cover transition duration-500 group-hover:scale-[1.02] motion-reduce:transform-none ${photoFocus[s.id] ?? ""}`} />
               </div>

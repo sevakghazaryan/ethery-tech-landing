@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Mail } from "./Icons";
+import { reveal } from "./reveal";
 
 interface CtaBandProps {
   title?: ReactNode;
@@ -25,7 +26,7 @@ const CtaBand = ({
 }: CtaBandProps) => (
   <section className="section">
     <div className="container-x">
-      <div className="relative overflow-hidden rounded-3xl bg-night px-6 py-12 text-white sm:px-10 lg:px-14">
+      <div {...reveal()} className="relative overflow-hidden rounded-3xl border border-transparent bg-night px-6 py-12 text-white sm:px-10 lg:px-14 dark:border-white/10">
         <div aria-hidden="true" className="absolute inset-0 bg-grid" />
         <div aria-hidden="true" className="absolute inset-0 bg-glow" />
         <div className={`relative grid items-center gap-10 ${media ? "lg:grid-cols-[1.3fr_1fr]" : ""}`}>

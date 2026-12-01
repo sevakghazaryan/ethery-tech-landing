@@ -1,5 +1,5 @@
 import React, { FC } from "react";
-import { ArrowRight } from "@/components/ui/Icons";
+import { ArrowRight, Briefcase, Calendar, Mail } from "@/components/ui/Icons";
 
 interface ContactInfoProps {
   active: "demo" | "careers" | "email";
@@ -16,7 +16,7 @@ const ContactInfo: FC<ContactInfoProps> = ({ active, handleCarrers, handleDemo, 
   const options = [
     {
       key: "demo" as const,
-      icon: "/icon/request-demo-icon.svg",
+      icon: Calendar,
       title: "Request demo",
       text: "Discover how our radio systems can support your mission. Schedule a personalized demo with our team.",
       cta: "Request Now",
@@ -24,7 +24,7 @@ const ContactInfo: FC<ContactInfoProps> = ({ active, handleCarrers, handleDemo, 
     },
     {
       key: "email" as const,
-      icon: "/icon/email-us-icon.svg",
+      icon: Mail,
       title: "Email Us",
       text: "Have questions or specific requirements? Send us a message and we’ll get back to you shortly.",
       cta: "Send Email",
@@ -32,7 +32,7 @@ const ContactInfo: FC<ContactInfoProps> = ({ active, handleCarrers, handleDemo, 
     },
     {
       key: "careers" as const,
-      icon: "/icon/career-icon.svg",
+      icon: Briefcase,
       title: "Careers",
       text: "Join our mission to build next-generation communication solutions. Submit your CV today.",
       cta: "Apply Now",
@@ -51,8 +51,9 @@ const ContactInfo: FC<ContactInfoProps> = ({ active, handleCarrers, handleDemo, 
                 {/* The whole card is the button's click area (stretched ::after); the email link sits above it. */}
                 <div className={`card relative flex h-full cursor-pointer flex-col p-5 transition-colors sm:p-6 ${on ? "border-brand ring-1 ring-brand dark:border-brand-light dark:ring-brand-light" : "hover:border-brand/40 dark:hover:border-brand-light/40"}`}>
                   <div className="flex items-center gap-4 md:flex-col md:items-start">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mist md:h-14 md:w-14 dark:bg-white/5">
-                      <i aria-hidden="true" className="inline-block h-7 w-7 bg-contain bg-center bg-no-repeat md:h-8 md:w-8" style={{ backgroundImage: `url('${o.icon}')` }} />
+                    {/* Same inline line icons and tile as the rest of the site. */}
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors ${on ? "bg-brand text-white dark:bg-brand-light dark:text-night" : "bg-brand/10 text-brand dark:bg-brand-light/10 dark:text-brand-light"}`}>
+                      <o.icon width={22} height={22} />
                     </span>
                     <h3 className="text-xl font-semibold text-ink dark:text-white">{o.title}</h3>
                   </div>
