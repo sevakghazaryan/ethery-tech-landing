@@ -1,16 +1,33 @@
 import Image from "next/image";
-import FigureBand from "@/components/ui/FigureBand";
+import FigureBand, { type Figure } from "@/components/ui/FigureBand";
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/Icons";
+import { productFacts } from "@/app/api/catalog";
+import { ProductItems } from "@/app/api/data";
 
-// Headline figures, copied with their qualifiers from the product data. Each
-// names its product first and links to it, so no figure reads as a company-wide claim.
-const proof = [
-  { value: "Up to 100 km", label: "coverage", product: "Et Air 100", id: "et-air-100" },
-  { value: "Up to 50 km", label: "line-of-sight", product: "Et DMR 100", id: "et-dmr-100" },
-  { value: "MIL-STD-810G", label: "compliant", product: "Et DMR 100", id: "et-dmr-100" },
-  { value: "Up to 15 years", label: "battery life", product: "Et Meter 100", id: "et-meter-100" },
+// Headline figures: the strongest fact for each audience the hero names, one
+// product each, so every cell links to a different product page:
+//   Et Air 100 (UAVs): longest range in the catalog
+//   Et Bridge 100 (rugged/obstructed areas): coverage extension
+//   Et DMR 100 (defense): the only military standard in the catalog
+//   Et Meter 100 (utilities): battery life
+// Value and label are read from the product data (the same figures the product
+// pages show), so the home page cannot drift from them. Picks are
+// [product id, index into that product's highlights].
+const PICKS: [id: string, highlight: number][] = [
+  ["et-air-100", 0],
+  ["et-bridge-100", 0],
+  ["et-dmr-100", 2],
+  ["et-meter-100", 0],
 ];
+
+const proof: Figure[] = PICKS.map(([id, i]) => {
+  const fact = productFacts[id]?.highlights[i];
+  const product = ProductItems.find((p) => p.id === id);
+  // Fail the build rather than ship a band with a missing figure.
+  if (!fact || !product) throw new Error(`Home figure missing: ${id} highlight ${i}`);
+  return { value: fact.value, label: fact.label, source: { name: product.title, href: `/product/${id}/` } };
+});
 
 const Hero = () => (
   <section className="relative overflow-hidden bg-night text-white">
@@ -47,7 +64,7 @@ const Hero = () => (
     {/* Solid full-width band (no grid behind it) so the figures read as one strip. */}
     <FigureBand
       nowrapValues
-      figures={proof.map((p) => ({ value: p.value, label: p.label, source: { name: p.product, href: `/product/${p.id}/` } }))}
+      figures={proof}
     />
   </section>
 );

@@ -44,7 +44,7 @@ const FigureBand = ({ figures, label, nowrapValues = false }: FigureBandProps) =
         <dl className={`grid grid-cols-2 gap-px bg-white/10 ${lgCols[figures.length] ?? ""}`}>
           {figures.map((f) => (
             <div
-              key={f.value}
+              key={`${f.source?.href ?? ""}${f.value}`}
               className={`flex flex-col bg-night-band px-4 py-5 sm:py-6 print:py-3 [&:nth-child(odd)]:pl-0 [&:nth-child(even)]:pr-0 lg:[&:nth-child(even)]:pr-4 lg:[&:nth-child(odd)]:pl-4 lg:first:!pl-0 [&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1 print:[&:last-child:nth-child(odd)]:col-span-1 ${
                 f.source ? "group relative" : ""
               }`}
