@@ -23,7 +23,7 @@ const Catalog = () => (
       </ul>
     </nav>
 
-    <section id="at-a-glance" className="section scroll-mt-32">
+    <section id="at-a-glance" className="section scroll-mt-36">
       <div className="container-x">
         <SectionHeading
           eyebrow="At a glance"
@@ -38,7 +38,7 @@ const Catalog = () => (
       const anchor = familyAnchor(section.title);
       const products = section.relatedProducts.map((r) => byId(r.link)).filter(Boolean) as typeof ProductItems;
       return (
-        <section key={section.title} id={anchor} aria-labelledby={`${anchor}-title`} className={`section scroll-mt-32 ${i % 2 === 0 ? "surface-alt" : ""}`}>
+        <section key={section.title} id={anchor} aria-labelledby={`${anchor}-title`} className={`section scroll-mt-36 ${i % 2 === 0 ? "surface-alt" : ""}`}>
           <div className="container-x grid items-start gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
             <div className="min-w-0 lg:sticky lg:top-40">
               <h2 id={`${anchor}-title`} className="h-section">{section.title.trim()}</h2>

@@ -16,6 +16,18 @@ html {
     }
 }
 
+/* Page content starts below the sticky header (64px, 72px from md, plus its 1px border). When a
+   page is opened from a link, Next.js scrolls <main> into view; this margin
+   keeps the breadcrumb and title clear of the header (also for the skip link). */
+main {
+    scroll-margin-top: calc(4rem + 1px);
+}
+@media (min-width: 768px) {
+    main {
+        scroll-margin-top: calc(4.5rem + 1px);
+    }
+}
+
 /* Base input styles set display:block; keep [hidden] fields (the form honeypot) out of view and out of the tab order. */
 [hidden] {
     display: none !important;
