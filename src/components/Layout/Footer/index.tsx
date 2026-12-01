@@ -30,6 +30,9 @@ const Footer = () => (
         </ul>
       </div>
 
+      {/* Below lg, Solutions, Company and Support share the right-hand column so
+          the two columns end at about the same height; from lg they are three columns. */}
+      <div className="grid content-start gap-8 lg:contents">
       <div className="lg:col-span-3">
         <h2 className={headCls}>Solutions</h2>
         <ul className="mt-4 grid gap-1">
@@ -57,18 +60,20 @@ const Footer = () => (
           </ul>
         </div>
       </div>
+      </div>
     </div>
 
     <div className="border-t border-white/10">
-      <div className="container-x flex flex-col gap-3 py-6 text-foottext sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} Ethery Tech.{" "}
-          <a href={`mailto:${EMAIL}`} className="inline-block py-1 hover:text-white">{EMAIL}</a>{" "}
-          |{" "}
+      <div className="container-x flex items-center justify-between gap-4 py-6 text-foottext">
+        {/* Wraps between items on phones, never leaving the "|" at a line end. */}
+        <p className="flex flex-wrap items-center gap-x-2">
+          <span>© {new Date().getFullYear()} Ethery Tech.</span>
+          <a href={`mailto:${EMAIL}`} className="inline-block py-1 hover:text-white">{EMAIL}</a>
+          <span aria-hidden="true" className="hidden sm:inline">|</span>
           <a href={`tel:${PHONE}`} className="inline-block py-1 hover:text-white">{PHONE}</a>
         </p>
         {linkedin && (
-          <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Ethery Tech on LinkedIn" className="inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-white/5 hover:text-white">
+          <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Ethery Tech on LinkedIn" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-white/5 hover:text-white">
             <LinkedIn />
           </a>
         )}
